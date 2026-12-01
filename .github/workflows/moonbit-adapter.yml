@@ -29,6 +29,8 @@ jobs:
         run: |
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Update MoonBit registry index
+        run: moon update
       - name: Verify JS and native advice
         run: |
           moon check --target js --deny-warn
