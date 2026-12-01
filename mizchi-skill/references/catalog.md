@@ -99,6 +99,7 @@ asks for that skill or its job by name.
 | Skill | Use for |
 | --- | --- |
 | `apm-usage` | Use APM (Agent Package Manager) to manage agent skills and dependencies. (explicit only) |
+| `zed-extension-development` | Build Zed language extensions with Tree-sitter, native language servers, Markdown split previews and interactive browser views. |
 | `ast-grep-practice` | Run ast-grep as a project lint tool — `sgconfig.yml`, fix/rewrite rules, constraints, CI. |
 | `chezmoi-management` | mizchi's personal chezmoi dotfiles workflow (diff/apply, skill placement, APM vs chezmoi boundary). (explicit only) |
 | `conventional-changelog` | Conventional Commits + CHANGELOG generator comparison (release-please, changesets, git-cliff, towncrier). |

@@ -145,6 +145,7 @@ Perspective sub-skills (invoked by `frontend-review-weekly`): `frontend-expert`,
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [apm-usage](apm-usage/) | `apm-usage` | Use APM (Agent Package Manager) to manage agent skills and dependencies. |
+| [zed-extension-development](zed-extension-development/) | `zed-extension-development` | Build Zed language extensions with Tree-sitter, native language servers, Markdown split previews and interactive browser views. |
 | [ast-grep-practice](ast-grep-practice/) | `ast-grep-practice` | Run ast-grep as a project lint tool — `sgconfig.yml`, fix/rewrite rules, constraints, CI. |
 | [chezmoi-management](chezmoi-management/) | `chezmoi-management` | mizchi's personal chezmoi dotfiles workflow (diff/apply, skill placement, APM vs chezmoi boundary). |
 | [conventional-changelog](conventional-changelog/) | `conventional-changelog` | Conventional Commits + CHANGELOG generator comparison (release-please, changesets, git-cliff, towncrier). |
