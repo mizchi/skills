@@ -4,6 +4,63 @@ title: "MoonBit Performance Tuning"
 
 # MoonBit Performance Tuning
 
+## Choose what to measure
+
+| Question | Method | Included in the result |
+| --- | --- | --- |
+| Did a function get faster? | `moon bench --release` with one explicit target | Repeated invocations of the benchmark callback and the work it performs |
+| How long does a command take? What is its peak RSS? | Build once, then benchmark the artifact with hyperfine | Process and runtime startup, application work, I/O, and exit |
+| Which functions account for CPU time or allocations? | Profile a representative workload in its actual host | Samples or allocations observed by that profiler |
+| Did compile time change? | Benchmark the build command with a defined cache policy | Moon, compiler, linker, and cache work for that build scenario |
+
+Record `moon version --all`, target, optimization profile, input and workload size, OS and architecture, and the host runtime version. Where relevant, record the native backend override, C compiler, and Wasm post-processing flags. Verify equal outputs before comparing implementations. Change one condition at a time and keep timings from instrumented builds separate. [Moon CLI reference](https://docs.moonbitlang.com/en/stable/toolchain/moon/commands.html) · [Native backend configuration](https://docs.moonbitlang.com/en/stable/language/ffi.html)
+
+## Measure an operation with moon bench
+
+Copy the [performance smoke project](../assets/performance-smoke/moon.mod) directory into a writable workspace. Run the commands below from the copy. The fixture has no external module dependencies. [Benchmark source](../assets/performance-smoke/checksum_test.mbt)
+
+```sh
+moon test --target native --release --deny-warn
+for target in native js wasm wasm-gc; do
+  moon bench --target "$target" --release --no-parallelize --deny-warn
+done
+```
+
+Put a `test "name" (b : @bench.T)` block in a test file and import `moonbitlang/core/bench` for tests as in the fixture. Use `b.bench(name="case", fn() { b.keep(result) })` with the measured computation inside the callback. Prepare the input outside the callback unless setup is part of the operation. For mutating operations, arrange equivalent state at each invocation and account for any reset cost. Use realistic input sizes and confirm that the compiler has not folded or hoisted the work. `keep` retains the result, but it cannot guarantee that a constant expression is recalculated. [Writing Benchmarks](https://docs.moonbitlang.com/en/stable/language/benchmarks.html)
+
+Read the mean, standard deviation, and range per operation. In `10 × N runs`, `10` is the sample batch count and `N` is the calibrated number of operations per batch. Set `count=` on `b.bench` to change the sample count. To isolate a file, use `--package example/perf --file checksum_test.mbt` with this fixture. Run one target at a time and compare repeated runs if the difference is close to the noise. `--output-json` controls diagnostics and did not produce benchmark JSON on the checked version. For custom exports, `@bench.single_bench` exposes a serializable summary whose schema may change with the toolchain. [Benchmark statistics](https://docs.moonbitlang.com/en/stable/language/benchmarks.html)
+
+## Measure a built command
+
+In the fixture, build each artifact before timing it. Use the paths printed by `moon build` if your project changes the build directory or package name.
+
+```sh
+moon build ./cmd --target native --release --deny-warn
+moon build ./cmd --target js --release --deny-warn
+test "$(./_build/native/release/build/cmd/cmd.exe)" = 1572840000
+test "$(node _build/js/release/build/cmd/cmd.js)" = 1572840000
+hyperfine --warmup 3 --runs 10 --metrics time_wall_clock:ms,memory_peak_resident:MiB \
+  --export-json _build/process-bench.json \
+  '_build/native/release/build/cmd/cmd.exe' \
+  'node _build/js/release/build/cmd/cmd.js'
+```
+
+For Wasm in `moonrun`, build the fixture with `--target wasm` or `--target wasm-gc` and run `moonrun` on the emitted `.wasm` file. For browser or server use, measure the application using its actual host and representative input. For example, measure Wasm instantiation separately from steady-state calls when users experience both. Peak RSS is process memory and includes the host runtime. Use host-specific allocation or retention measurements to explain changes in RSS. [Hyperfine usage and JSON export](https://github.com/sharkdp/hyperfine)
+
+For build measurements, benchmark `moon build` itself. Define whether dependencies, incremental outputs, and the system cache are already warm. For a fresh-output trial, supply an empty dedicated `--target-dir` for each measurement and keep dependency caches stable unless dependency fetching is part of the question. For incremental measurements, apply the same edit against a prepared output tree before each run. Save raw timing exports and compare base and head in the same environment.
+
+## Profile by target
+
+The fixture treats a final `profile` argument as a request for 100 times as many iterations. It prints `157284000000` in this mode. Check the output to verify that the host forwarded the argument and ran the intended workload.
+
+- **Native:** Run `moon run ./cmd --target native --release --profile -- profile` from the fixture. The argument after `--` increases the workload. For a project's existing representative test, use `moon test --target native --release --profile` with package and test filters. Moon uses Time Profiler through `xctrace` on macOS and `perf` on Linux. Follow the report and trace paths printed by Moon. Compare self time with inclusive time to distinguish the hot function from its caller. Lengthen the workload if the profiler collects few samples. [MoonBit profiling release notes](https://www.moonbitlang.com/updates/2026/06/08/moonbit-0-10-0-release)
+- **Node.js:** On a built JS artifact, run `node --cpu-prof --cpu-prof-dir=_build _build/js/release/build/cmd/cmd.js profile` and inspect the resulting `.cpuprofile`. Use `--heap-prof --heap-prof-dir=_build` in a separate run for sampled V8 heap allocations. Use the application's normal execution path when its host or bundler changes performance. [Node.js 24 profiler flags](https://nodejs.org/docs/latest-v24.x/api/cli.html#--cpu-prof)
+- **Browser Wasm or JS:** Record the relevant call or interaction in Chrome DevTools Performance after preparing input and loading the module. For Wasm function names, build an optimized profiling artifact with `moon build --target wasm-gc --release --no-strip`. If you use `wasm-opt` for that artifact, retain names with `--debuginfo`. [MoonBit's Chrome profiling example](https://www.moonbitlang.com/blog/profile-wasm-from-js)
+
+### Verification
+
+On Apple Silicon macOS with `moonc v1.0.0-rc1+3c0520448`, Node.js 24.22.2 and hyperfine 2.0.0, the fixture passed the correctness test and ran under Native, JS, Wasm, and Wasm GC. All four command artifacts returned `1572840000`. Hyperfine produced a JSON export and Node emitted CPU and heap profiles. The longer native run collected 586 samples and identified `checksum` as the hot function. This measured the fixture on that machine. Linux `perf` and browser recording were checked against the linked documentation.
+
 ## View Types Overview
 
 View types are **zero-copy, non-owning, read-only slices**. They don't allocate memory and are ideal for passing sub-sequences without copying data.

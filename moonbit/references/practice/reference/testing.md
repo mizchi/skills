@@ -103,40 +103,7 @@ test "complex structure" {
 
 ## Benchmarks with moon bench
 
-### Basic Benchmark
-
-```moonbit
-///|
-bench "array_sum" {
-  let arr = Array::make(1000, 1)
-  arr.fold(init=0, fn(a, b) { a + b })
-}
-
-///|
-bench "array_sum_iter" {
-  let arr = Array::make(1000, 1)
-  let mut sum = 0
-  for v in arr {
-    sum = sum + v
-  }
-  sum
-}
-```
-
-### Running Benchmarks
-
-```bash
-moon bench                    # Run all benchmarks
-moon bench --target js        # JS backend
-moon bench --target wasm-gc   # Wasm backend
-```
-
-### Benchmark Best Practices
-
-1. **Isolate the operation**: Only measure the code you want to benchmark
-2. **Use realistic data sizes**: Small inputs may not reveal performance issues
-3. **Compare alternatives**: Benchmark multiple approaches side by side
-4. **Consider different backends**: Performance varies between JS, Wasm, and Native
+Use a `test` block with a `@bench.T` parameter for operation timing. Keep a regular correctness test alongside it. See [performance measurement](performance.md) for the runnable example, target selection, and profiling workflows.
 
 ## QuickCheck (Property-Based Testing)
 
