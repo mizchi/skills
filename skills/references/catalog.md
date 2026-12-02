@@ -161,11 +161,11 @@ For npm Trusted Publishing, use the release guide in `nodejs` (listed under Node
 
 ## Testing / Browser
 
-**Signals**: `playwright.config.*`, `e2e/`, image-diff requirements
+**Signals**: `playwright.config.*`, `e2e.config.*`, `e2e/`, image-diff requirements
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | e2e | `mizchi/skills/e2e` | **Primary** for any Playwright project. Writing / reviewing E2E tests — no fixed waits, network triggers |
+| T1 | e2e | `mizchi/skills/e2e` | Write and review browser tests with Playwright Test or e2e.com, including e2e agent goals and replay caching |
 | T1 | vlmkit | `mizchi/vlmkit` | Visual and semantic verification, including responsive layouts, accessibility, and visual regression |
 | T2 | vrt | `mizchi/vrt` | Visual Regression Testing + a11y semantic verification CLI (`vrt-test`, `vrt`, `vrt-update`, `vrt compare`, `vrt snapshot`, fix-loop, VLM model selection). Repo-root SKILL.md; verify with `apm view` |
 

@@ -111,7 +111,7 @@ The weekly guide includes bundled performance and security review instructions.
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [e2e](e2e/) | `e2e` | Playwright Test (E2E) best practices — no fixed waits, network triggers, DnD, CI sharding/retry. |
+| [e2e](e2e/) | `e2e` | Browser testing with Playwright Test and e2e.com, including agent goals, locator assertions, and replay caching. |
 
 ### AI / VLM
 

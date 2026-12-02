@@ -68,7 +68,7 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `e2e` | Playwright Test (E2E) best practices — no fixed waits, network triggers, DnD, CI sharding/retry. |
+| `e2e` | Browser testing with Playwright Test and e2e.com, including agent goals, locator assertions, and replay caching. |
 
 ### Formal Methods
 
