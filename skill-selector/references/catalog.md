@@ -32,8 +32,7 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T1 | node-sqlite-vec | `mizchi/skills/node-sqlite-vec` | Project uses Node 24+ `node:sqlite` with `sqlite-vec` extension for vectors / RAG |
-| T1 | opentelemetry | `mizchi/skills/opentelemetry` | Signal design (traces/metrics/logs), span naming, context propagation, sampling strategy, OTLP exporter config — read before writing any OTel code |
-| T1 | otel-node | `mizchi/skills/otel-node` | Node.js OTel SDK setup; esbuild ESM bundle silently drops `instrumentation-*` auto-instrumentation — use when spans don't arrive after bundling |
+| T1 | otel | `mizchi/skills/otel` | OpenTelemetry signal and span design, propagation, sampling, Node.js SDK setup, and missing spans after ESM bundling |
 
 ### MoonBit
 **Signals**: `moon.mod` / `moon.pkg` (DSL), the deprecated `moon.mod.json` / `moon.pkg.json`, `_build/`, `.mooncakes/`, `.mbtx` scripts
@@ -199,7 +198,6 @@ The "Install" column may also be:
 | T2 | waxa-eval | `mizchi/skills/waxa-eval` | Iterating on a skill's prompt with the waxa CLI — scenarios, graders, ledger, convergence |
 | T2 | optimizing-descriptions | `mizchi/skills/optimizing-descriptions` | Audit + rewrite SKILL.md `description` fields per agentskills.io framework + mizchi's two-track (Meta / Project) trigger policy |
 | T2 | empirical-prompt-tuning | `mizchi/skills/empirical-prompt-tuning` | Iteratively improving an agent-facing instruction via subagent execution |
-| T2 | retrospective-codify | `mizchi/skills/retrospective-codify` | Converting trial-and-error lessons into ast-grep rules / skills / CLAUDE.md rules |
 | T2 | extract-glossary | `mizchi/skills/extract-glossary` | Extracting domain-specific terms / repo implementation maps / onboarding Mermaid diagrams from one or more repos / GitHub orgs |
 
 ### Personal / dotfiles
@@ -212,8 +210,7 @@ The "Install" column may also be:
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T2 | mizchi-blog-style | `mizchi/skills/mizchi-blog-style` | Drafting a blog post to be published as mizchi (zenn / dev.to). Style + AI-smell detection |
-| T2 | tech-article-reproducibility | `mizchi/skills/tech-article-reproducibility` | Final reproducibility check on a tech article draft before publication |
+| T2 | mizchi-blog-style | `mizchi/skills/mizchi-blog-style` | Drafting or reviewing a blog post to be published as mizchi. Style matching and technical reproducibility checks |
 
 ### Migration / porting
 

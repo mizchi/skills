@@ -1,14 +1,9 @@
----
-name: opentelemetry
-description: Platform-agnostic OpenTelemetry reference — signal selection (traces/metrics/logs), span design, context propagation (W3C TraceContext), sampling strategies, and OTLP exporter config. Use before writing any OTel instrumentation to get design decisions right. Platform-specific skills (otel-node, cloudflare) layer on top of this.
----
-
 # OpenTelemetry — Core Patterns
 
 JavaScript examples use Node 24+ and the SDK 3.x/API 1.10 generation, checked
 on 2026-11-16. SDK 2.x requires API 1.9.x; do not upgrade only the API package.
 See the [SDK 3 migration guide](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md)
-and the tested example in `otel-node` before choosing package versions.
+and the [tested Node.js example](node.md) before choosing package versions.
 
 ## Signal Selection
 
@@ -146,7 +141,7 @@ prefer `NodeSDK`, which also configures context propagation and resource detecti
 ## Common Pitfalls
 
 - **Provider never installed**: start `NodeSDK`, or explicitly install the tracer provider, context manager and propagator before application imports. SDK 3's `TracerProvider` has no old `register()` step.
-- **ESM + auto-instrumentation (Node.js)**: supported unbundled ESM needs the instrumentation loader hook. Bundled dependencies can bypass module hooks; see `otel-node`.
+- **ESM + auto-instrumentation (Node.js)**: supported unbundled ESM needs the instrumentation loader hook. Bundled dependencies can bypass module hooks; see the [Node.js guide](node.md).
 - **Cloudflare Workers**: a Workers isolate with partial Node compatibility still needs an exporter and instrumentation suited to that runtime. See `cloudflare`.
 - **Span name includes dynamic data**: explodes trace index cardinality. Move to attributes.
 - **No W3C propagation on outbound calls**: distributed trace breaks — downstream spans appear as orphaned roots.

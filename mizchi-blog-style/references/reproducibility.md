@@ -1,8 +1,3 @@
----
-name: tech-article-reproducibility
-description: Evaluate the reproducibility of technical articles. Dispatch a subagent to simulate a first-time reader reproducing the work locally and list missing information. Use as the final check on a draft before publication or to recheck a published article before responding to reader feedback.
----
-
 # Tech Article Reproducibility
 
 Measure the quality of a technical article from the angle of "can a reader reproduce the same thing on their machine?" This is an independent axis from prose-style evaluation (mizchi-blog-style) or logical evaluation. The premise: **the most important thing about a technical article is whether a reader can reproduce it on their own machine.**

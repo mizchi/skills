@@ -1,9 +1,11 @@
 ---
 name: mizchi-blog-style
-description: Japanese style guide and AI-tone rubric for mizchi-authored blog posts (zenn / dev.to), calibrated on 18 articles / 937 sentences / 766 paragraphs. Scores a draft structure-first — paragraph granularity, heading form, code cadence, closing move — because marker rates (口語・文末・自分) can be hit exactly while the text still reads as pastiche. Use after drafting an article during the style-matching revision loop.
+description: Japanese style guide and AI-tone rubric for mizchi-authored blog posts (zenn / dev.to), calibrated on 18 articles / 937 sentences / 766 paragraphs. Scores a draft structure-first — paragraph granularity, heading form, code cadence, closing move — because marker rates (口語・文末・自分) can be hit exactly while the text still reads as pastiche. Use after drafting an article during the style-matching revision loop. Read the reproducibility guide when checking whether readers can follow a technical article’s commands and reproduce its results.
 ---
 
 # mizchi Blog Style
+
+技術記事を読者の環境で再現できるか確認するときは、手順・実行結果・不足情報を [再現性チェック](references/reproducibility-ja.md) の観点で確認する。[English guide](references/reproducibility.md)
 
 mizchi 個人ブログ向けの文体評価 skill。記事を書いた後に「mizchi 文体度」と「AI 臭度」を判定させて反復改善する。
 

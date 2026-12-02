@@ -140,7 +140,7 @@ freshness and retains contradictions and unassessed results.
 | --- | --- | --- | --- |
 | [apm-usage](../apm-usage/SKILL.md) | Consult for explicit APM/configuration requests or unfamiliar CLI details; avoid automatic invocation on routine related work | [Companion](../apm-usage/SKILL-ja.md) advertises broad skill/dependency management triggers | Carry the English activation restriction into the companion description |
 | [empirical-prompt-tuning](../empirical-prompt-tuning/SKILL.md) | Operator-triggered empirical evaluation; explicitly excludes reflexive use after edits | [Companion](../empirical-prompt-tuning/SKILL-ja.md) suggests use after creating or substantially revising prompts/skills | Preserve explicit invocation in the companion |
-| [retrospective-codify](../retrospective-codify/SKILL.md) | Explicit request only; do not invoke at every task completion | [Companion](../retrospective-codify/SKILL-ja.md) includes ordinary end-of-task retrospection as an activation condition | Remove the automatic-completion interpretation from the companion |
+| `retrospective-codify` | Explicit request only; do not invoke at every task completion | Japanese companion includes ordinary end-of-task retrospection as an activation condition | Remove the automatic-completion interpretation from the companion |
 
 The canonical bodies also retain broad, older applicability lists:
 apm-usage lines 10–16, empirical-prompt-tuning lines 10–14, and
@@ -200,8 +200,8 @@ review; its instability does not remove the source-level ambiguity.
 
 ## Initial Classifier Uncertainty: dotenvx — Superseded
 
-[dotenvx/SKILL.md](../_deprecated/dotenvx/guide.md), line 3, names detailed trigger topics.
-The [companion](../_deprecated/dotenvx/guide-ja.md), line 3, only summarizes the tool and its
+`dotenvx/SKILL.md`, line 3, names detailed trigger topics.
+The Japanese companion, line 3, only summarizes the tool and its
 encryption, environment-management, and GitHub Actions examples. It does not
 prohibit those triggers or state an incompatible invocation gate. The bodies
 cover the same operations, including the matching key-rotation sequence at

@@ -140,8 +140,7 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [opentelemetry](opentelemetry/) | `opentelemetry` | Platform-agnostic OTel reference — signal selection, span design, context propagation, sampling, OTLP exporter config. |
-| [otel-node](otel-node/) | `otel-node` | Node.js OTel setup — SDK init, auto-instrumentation, and the esbuild ESM silent-failure gotcha. |
+| [otel](otel/) | `otel` | OpenTelemetry signal design, propagation and sampling, Node.js SDK initialization, and diagnosis of missing spans. |
 | [github-develop](github-develop/) | `github-develop` | Diagnose failing PR checks, tune GitHub Actions, and pin upstream fixes until they merge or ship. |
 
 ### Process / Meta
@@ -153,7 +152,6 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 | [task-based-eval](task-based-eval/) | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
 | [rex-control](rex-control/) | `rex-control` | Run commands in reusable Rex side panes, switch commands and capture output from an agent session. |
 | [repo-retrospective](repo-retrospective/) | `repo-retrospective` | A repository's history as data: decision points from git, KPI history recorded or re-measured at past commits, and a data contract so dashboards stay disposable views. |
-| [retrospective-codify](retrospective-codify/) | `retrospective-codify` | Convert trial-and-error lessons into the highest enforcing level — structure, types, ast-grep rules, tests, then skills / CLAUDE.md rules. |
 | [blast-radius](blast-radius/) | `blast-radius` | Find what a small-looking change breaks outside its diff and prove the one fact it is safe because of by running real code. |
 | [mizchi-mode](mizchi-mode/) | `mizchi-mode` | Opt-in careful mode: strict TDD, questions before acting on unclear instructions, and an approved plan before file changes. Pin it per repository from CLAUDE.md. |
 | [mizchi-skill](mizchi-skill/) | `mizchi-skill` | One installed router for this catalog: finds the skill that fits the task and loads it on demand, so the rest need not be installed. |
@@ -162,8 +160,7 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 | [waxa-eval](waxa-eval/) | `waxa-eval` | Operating manual for the `waxa` CLI — scenario authoring, grader selection, ledger schema, the four-stage iteration pattern, convergence rules. |
 | [extract-glossary](extract-glossary/) | `extract-glossary` | Extract domain-specific terms, repository implementation maps, and onboarding Mermaid diagrams from one or more repos / GitHub orgs. |
 | [optimizing-descriptions](optimizing-descriptions/) | `optimizing-descriptions` | Audit and rewrite SKILL.md `description` fields per the agentskills.io optimizing-descriptions framework. |
-| [mizchi-blog-style](mizchi-blog-style/) | `mizchi-blog-style` | Style guide and AI-smell detection for blog posts published as mizchi (zenn / dev.to). |
-| [tech-article-reproducibility](tech-article-reproducibility/) | `tech-article-reproducibility` | Simulate a first-time reader reproducing a technical article and list missing information. |
+| [mizchi-blog-style](mizchi-blog-style/) | `mizchi-blog-style` | Style, AI-tone review, and reproducibility checks for technical articles published as mizchi. |
 
 Work in progress and reproducible experiments are listed in [_experiments](_experiments/README.md).
 Archived guides are listed in [_deprecated](_deprecated/README.md).
@@ -176,7 +173,7 @@ The [2026-11-16 skill freshness audit](docs/skill-freshness-audit-2026-11-16.md)
 inventories all 76 maintained entrypoints, separates confirmed stale guidance
 from version-specific examples needing revalidation, and prioritizes update
 detection. The [upstream watchlist](docs/skill-upstream-watchlist.json) records
-sources and validation gates for 12 groups covering 21 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
+sources and validation gates for 12 groups covering 20 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
 compares declared topics with jev-lint and fails on unreviewed upstream drift.
 It reports candidates without rewriting skills or accepting a baseline automatically.
 Run `just --justfile skill-freshness.justfile check`.

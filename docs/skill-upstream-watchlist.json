@@ -403,8 +403,7 @@
       "id": "otel",
       "cadence": "weekly",
       "skills": [
-        "opentelemetry",
-        "otel-node",
+        "otel",
         "cloudflare"
       ],
       "sources": [
@@ -450,17 +449,17 @@
         "Review semantic attribute renames"
       ],
       "targets": [
-        "otel-node/assets/smoke/instrumentation.ts",
+        "otel/assets/smoke/instrumentation.ts",
         "cloudflare/references/workers-otel-utels/guide.md"
       ],
       "topic": "Only SDK 3/API 1.10 initialization: resourceFromAttributes, sdk-trace and BatchSpanProcessor object options, spanProcessors and provider registration. SDK 2/API 1.9 historical guidance remains valid for that older cohort.",
       "comparisons": [
         {
-          "path": "opentelemetry/SKILL.md",
+          "path": "otel/references/core.md",
           "heading": "OTLP Exporter Config"
         },
         {
-          "path": "otel-node/SKILL.md",
+          "path": "otel/references/node.md",
           "heading": "Initialize before application imports"
         }
       ]

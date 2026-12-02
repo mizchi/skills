@@ -1,7 +1,7 @@
 # スキルの鮮度検査
 
 `jev-lint@0.8.0` と公式の上流情報を組み合わせ、古くなった説明を検出する。
-[監視リスト](skill-upstream-watchlist.json)は12グループ・21スキルを対象にする。
+[監視リスト](skill-upstream-watchlist.json)は12グループ・20スキルを対象にする。
 [全76スキルの棚卸し](skill-freshness-audit-2026-11-16.md)とは範囲が異なる。
 低変動の原則まで、毎日のAPI検証が済んだとは扱わない。
 
@@ -31,7 +31,7 @@ pnpmのJSON形式は固定したpnpmによる読み取り専用の `pnpm audit -
 モデルの記憶だけでAPIの正誤を判断させない。長い出典は話題に関連する箇所を抜粋し、
 URL・revision・全文digest・抜粋の有無をレポートに残す。
 `comparisons` が意味比較の範囲、`skills` と `targets` が変更監視の範囲である。
-21スキルすべての全APIを意味比較するという意味ではない。
+20スキルすべての全APIを意味比較するという意味ではない。
 
 上流digestの変更は、意味比較が一致しても要確認になる。新しいリリースの存在だけで
 過去の動作記録を誤りとはしない。本文は自動書き換え・自動承認しない。
@@ -85,7 +85,7 @@ workflowをdefault branchへ反映すると定期実行が有効になる。
 
 | 対象 | 再実行方法・範囲 |
 | --- | --- |
-| OTel | `otel-node/assets/smoke` で `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test`。メモリexporterと伝播・終了処理 |
+| OTel | `otel/assets/smoke` で `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test`。メモリexporterと伝播・終了処理 |
 | SQLite | `node-sqlite-vec/assets/smoke` でinstall、`pnpm test` と `pnpm test:vitest`。node:testとVitestでvec0検索 |
 | Cloudflare | `cloudflare/references/deploy/assets/smoke` でinstall、typecheck、build、`pnpm exec cf deploy --dry-run`。公開しない |
 | MoonBit | `just --justfile moonbit.justfile test`。コンパイラ・直接FFIのWasm/JS/Native検証 |

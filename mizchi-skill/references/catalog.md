@@ -92,8 +92,7 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `opentelemetry` | Platform-agnostic OTel reference — signal selection, span design, context propagation, sampling, OTLP exporter config. |
-| `otel-node` | Node.js OTel setup — SDK init, auto-instrumentation, and the esbuild ESM silent-failure gotcha. |
+| `otel` | OpenTelemetry signal design, propagation and sampling, Node.js SDK initialization, and diagnosis of missing spans. |
 | `github-develop` | Diagnose failing PR checks, tune GitHub Actions, and pin upstream fixes until they merge or ship. |
 
 ### Process / Meta
@@ -105,7 +104,6 @@ asks for that skill or its job by name.
 | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
 | `rex-control` | Run commands in reusable Rex side panes, switch commands and capture output from an agent session. |
 | `repo-retrospective` | A repository's history as data: decision points from git, KPI history recorded or re-measured at past commits, and a data contract so dashboards stay disposable views. |
-| `retrospective-codify` | Convert trial-and-error lessons into the highest enforcing level — structure, types, ast-grep rules, tests, then skills / CLAUDE.md rules. (explicit only) |
 | `blast-radius` | Find what a small-looking change breaks outside its diff and prove the one fact it is safe because of by running real code. |
 | `mizchi-mode` | Opt-in careful mode: strict TDD, questions before acting on unclear instructions, and an approved plan before file changes. Pin it per repository from CLAUDE.md. (explicit only) |
 | `skill-selector` | Decide which skills to add to a project — Phase 1 picks from a curated catalog (Phase 2 escalates to `skill-finder`). (explicit only) |
@@ -113,8 +111,7 @@ asks for that skill or its job by name.
 | `waxa-eval` | Operating manual for the `waxa` CLI — scenario authoring, grader selection, ledger schema, the four-stage iteration pattern, convergence rules. (explicit only) |
 | `extract-glossary` | Extract domain-specific terms, repository implementation maps, and onboarding Mermaid diagrams from one or more repos / GitHub orgs. |
 | `optimizing-descriptions` | Audit and rewrite SKILL.md `description` fields per the agentskills.io optimizing-descriptions framework. (explicit only) |
-| `mizchi-blog-style` | Style guide and AI-smell detection for blog posts published as mizchi (zenn / dev.to). |
-| `tech-article-reproducibility` | Simulate a first-time reader reproducing a technical article and list missing information. |
+| `mizchi-blog-style` | Style, AI-tone review, and reproducibility checks for technical articles published as mizchi. |
 
 ### Other
 

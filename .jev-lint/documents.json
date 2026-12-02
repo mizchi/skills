@@ -21,10 +21,8 @@
     "nix-setup/SKILL-ja.md",
     "playwright-test/SKILL.md",
     "playwright-test/SKILL-ja.md",
-    "retrospective-codify/SKILL.md",
-    "retrospective-codify/SKILL-ja.md",
-    "tech-article-reproducibility/SKILL.md",
-    "tech-article-reproducibility/SKILL-ja.md",
+    "mizchi-blog-style/references/reproducibility.md",
+    "mizchi-blog-style/references/reproducibility-ja.md",
     "translate-programming-language/SKILL.md",
     "translate-programming-language/SKILL-ja.md",
     "cloudflare/references/void/guide.md",
@@ -111,20 +109,12 @@
       "path": "playwright-test/SKILL-ja.md",
       "role": "document"
     },
-    "retrospective-codify-en": {
-      "path": "retrospective-codify/SKILL.md",
-      "role": "reference"
-    },
-    "retrospective-codify-ja": {
-      "path": "retrospective-codify/SKILL-ja.md",
-      "role": "document"
-    },
     "tech-article-reproducibility-en": {
-      "path": "tech-article-reproducibility/SKILL.md",
+      "path": "mizchi-blog-style/references/reproducibility.md",
       "role": "reference"
     },
     "tech-article-reproducibility-ja": {
-      "path": "tech-article-reproducibility/SKILL-ja.md",
+      "path": "mizchi-blog-style/references/reproducibility-ja.md",
       "role": "document"
     },
     "translate-programming-language-en": {
@@ -466,38 +456,6 @@
       ]
     },
     {
-      "id": "retrospective-codify",
-      "topic": "Skill workflow, authorization requirements, and declared tool behavior",
-      "mode": "translation",
-      "reference": {
-        "source": "retrospective-codify-en"
-      },
-      "target": {
-        "source": "retrospective-codify-ja"
-      }
-    },
-    {
-      "id": "retrospective-codify-activation",
-      "topic": "Advertised capabilities and activation conditions, including explicit-only versus automatic invocation",
-      "mode": "translation",
-      "reference": {
-        "source": "retrospective-codify-en",
-        "contains": "name: retrospective-codify"
-      },
-      "target": {
-        "source": "retrospective-codify-ja",
-        "contains": "name: retrospective-codify"
-      },
-      "context": [
-        {
-          "source": "retrospective-codify-en"
-        },
-        {
-          "source": "retrospective-codify-ja"
-        }
-      ]
-    },
-    {
       "id": "tech-article-reproducibility",
       "topic": "Skill workflow, authorization requirements, and declared tool behavior",
       "mode": "translation",
@@ -507,27 +465,6 @@
       "target": {
         "source": "tech-article-reproducibility-ja"
       }
-    },
-    {
-      "id": "tech-article-reproducibility-activation",
-      "topic": "Advertised capabilities and activation conditions, including explicit-only versus automatic invocation",
-      "mode": "translation",
-      "reference": {
-        "source": "tech-article-reproducibility-en",
-        "contains": "name: tech-article-reproducibility"
-      },
-      "target": {
-        "source": "tech-article-reproducibility-ja",
-        "contains": "name: tech-article-reproducibility"
-      },
-      "context": [
-        {
-          "source": "tech-article-reproducibility-en"
-        },
-        {
-          "source": "tech-article-reproducibility-ja"
-        }
-      ]
     },
     {
       "id": "translate-programming-language",
