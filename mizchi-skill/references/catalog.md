@@ -21,7 +21,7 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `nodejs` | Publish npm packages with OIDC Trusted Publishing and use the sqlite-vec extension with Node.js. |
+| `nodejs` | Set up pnpm 12, Vite+, and tsrs, publish npm packages with OIDC, or use Node.js with sqlite-vec. |
 
 ### AWS
 

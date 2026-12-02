@@ -31,7 +31,7 @@ The "Install" column may also be:
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | nodejs | `mizchi/skills/nodejs` | The project uses `node:sqlite` with sqlite-vec or needs npm Trusted Publishing |
+| T1 | nodejs | `mizchi/skills/nodejs` | Set up pnpm 12, Vite+, and tsrs, configure npm Trusted Publishing, or use `node:sqlite` with sqlite-vec |
 | T1 | otel | `mizchi/skills/otel` | OpenTelemetry signal and span design, propagation, sampling, Node.js SDK setup, and missing spans after ESM bundling |
 
 ### MoonBit

@@ -64,7 +64,7 @@ The weekly guide includes bundled performance and security review instructions.
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [nodejs](nodejs/) | `nodejs` | Publish npm packages with OIDC Trusted Publishing and use the sqlite-vec extension with Node.js. |
+| [nodejs](nodejs/) | `nodejs` | Set up pnpm 12, Vite+, and tsrs, publish npm packages with OIDC, or use Node.js with sqlite-vec. |
 
 ### AWS
 
