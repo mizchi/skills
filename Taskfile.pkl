@@ -40,12 +40,12 @@ local checkReadme: Task = new {
   }
 }
 
-local testMaintainerPersona: Task = new {
-  name = "test:maintainer-persona"
-  description = "Run node tests for maintainer-persona scripts"
-  cmd = "node --test 'maintainer-persona/scripts/*_test.ts'"
+local testOssMaintainerPersona: Task = new {
+  name = "test:oss-maintainer-persona"
+  description = "Run node tests for oss-maintainer-persona scripts"
+  cmd = "node --test 'oss-maintainer-persona/scripts/*_test.ts'"
   inputs {
-    "maintainer-persona/scripts/*.ts"
+    "oss-maintainer-persona/scripts/*.ts"
   }
 }
 
@@ -120,7 +120,7 @@ local test: Task = new {
   description = "Run repository checks"
   deps {
     testFrontmatter
-    testMaintainerPersona
+    testOssMaintainerPersona
     testOssMaintainer
     testMizchiSkill
     testRexControl
@@ -147,7 +147,7 @@ local preCommit: Task = new {
 tasks {
   checkFrontmatter
   testFrontmatter
-  testMaintainerPersona
+  testOssMaintainerPersona
   testOssMaintainer
   testMizchiSkill
   testRexControl

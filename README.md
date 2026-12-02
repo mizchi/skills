@@ -60,7 +60,6 @@ The weekly guide also uses the `react-expert`, `performance-expert`, and `securi
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [node-sqlite-vec](node-sqlite-vec/) | `node-sqlite-vec` | Combine Node 24+ `node:sqlite` with the `sqlite-vec` extension — extension load, vec0 BigInt rowids, why vitest fails, CLI shebang. |
-| [pi-coding-agent](pi-coding-agent/) | `pi-coding-agent` | Embed `@mariozechner/pi-coding-agent` as a coding-agent runtime in Node scripts, write pi extensions (plugins) with `pi.registerTool` / `pi.on`, package and `pi install` from npm/git, SDK vs `pi --mode rpc`. |
 
 ### AWS
 
@@ -90,7 +89,6 @@ The weekly guide also uses the `react-expert`, `performance-expert`, and `securi
 | [moonbit-js-binding](moonbit-js-binding/) | `moonbit-js-binding` | Write MoonBit bindings to JavaScript with `extern "js"` (Promises, opaque types, esm/cjs/iife). |
 | [gleam-practice](gleam-practice/) | `gleam-practice` | Build and review Gleam projects on the Erlang target (Wisp + Mist, OTP, just, CI). |
 | [translate-programming-language](translate-programming-language/) | `translate-programming-language` | Plan and execute language-to-language migrations with behavior parity — oracles, fixtures, parity tests, compatibility layers. |
-| [ts2moonbit-migration](ts2moonbit-migration/) | `ts2moonbit-migration` | Migrate TypeScript to MoonBit on the `js` target — JS-compatible exported boundary over an idiomatic MoonBit core, using mizchi/js, mizchi/x, mizchi/npm_typed; contract capture, type classification, `.d.ts` diff gate, parity verification. |
 
 ### Graphics / GPU
 
@@ -107,9 +105,7 @@ The weekly guide also uses the `react-expert`, `performance-expert`, and `securi
 
 ### AI / VLM
 
-| Skill | Install path | Description |
-| --- | --- | --- |
-| [vlmkit](vlmkit/) | `vlmkit` | Entry-point for `@mizchi/vlmkit` — VLM-driven frontend toolkit (visual regression, markup synthesis from screenshots, design-token / theme / a11y / i18n audits, 2-stage VLM+LLM CSS auto-repair). Routes to 5 detailed sub-skills shipped under the vlmkit repo's `.claude/skills/`. |
+The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) distributes and maintains its own skill.
 
 ### Formal Methods
 
@@ -135,7 +131,7 @@ The weekly guide also uses the `react-expert`, `performance-expert`, and `securi
 | [oss-maintainer](oss-maintainer/) | `oss-maintainer` | Write and review READMEs, contribution guides, changelogs, and release pages, and check a repository against the OSS release policy. |
 | [npm-release](npm-release/) | `npm-release` | Manual first publish, `npm trust` for OIDC Trusted Publishing, then tag-triggered npm publishes with protected `v*` tags. |
 | [oss-maintainer-review](oss-maintainer-review/) | `oss-maintainer-review` | Review incoming PRs for CI, dependency, and client execution risks before testing contributor code. |
-| [maintainer-persona](maintainer-persona/) | `maintainer-persona` | Measure a target repo's maintainers into an editable persona file, branch by OSS first-time / returning / internal team, draft in Japanese then translate and slop-check against their own PRs, gate the send. |
+| [oss-maintainer-persona](oss-maintainer-persona/) | `oss-maintainer-persona` | Measure a target repo's maintainers into an editable persona file, branch by OSS first-time / returning / internal team, draft in Japanese then translate and slop-check against their own PRs, gate the send. |
 | [utels-project-bootstrap](utels-project-bootstrap/) | `utels-project-bootstrap` | One-shot helper for registering a utels.dev project and writing the returned ingest token into a Worker secret through cf. |
 
 ### Kubernetes
@@ -186,7 +182,7 @@ The [2026-11-16 skill freshness audit](docs/skill-freshness-audit-2026-11-16.md)
 inventories all 76 maintained entrypoints, separates confirmed stale guidance
 from version-specific examples needing revalidation, and prioritizes update
 detection. The [upstream watchlist](docs/skill-upstream-watchlist.json) records
-sources and validation gates for thirteen groups affecting 31 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
+sources and validation gates for 12 groups covering 26 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
 compares declared topics with jev-lint and fails on unreviewed upstream drift.
 It reports candidates without rewriting skills or accepting a baseline automatically.
 Run `just --justfile skill-freshness.justfile check`.

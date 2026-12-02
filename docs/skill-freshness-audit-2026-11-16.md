@@ -16,12 +16,12 @@ Git管理対象と未追跡・非ignoreの追加から、トップレベルの76
 | --- | --- | --- | --- |
 | F01 | 高 | [AWS OIDC](../aws-practice/references/github-oidc-scoped-role.md) | `token.actions.githubusercontent.com:job_workflow_ref` をAWS IAMの直接の条件キーにしている。[GitHubのAWS向け説明](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)ではカスタムclaimをサポートしない。`job_workflow_ref` は再利用可能workflowのclaimであり、任意の通常workflow指定とは異なる。`sub` のカスタマイズを含めて設計し直す必要がある。新しいリポジトリのimmutable subject形式も確認する。[claim仕様](https://docs.github.com/en/actions/reference/security/oidc) |
 | F02 | 高 | [OpenTelemetry](../opentelemetry/SKILL.md)、[Node版](../otel-node/SKILL.md) | `new Resource`、`addSpanProcessor`、単数形`spanProcessor`、旧traceパッケージに依存している。[SDK 2移行](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/upgrade-to-2.x.md)、[SDK 3移行](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md)との食い違い。公開版resources 3.1.1はResourceを型としてexportし、sdk-trace-base 2.12.0はdeprecated。API・SDK・exporterを互換性のある組で固定して例を再検証する。 |
-| F03 | 高 | [vlmkit](../vlmkit/SKILL.md) | インストール例は`@mizchi/vrt`だが、その[公開メタデータ](https://registry.npmjs.org/@mizchi/vrt/latest)のbinは`vrt`。本文の`vlmkit`コマンドは別の[@mizchi/vlmkit](https://registry.npmjs.org/@mizchi/vlmkit/latest)のbin。0.5.0の説明、npm 0.24.0、GitHub release v0.9.1、mainのCHANGELOG 0.27.0が混在する。配布物とmainを分け、インストールから最小コマンドまで検証する。 |
+| F03 | 高 | `vlmkit` | インストール例は`@mizchi/vrt`だが、その[公開メタデータ](https://registry.npmjs.org/@mizchi/vrt/latest)のbinは`vrt`。本文の`vlmkit`コマンドは別の[@mizchi/vlmkit](https://registry.npmjs.org/@mizchi/vlmkit/latest)のbin。0.5.0の説明、npm 0.24.0、GitHub release v0.9.1、mainのCHANGELOG 0.27.0が混在する。配布物とmainを分け、インストールから最小コマンドまで検証する。 |
 | F04 | 高 | frontend-reviewの6入口、weekly | ci/deps/hygiene/security/testing/triageが要求する10種類の`audit-*.sh`等が各スキルにもルートにもない。入口ディレクトリにはSKILL.mdとREADME.mdだけ。取得先・依存宣言もないため、単体インストールした状態では記載どおりの監査を始められない。チェックリストやデータの配布元も含め、同梱または明示した上流依存へ戻す。weeklyにも影響する。 |
 | F05 | 中 | [依存監査](../dep-lib-review/SKILL.md)、[frontend依存監査](../frontend/references/dependencies.md) | 例の`pnpm audit --json`の後に`.vulnerabilities`を読むjqは、手元のpnpm 10.28.2の出力でexit 5。実出力は`actions/advisories/metadata/muted`であり、件数は`metadata.vulnerabilities`。npm形式との混同を解消し、未知の形式を「問題なし」にしない。実行コードと記述を一緒に検証する。[pnpm audit](https://pnpm.io/cli/audit) |
 | F06 | 中 | [Cloudflare参照](../cloudflare-practice/references/deploy/references/workerd/api.md) | `node:fs`・`node:http`・`node:net`を一括して利用不可としている。[公式互換表](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)には対応があり、APIごとの制限とcompatibility dateに依存する。CLIのlegacy例という注記だけでは実行時APIの古さを解消できない。 |
 | F07 | 中 | [APM](../apm-usage/SKILL.md) | 更新手順の中心が`apm install --update`。手元のAPM 0.21.0のhelpですでにdeprecatedとなっており、`apm update`へ案内される。上流releaseは[v0.35.1](https://github.com/microsoft/apm/releases/tag/v0.35.1)。新規導入と固定済み旧版の説明を分け、更新・配置先・lockfileを一時ディレクトリで確認する。 |
-| F08 | 中 | [Pi](../pi-coding-agent/SKILL.md) | 旧`@mariozechner/pi-coding-agent` 0.73.1を説明する一方、リンク先の[現行SDK](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md)は`@earendil-works/pi-coding-agent` 1.5.2で構成も変化している。旧公開版が直ちに動かないとは判定していない。対象世代を明記し、現行版への移行を別途検証する。 |
+| F08 | 中 | `Pi` | 旧`@mariozechner/pi-coding-agent` 0.73.1を説明する一方、リンク先の[現行SDK](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md)は`@earendil-works/pi-coding-agent` 1.5.2で構成も変化している。旧公開版が直ちに動かないとは判定していない。対象世代を明記し、現行版への移行を別途検証する。 |
 | F09 | 中 | [tech-trend-watch](../tech-trend-watch/SKILL.md) | RadarをQuarterlyとする表記は、[公式FAQ](https://www.thoughtworks.com/radar/faq)の年2回と異なる。四半期ごとに「確認する」のは可能だが、新版の発行頻度とは区別する。調査結果の取得先とschemaも公開時に検証する。 |
 
 上表は初回監査時点の記録。追補でF01〜F09を修正した（次節）。NodeとActionsに関する先行変更は後続節に記録した。過去に確認した英日activation条件差やSHA取得手順の曖昧さは、[既存監査](../.jev-lint/AUDIT.md)を参照する。
@@ -137,7 +137,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [gleam-practice](../gleam-practice/SKILL.md) | 監視追加・再検証待ち | 毎日 | Gleam/Hex registry監視追加。全サンプルcompileは未実行 |
 | [justfile](../justfile/SKILL.md) | 棚卸し | 毎日 | just構文・setup action metadata |
 | [k8s-crd-from-typed-schema](../k8s-crd-from-typed-schema/SKILL.md) | 棚卸し | 毎月 | CRD API・schema generator互換性 |
-| [maintainer-persona](../maintainer-persona/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
+| [oss-maintainer-persona](../oss-maintainer-persona/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [metal-practice](../metal-practice/SKILL.md) | 部分検証済み | 四半期 | 先行作業で確認。SDK/OS/device availability変更時に再確認 |
 | [mizchi-blog-style](../mizchi-blog-style/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [moonbit-js-binding](../moonbit-js-binding/SKILL.md) | 部分検証済み | 毎日 | 直接FFI例は検証済み、外部adapter APIは別確認。Node方針修正済み |
@@ -151,7 +151,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [optimizing-descriptions](../optimizing-descriptions/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [otel-node](../otel-node/SKILL.md) | 修正済み | 毎週 | F02: SDK初期化・ESM loader |
 | [performance-expert](../performance-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
-| [pi-coding-agent](../pi-coding-agent/SKILL.md) | 修正済み | 毎日 | F08: package改名・SDK世代を明記。Node方針修正済み |
+| `pi-coding-agent` | 修正済み | 毎日 | F08: package改名・SDK世代を明記。Node方針修正済み |
 | [playwright-cli](../_deprecated/playwright-cli/guide.md) | 棚卸し | 毎週 | test/codegen等のCLIと利用可能なbrowser tool |
 | [playwright-test](../playwright-test/SKILL.md) | 再検証 | 毎日 | runner設定・report・browser/imageの版整合 |
 | [publish-agent-skill](../publish-agent-skill/SKILL.md) | 一部再検証済み | 毎日 | APM 0.35.1のconsumer確認済み。skills 1.8.1は監視追加 |
@@ -170,9 +170,9 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [tech-article-reproducibility](../tech-article-reproducibility/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [tech-trend-watch](../tech-trend-watch/SKILL.md) | 修正済み | 毎週 | F09: Radar発行頻度・調査データの版 |
 | [translate-programming-language](../translate-programming-language/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
-| [ts2moonbit-migration](../ts2moonbit-migration/SKILL.md) | 一部再検証済み | 毎日 | js_core 0.13.0 / x 0.7.0のJS/Native実行済み |
+| `ts2moonbit-migration` | 一部再検証済み | 毎日 | js_core 0.13.0 / x 0.7.0のJS/Native実行済み |
 | [upstream-fix-and-pin](../upstream-fix-and-pin/SKILL.md) | 要確認 | 毎週 | 既存SHA曖昧さ。pnpm build許可設定も版確認 |
 | [utels-project-bootstrap](../utels-project-bootstrap/SKILL.md) | 一部再検証済み | 毎日 | cf secret stdin契約の回帰テスト済み。実登録は別 |
-| [vlmkit](../vlmkit/SKILL.md) | 修正済み | 毎日 | F03: package/binと公開経路の混在 |
+| `vlmkit` | 修正済み | 毎日 | F03: package/binと公開経路の混在 |
 | [void-app](../void-app/SKILL.md) | 一部再検証済み | 毎週 | 1.9.1のreset/redirect・永続化・build済み。全旧実験は別 |
 | [waxa-eval](../waxa-eval/SKILL.md) | 棚卸し | 変更時 | 同一repoのCLI変更時にgrader/ledger契約検証 |

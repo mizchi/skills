@@ -32,7 +32,6 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T1 | node-sqlite-vec | `mizchi/skills/node-sqlite-vec` | Project uses Node 24+ `node:sqlite` with `sqlite-vec` extension for vectors / RAG |
-| T1 | pi-coding-agent | `mizchi/skills/pi-coding-agent` | Embedding `@mariozechner/pi-coding-agent` as a coding-agent runtime in Node scripts |
 | T1 | opentelemetry | `mizchi/skills/opentelemetry` | Signal design (traces/metrics/logs), span naming, context propagation, sampling strategy, OTLP exporter config — read before writing any OTel code |
 | T1 | otel-node | `mizchi/skills/otel-node` | Node.js OTel SDK setup; esbuild ESM bundle silently drops `instrumentation-*` auto-instrumentation — use when spans don't arrive after bundling |
 
@@ -43,7 +42,6 @@ The "Install" column may also be:
 |---|---|---|---|
 | T1 | moonbit-practice | `mizchi/skills/moonbit-practice` | Writing or reviewing MoonBit code (general best practices) |
 | T1 | moonbit-js-binding | `mizchi/skills/moonbit-js-binding` | MoonBit project needs JS FFI (`extern "js"`) for browser / Node / npm packages |
-| T1 | ts2moonbit-migration | `mizchi/skills/ts2moonbit-migration` | Porting an existing TypeScript package to MoonBit on the `js` target while keeping the published JS/`.d.ts` contract |
 | T1 | moonbit-c-binding | `moonbitlang/moonbit-agent-guide/moonbit-c-binding` | MoonBit project links a C library via native FFI |
 | T1 | tuimbt-practice | `mizchi/tui.mbt/skills/tuimbt-practice` | Building terminal UI in MoonBit using `tui.mbt` |
 | T1 | mooncheat | `mizchi/js.mbt/.claude/skills/mooncheat` | MoonBit cheatsheet for syntax / corelibrary lookups while writing `.mbt` |
@@ -159,6 +157,7 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T1 | playwright-test | `mizchi/skills/playwright-test` | **Primary** for any Playwright project. Writing / reviewing E2E tests — no fixed waits, network triggers |
+| T1 | vlmkit | `mizchi/vlmkit` | Visual and semantic verification, including responsive layouts, accessibility, and visual regression |
 | T2 | vrt | `mizchi/vrt` | Visual Regression Testing + a11y semantic verification CLI (`vrt-test`, `vrt`, `vrt-update`, `vrt compare`, `vrt snapshot`, fix-loop, VLM model selection). Repo-root SKILL.md; verify with `apm view` |
 
 ### Frontend review (suite)
@@ -225,7 +224,6 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T3 | translate-programming-language | `mizchi/skills/translate-programming-language` | Porting modules / services / APIs between programming languages with behavior parity |
-| T3 | ts2moonbit-migration | `mizchi/skills/ts2moonbit-migration` | The TypeScript → MoonBit special case of the above (also listed under MoonBit) |
 
 ### Memory / session (mnemo)
 **Signals**: agent needs persistent cross-session memory or session journaling; `mnemo` CLI on PATH

@@ -245,7 +245,6 @@
       "skills": [
         "moonbit-practice",
         "moonbit-js-binding",
-        "ts2moonbit-migration",
         "cloudflare-practice",
         "sqlc-gen-moonbit-safety"
       ],
@@ -269,16 +268,6 @@
         {
           "kind": "github-path",
           "repository": "moonbitlang/async",
-          "path": "moon.mod"
-        },
-        {
-          "kind": "github-path",
-          "repository": "mizchi/js.mbt",
-          "path": "CHANGELOG.md"
-        },
-        {
-          "kind": "github-path",
-          "repository": "mizchi/x",
           "path": "moon.mod"
         },
         {
@@ -317,7 +306,6 @@
         "Read at least the latest three applicable articles; newer guidance wins",
         "Record actual moon/moonc and library versions",
         "Run the existing Wasm, JS, Native and FFI smoke suite",
-        "Revalidate external adapter APIs separately",
         "Treat open PRs as unreleased until they land in a usable toolchain"
       ],
       "topic": "Published release baseline and announced JS Array/FixedArray FFI migration, distinguishing v0.10.19 announcements from explicitly tested v0.10.20 compiler behavior. Do not infer external library API signatures from an update article.",
@@ -332,9 +320,6 @@
         }
       ],
       "targets": [
-        "ts2moonbit-migration/references/toolkit-map.md",
-        "ts2moonbit-migration/references/build-and-publish.md",
-        "ts2moonbit-migration/assets/adapter-smoke/moon.mod",
         "cloudflare-practice/references/mbt-worker-bundle/guide.md"
       ]
     },
@@ -346,8 +331,7 @@
         "publish-agent-skill",
         "skill-finder",
         "skill-selector",
-        "chezmoi-management",
-        "pi-coding-agent"
+        "chezmoi-management"
       ],
       "sources": [
         {
@@ -356,30 +340,8 @@
           "observed": "v0.36.0"
         },
         {
-          "kind": "npm-dist-tag",
-          "package": "@mariozechner/pi-coding-agent",
-          "tag": "latest",
-          "observed": "0.73.1"
-        },
-        {
-          "kind": "npm-dist-tag",
-          "package": "@earendil-works/pi-coding-agent",
-          "tag": "latest",
-          "observed": "1.5.2"
-        },
-        {
-          "kind": "github-path",
-          "repository": "earendil-works/pi",
-          "path": "packages/coding-agent/docs/sdk.md"
-        },
-        {
           "kind": "documentation",
           "url": "https://microsoft.github.io/apm/reference/cli/update/"
-        },
-        {
-          "kind": "github-path",
-          "repository": "earendil-works/pi",
-          "path": "packages/coding-agent/examples/sdk/09-api-keys-and-oauth.ts"
         },
         {
           "kind": "npm-dist-tag",
@@ -407,8 +369,6 @@
         }
       ],
       "validation": [
-        "Track renamed packages and repository redirects",
-        "Compile SDK examples against an explicit package version without model requests",
         "Inspect CLI update/help and target deployment paths in temporary directories",
         "Verify consumer provenance and reload semantics",
         "Do not overwrite global installations during verification"
@@ -417,7 +377,7 @@
         "publish-agent-skill/references/apm.md",
         "publish-agent-skill/references/updates.md"
       ],
-      "topic": "Current APM targeted dependency update commands and the current Pi ModelRuntime/session SDK generation. Keep CLI tool upgrades, dependency updates and explicit old-version baselines distinct.",
+      "topic": "Current APM targeted dependency update commands. Keep CLI tool upgrades, dependency updates and explicit old-version baselines distinct.",
       "comparisons": [
         {
           "path": "apm-usage/SKILL.md",
@@ -426,10 +386,6 @@
         {
           "path": "apm-usage/SKILL-ja.md",
           "heading": "導入・再現・更新を分ける"
-        },
-        {
-          "path": "pi-coding-agent/SKILL.md",
-          "heading": "Model and credential runtime"
         },
         {
           "path": "publish-agent-skill/references/updates.md",
@@ -442,50 +398,6 @@
           "topic": "The npm skills CLI package, Node engine requirement and explicitly dated current package version. Historical 1.7.0 experiments remain historical; do not infer all current CLI behavior from them."
         }
       ]
-    },
-    {
-      "id": "vlmkit",
-      "cadence": "daily",
-      "skills": [
-        "vlmkit"
-      ],
-      "sources": [
-        {
-          "kind": "npm-dist-tag",
-          "package": "@mizchi/vrt",
-          "tag": "latest",
-          "observed": "0.5.0",
-          "bin": "vrt"
-        },
-        {
-          "kind": "npm-dist-tag",
-          "package": "@mizchi/vlmkit",
-          "tag": "latest",
-          "observed": "0.24.0",
-          "bin": "vlmkit"
-        },
-        {
-          "kind": "github-release",
-          "repository": "mizchi/vlmkit",
-          "observed": "v0.9.1"
-        },
-        {
-          "kind": "github-path",
-          "repository": "mizchi/vlmkit",
-          "path": "CHANGELOG.md",
-          "observed": "main documents 0.27.0"
-        }
-      ],
-      "validation": [
-        "Keep npm, GitHub release and main revisions distinct",
-        "Verify that the installed package actually provides the documented binary",
-        "Check CLI help and referenced sub-skill paths",
-        "Run a deterministic HTML comparison without model credentials"
-      ],
-      "targets": [
-        "vlmkit/assets/smoke/package.json"
-      ],
-      "topic": "Published package name and provided CLI binary; npm and upstream main are distinct channels and a pinned smoke dependency is a versioned baseline."
     },
     {
       "id": "otel",

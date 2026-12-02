@@ -1,5 +1,5 @@
 ---
-name: maintainer-persona
+name: oss-maintainer-persona
 description: Write an issue or PR for a repository you do not own so its maintainers can triage it. Measures the target's own history (reviewers, gates, body length, headings, language, how first-time PRs fare) into an editable persona file, branches by context (OSS first-time / OSS returning / another team inside your org), drafts in Japanese and translates only after approval when the target writes English, checks with a fresh reader and a slop lint baselined on the maintainers' own PRs, and gates the send. Use when filing upstream issues, sending a fix or failing-test PR to another project or team, or rewriting a submission that was ignored.
 ---
 
@@ -31,7 +31,7 @@ Set `SK` to the directory containing this `SKILL.md`, and run every command
 from your working repository (where `personas/` lives):
 
 ```bash
-SK=<directory of this SKILL.md>      # e.g. ~/.claude/skills/maintainer-persona
+SK=<directory of this SKILL.md>      # e.g. ~/.claude/skills/oss-maintainer-persona
 S=$SK/scripts
 A=$SK/../ai-index/scripts/slopscore.py
 ```

@@ -1,4 +1,4 @@
-// Pure logic for maintainer-persona: summarise fetched history, classify the
+// Pure logic for oss-maintainer-persona: summarise fetched history, classify the
 // contributor context, render the measured block, merge it into a persona file.
 // No I/O here; measure.ts does the fetching and writing.
 
