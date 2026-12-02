@@ -37,7 +37,7 @@ reports exact eight-line blocks, not AST-level duplication. TypeScript and
 security lexical screens produce candidates, not type/data-flow/auth guarantees.
 Security reports contain file/line/rule only, without source or credential values.
 
-The domain instructions live in each SKILL.md; unavailable historical checklists
+Follow the selected domain guide; unavailable historical checklists
 are not prerequisites. Apply the client's explicit KPI and security requirements,
 record unassessed areas, and avoid inferring that a package is deprecated solely
 from its name, age or popularity. A role/perspective skill can read existing raw

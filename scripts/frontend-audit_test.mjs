@@ -20,7 +20,7 @@ test('an installed collector invoked through a filesystem alias writes its repor
   try {
     const client = join(root, 'client'); mkdirSync(client);
     writeFileSync(join(client, 'package.json'), '{}');
-    cpSync('frontend-review-triage/scripts', join(root, 'skill'), { recursive: true });
+    cpSync('frontend/scripts', join(root, 'skill'), { recursive: true });
     const result = spawnSync(join(root, 'skill/audit-triage.sh'), ['--repo', client], { cwd: root, encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
     const report = JSON.parse(readFileSync(join(client, '.frontend-review/report/latest/raw/triage.json'), 'utf8'));

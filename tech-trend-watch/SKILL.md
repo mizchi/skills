@@ -164,4 +164,4 @@ Write a review doc with:
 ## Related
 
 - `dep-lib-review` — executes the actual update (patch/minor/major batching)
-- `frontend-review-deps` — operational dependency audit with CVE triage and trend-watch scripts
+- `frontend` (`references/dependencies.md`) — operational dependency audit with CVE triage and trend-watch scripts

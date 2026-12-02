@@ -1,7 +1,7 @@
 # スキルの鮮度検査
 
 `jev-lint@0.8.0` と公式の上流情報を組み合わせ、古くなった説明を検出する。
-[監視リスト](skill-upstream-watchlist.json)は13グループ・31スキルを対象にする。
+[監視リスト](skill-upstream-watchlist.json)は13グループ・29スキルを対象にする。
 [全76スキルの棚卸し](skill-freshness-audit-2026-11-16.md)とは範囲が異なる。
 低変動の原則まで、毎日のAPI検証が済んだとは扱わない。
 
@@ -31,7 +31,7 @@ pnpmのJSON形式は固定したpnpmによる読み取り専用の `pnpm audit -
 モデルの記憶だけでAPIの正誤を判断させない。長い出典は話題に関連する箇所を抜粋し、
 URL・revision・全文digest・抜粋の有無をレポートに残す。
 `comparisons` が意味比較の範囲、`skills` と `targets` が変更監視の範囲である。
-31スキルすべての全APIを意味比較するという意味ではない。
+29スキルすべての全APIを意味比較するという意味ではない。
 
 上流digestの変更は、意味比較が一致しても要確認になる。新しいリリースの存在だけで
 過去の動作記録を誤りとはしない。本文は自動書き換え・自動承認しない。
@@ -95,6 +95,5 @@ workflowをdefault branchへ反映すると定期実行が有効になる。
 | フロントエンド監査 | `pnpm test:frontend-audit`、`pnpm test:audit-report`、`pnpm frontend:sync:check`。単体配置・空白パス・未知値の扱い |
 
 フロントエンド監査コードの正本は `scripts/frontend-audit.mjs` と
-`dep-lib-review/scripts/audit-report.mjs`。編集後に `pnpm frontend:sync` で各スキルへ
-複製し、`--check` で差分を検知する。各入口の [収集契約](../frontend-review-triage/references/collection-contract.md)に
+`dep-lib-review/scripts/audit-report.mjs`。編集後に `pnpm frontend:sync` で `frontend/scripts/` へ複製し、`--check` で差分を検知する。[収集契約](../frontend/references/collection-contract.md)に
 収集範囲と未測定の扱いを記載している。

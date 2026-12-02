@@ -49,21 +49,11 @@ pkf run check:readme   # CI: verify they are in sync
 
 ### Frontend
 
-A toolkit for frontend consulting engagements. Install skills from `mizchi/skills/<skill-name>`.
-
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [frontend-review-triage](frontend-review-triage/) | `frontend-review-triage` | Day 0 initial assessment — scorecard, top 3 risks, app classification. |
-| [frontend-review-ci](frontend-review-ci/) | `frontend-review-ci` | CI timing analysis — bottleneck identification, sharding/cache/concurrency recommendations. |
-| [frontend-review-hygiene](frontend-review-hygiene/) | `frontend-review-hygiene` | Code quality — TypeScript strictness, lint, dead code, duplication. |
-| [frontend-review-deps](frontend-review-deps/) | `frontend-review-deps` | Dependency health — freshness, CVE triage with attack-vector weighting, Tier 1/2/3 library detection. |
-| [frontend-review-testing](frontend-review-testing/) | `frontend-review-testing` | Testing posture — vitest coverage, Playwright config, VRT setup. |
-| [frontend-review-security](frontend-review-security/) | `frontend-review-security` | Security review — HTML sinks, auth/token storage, route guards, env var exposure, AI self-pentest. |
-| [frontend-review-state](frontend-review-state/) | `frontend-review-state` | State management architecture — server/URL/form/UI classification, Jotai/Zustand/Redux anti-patterns. |
-| [frontend-review-performance](frontend-review-performance/) | `frontend-review-performance` | Rendering performance — profiler-first, memo correctness, virtual scroll, useTransition. |
-| [frontend-review-weekly](frontend-review-weekly/) | `frontend-review-weekly` | Weekly orchestrator — runs all domain skills, diffs KPIs, files repeat-finding issues. |
+| [frontend](frontend/) | `frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
 
-Perspective sub-skills (invoked by `frontend-review-weekly`): `frontend-expert`, `react-expert`, `performance-expert`, `security-expert`, `frontend-ops-expert`.
+The weekly guide also uses the `react-expert`, `performance-expert`, and `security-expert` perspectives.
 
 ### Node.js
 
@@ -89,10 +79,7 @@ Perspective sub-skills (invoked by `frontend-review-weekly`): `frontend-expert`,
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [sql-lint](sql-lint/) | `sql-lint` | Static lint for sqlc-style SQL catalogs — duplicate query names, missing semicolons, SELECT *, double-wildcard LIKE. |
-| [sql-plan-audit](sql-plan-audit/) | `sql-plan-audit` | Run EXPLAIN QUERY PLAN against every query in a sqlc catalog and diff plans against baseline. |
-| [sql-schema-audit](sql-schema-audit/) | `sql-schema-audit` | Index coverage and N+1 review aids for SQLite/D1 schemas with a sqlc catalog. |
-| [sql-security](sql-security/) | `sql-security` | SQL injection screening for host code (MoonBit / TS / Rust) plus secretlint setup notes. |
+| [database](database/) | `database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
 | [sqlc-gen-moonbit-safety](sqlc-gen-moonbit-safety/) | `sqlc-gen-moonbit-safety` | Post-generation safety checks for sqlc-gen-moonbit + Cloudflare D1 — BigInt-bind hangs (D1 1101) and SQL placeholder mix. |
 
 ### Languages

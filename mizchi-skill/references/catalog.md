@@ -9,15 +9,7 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `frontend-review-triage` | Day 0 initial assessment — scorecard, top 3 risks, app classification. |
-| `frontend-review-ci` | CI timing analysis — bottleneck identification, sharding/cache/concurrency recommendations. |
-| `frontend-review-hygiene` | Code quality — TypeScript strictness, lint, dead code, duplication. |
-| `frontend-review-deps` | Dependency health — freshness, CVE triage with attack-vector weighting, Tier 1/2/3 library detection. |
-| `frontend-review-testing` | Testing posture — vitest coverage, Playwright config, VRT setup. |
-| `frontend-review-security` | Security review — HTML sinks, auth/token storage, route guards, env var exposure, AI self-pentest. |
-| `frontend-review-state` | State management architecture — server/URL/form/UI classification, Jotai/Zustand/Redux anti-patterns. |
-| `frontend-review-performance` | Rendering performance — profiler-first, memo correctness, virtual scroll, useTransition. |
-| `frontend-review-weekly` | Weekly orchestrator — runs all domain skills, diffs KPIs, files repeat-finding issues. |
+| `frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
 
 ### Node.js
 
@@ -43,10 +35,7 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `sql-lint` | Static lint for sqlc-style SQL catalogs — duplicate query names, missing semicolons, SELECT *, double-wildcard LIKE. |
-| `sql-plan-audit` | Run EXPLAIN QUERY PLAN against every query in a sqlc catalog and diff plans against baseline. |
-| `sql-schema-audit` | Index coverage and N+1 review aids for SQLite/D1 schemas with a sqlc catalog. |
-| `sql-security` | SQL injection screening for host code (MoonBit / TS / Rust) plus secretlint setup notes. |
+| `database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
 | `sqlc-gen-moonbit-safety` | Post-generation safety checks for sqlc-gen-moonbit + Cloudflare D1 — BigInt-bind hangs (D1 1101) and SQL placeholder mix. |
 
 ### Languages
@@ -148,8 +137,6 @@ asks for that skill or its job by name.
 | `actions-ci-tuning` | Use when auditing or improving GitHub Actions workflows for a project. |
 | `ai-index` | Method and tooling for measuring how AI-generated a piece of prose reads, in Japanese or English. |
 | `dep-lib-review` | Periodic dependency review for Node.js/pnpm projects — outdated package triage, security audit, update batching strategy (patch/minor/major), validation checklist. |
-| `frontend-expert` | Frontend architect perspective for the weekly review. Focuses on component design, state management, DOM usage, developer experience, and build configuration. |
-| `frontend-ops-expert` | Frontend Ops specialist perspective for the weekly review. Focuses on CI/CD, Scheduler, KPI ratchet, release process, Renovate / Dependabot health. |
 | `natural-writing-en` | English prose norm for writing explanatory text that does not read as machine-generated. |
 | `natural-writing-ja` | Japanese prose norm for writing explanatory text that does not read as machine-generated. |
 | `performance-expert` | Performance specialist perspective for the weekly review. Focuses on bundle size, LCP / CLS / INP, avoidable re-work, image and font optimization. |

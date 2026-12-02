@@ -145,10 +145,7 @@ The "Install" column may also be:
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | sql-lint | `mizchi/skills/sql-lint` | Static lint pass on a sqlc-style SQL catalog — duplicate query names, missing semicolons, `SELECT *`, double-wildcard `LIKE` |
-| T1 | sql-plan-audit | `mizchi/skills/sql-plan-audit` | `EXPLAIN QUERY PLAN` baseline diff on a sqlc catalog — detect new full-table SCANs or `TEMP B-TREE` sorts introduced by a PR |
-| T1 | sql-schema-audit | `mizchi/skills/sql-schema-audit` | Index coverage + N+1 review for a SQLite/D1 schema — unused indexes, unindexed scans, `for`-loop query calls |
-| T1 | sql-security | `mizchi/skills/sql-security` | SQL injection screening in MoonBit / TS / Rust host code — flags template-literal / string-concat SQL builders |
+| T1 | database | `mizchi/skills/database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
 | T1 | sqlc-gen-moonbit-safety | `mizchi/skills/sqlc-gen-moonbit-safety` | Post-generation safety gate for `sqlc-gen-moonbit` + Cloudflare D1 — BigInt-bind hang (D1 1101) and placeholder mix checks |
 | T3 | codegen-apply-verify | `mizchi/mnemo/skills/codegen-apply-verify` | Adding a `--verify` CI gate to any code-generation step — exits non-zero if generated output has drifted from committed patches |
 | T3 | d1-query-telemetry | `mizchi/mnemo/skills/d1-query-telemetry` | Adding per-D1-query OTEL child spans and slow-query `console.warn` to a Cloudflare Worker via a transparent `Proxy` wrapper |
@@ -169,17 +166,7 @@ The "Install" column may also be:
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | frontend-review-weekly | `mizchi/skills/frontend-review-weekly` | **Orchestrator** for the weekly AI review — dispatches all 8 domain skills and the 5 perspective sub-skills |
-| T1 | frontend-review-triage | `mizchi/skills/frontend-review-triage` | Initial frontend-review assessment ("triage", day-1) — scorecard, top-3 risks, app classification |
-| T1 | frontend-review-ci | `mizchi/skills/frontend-review-ci` | CI is slow (>10 min), flaky, or you want to optimize GitHub Actions for a frontend project |
-| T1 | frontend-review-hygiene | `mizchi/skills/frontend-review-hygiene` | Code-hygiene audit — TypeScript strictness, lint, dead code, duplication |
-| T1 | frontend-review-deps | `mizchi/skills/frontend-review-deps` | Dependency health — freshness, CVE triage with attack-vector weighting, Tier 1/2/3 library detection |
-| T1 | frontend-review-testing | `mizchi/skills/frontend-review-testing` | Test-infrastructure audit — vitest coverage, playwright config, Testing Library usage, VRT setup |
-| T1 | frontend-review-security | `mizchi/skills/frontend-review-security` | Frontend security review — HTML sinks, auth/token storage, route guards, env var exposure, AI self-pentest |
-| T1 | frontend-review-state | `mizchi/skills/frontend-review-state` | State management architecture review — server/URL/form/UI classification, Jotai/Zustand/Redux anti-patterns |
-| T1 | frontend-review-performance | `mizchi/skills/frontend-review-performance` | Rendering performance review — profiler-first, memo correctness, virtual scroll, `useTransition` |
-| T2 | frontend-expert | `mizchi/skills/frontend-expert` | Frontend-architect perspective sub-skill (component design, state, DOM usage) |
-| T2 | frontend-ops-expert | `mizchi/skills/frontend-ops-expert` | Frontend-Ops perspective sub-skill (CI/CD, scheduler, KPI ratchet, release process) |
+| T1 | frontend | `mizchi/skills/frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
 | T2 | performance-expert | `mizchi/skills/performance-expert` | Performance perspective sub-skill (bundle size, LCP / CLS / INP, avoidable work) |
 | T2 | react-expert | `mizchi/skills/react-expert` | React-specialist perspective sub-skill (hooks, re-rendering, Suspense / RSC) |
 | T2 | security-expert | `mizchi/skills/security-expert` | Security-specialist perspective sub-skill (XSS / CSRF, authz boundaries, input validation) |

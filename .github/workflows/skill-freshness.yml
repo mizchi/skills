@@ -12,7 +12,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'skill-freshness.justfile'
-      - 'frontend-review-*/**'
+      - 'frontend/**'
       - 'dep-lib-review/**'
   push:
     paths:
@@ -25,7 +25,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'skill-freshness.justfile'
-      - 'frontend-review-*/**'
+      - 'frontend/**'
       - 'dep-lib-review/**'
   schedule:
     - cron: '23 21 * * *'

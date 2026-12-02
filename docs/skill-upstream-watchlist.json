@@ -627,7 +627,7 @@
         "playwright-test",
         "actions-ci-tuning",
         "node-sqlite-vec",
-        "frontend-review-testing"
+        "frontend"
       ],
       "sources": [
         {
@@ -666,6 +666,9 @@
           "path": "playwright-test/SKILL.md",
           "heading": "Shard x Browser Matrix (Multiple Browsers in Parallel)"
         }
+      ],
+      "targets": [
+        "frontend/references/testing.md"
       ]
     },
     {
@@ -673,9 +676,8 @@
       "cadence": "weekly",
       "skills": [
         "dep-lib-review",
-        "frontend-review-deps",
+        "frontend",
         "upstream-fix-and-pin",
-        "frontend-review-weekly",
         "tech-trend-watch"
       ],
       "sources": [
@@ -719,7 +721,9 @@
       ],
       "targets": [
         "dep-lib-review/scripts/audit-report.mjs",
-        "frontend-review-deps/scripts/audit-report.mjs"
+        "frontend/scripts/audit-report.mjs",
+        "frontend/references/dependencies.md",
+        "frontend/references/weekly.md"
       ],
       "topic": "Only the current pnpm audit report schema versus the documented normalizer, and the Thoughtworks Radar publication frequency (distinct from a quarterly review schedule). Do not infer package deprecation from release age.",
       "comparisons": [
@@ -729,7 +733,7 @@
           "topic": "The JSON schema of the explicitly tested pnpm 10.28.2 audit command: advisories and metadata.vulnerabilities versus npm-style top-level vulnerabilities. Other pnpm versions and our own normalizer logic are separate."
         },
         {
-          "path": "frontend-review-deps/SKILL.md",
+          "path": "frontend/references/dependencies.md",
           "contains": "The checked pnpm 10.28.2",
           "topic": "The JSON schema of the explicitly tested pnpm 10.28.2 audit command: advisories and metadata.vulnerabilities versus npm-style top-level vulnerabilities. Other pnpm versions and our own normalizer logic are separate."
         },
@@ -971,27 +975,17 @@
     }
   ],
   "requiredResources": [
-    "frontend-review-triage/scripts/audit-report.mjs",
-    "frontend-review-triage/scripts/audit-triage.sh",
-    "frontend-review-triage/scripts/frontend-audit.mjs",
-    "frontend-review-ci/scripts/audit-ci.sh",
-    "frontend-review-ci/scripts/audit-report.mjs",
-    "frontend-review-ci/scripts/frontend-audit.mjs",
-    "frontend-review-deps/scripts/audit-deps.sh",
-    "frontend-review-deps/scripts/audit-report.mjs",
-    "frontend-review-deps/scripts/audit-trend-watch.sh",
-    "frontend-review-deps/scripts/frontend-audit.mjs",
-    "frontend-review-hygiene/scripts/audit-lint.sh",
-    "frontend-review-hygiene/scripts/audit-report.mjs",
-    "frontend-review-hygiene/scripts/audit-similarity.sh",
-    "frontend-review-hygiene/scripts/audit-typescript.sh",
-    "frontend-review-hygiene/scripts/frontend-audit.mjs",
-    "frontend-review-security/scripts/audit-report.mjs",
-    "frontend-review-security/scripts/audit-security.sh",
-    "frontend-review-security/scripts/frontend-audit.mjs",
-    "frontend-review-testing/scripts/audit-coverage.sh",
-    "frontend-review-testing/scripts/audit-report.mjs",
-    "frontend-review-testing/scripts/frontend-audit.mjs",
+    "frontend/scripts/audit-report.mjs",
+    "frontend/scripts/audit-triage.sh",
+    "frontend/scripts/frontend-audit.mjs",
+    "frontend/scripts/audit-ci.sh",
+    "frontend/scripts/audit-deps.sh",
+    "frontend/scripts/audit-trend-watch.sh",
+    "frontend/scripts/audit-lint.sh",
+    "frontend/scripts/audit-similarity.sh",
+    "frontend/scripts/audit-typescript.sh",
+    "frontend/scripts/audit-security.sh",
+    "frontend/scripts/audit-coverage.sh",
     "dep-lib-review/scripts/audit-report.mjs"
   ]
 }

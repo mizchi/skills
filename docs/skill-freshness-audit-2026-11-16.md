@@ -18,7 +18,7 @@ Git管理対象と未追跡・非ignoreの追加から、トップレベルの76
 | F02 | 高 | [OpenTelemetry](../opentelemetry/SKILL.md)、[Node版](../otel-node/SKILL.md) | `new Resource`、`addSpanProcessor`、単数形`spanProcessor`、旧traceパッケージに依存している。[SDK 2移行](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/upgrade-to-2.x.md)、[SDK 3移行](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md)との食い違い。公開版resources 3.1.1はResourceを型としてexportし、sdk-trace-base 2.12.0はdeprecated。API・SDK・exporterを互換性のある組で固定して例を再検証する。 |
 | F03 | 高 | [vlmkit](../vlmkit/SKILL.md) | インストール例は`@mizchi/vrt`だが、その[公開メタデータ](https://registry.npmjs.org/@mizchi/vrt/latest)のbinは`vrt`。本文の`vlmkit`コマンドは別の[@mizchi/vlmkit](https://registry.npmjs.org/@mizchi/vlmkit/latest)のbin。0.5.0の説明、npm 0.24.0、GitHub release v0.9.1、mainのCHANGELOG 0.27.0が混在する。配布物とmainを分け、インストールから最小コマンドまで検証する。 |
 | F04 | 高 | frontend-reviewの6入口、weekly | ci/deps/hygiene/security/testing/triageが要求する10種類の`audit-*.sh`等が各スキルにもルートにもない。入口ディレクトリにはSKILL.mdとREADME.mdだけ。取得先・依存宣言もないため、単体インストールした状態では記載どおりの監査を始められない。チェックリストやデータの配布元も含め、同梱または明示した上流依存へ戻す。weeklyにも影響する。 |
-| F05 | 中 | [依存監査](../dep-lib-review/SKILL.md)、[frontend依存監査](../frontend-review-deps/SKILL.md) | 例の`pnpm audit --json`の後に`.vulnerabilities`を読むjqは、手元のpnpm 10.28.2の出力でexit 5。実出力は`actions/advisories/metadata/muted`であり、件数は`metadata.vulnerabilities`。npm形式との混同を解消し、未知の形式を「問題なし」にしない。実行コードと記述を一緒に検証する。[pnpm audit](https://pnpm.io/cli/audit) |
+| F05 | 中 | [依存監査](../dep-lib-review/SKILL.md)、[frontend依存監査](../frontend/references/dependencies.md) | 例の`pnpm audit --json`の後に`.vulnerabilities`を読むjqは、手元のpnpm 10.28.2の出力でexit 5。実出力は`actions/advisories/metadata/muted`であり、件数は`metadata.vulnerabilities`。npm形式との混同を解消し、未知の形式を「問題なし」にしない。実行コードと記述を一緒に検証する。[pnpm audit](https://pnpm.io/cli/audit) |
 | F06 | 中 | [Cloudflare参照](../cloudflare-practice/references/deploy/references/workerd/api.md) | `node:fs`・`node:http`・`node:net`を一括して利用不可としている。[公式互換表](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)には対応があり、APIごとの制限とcompatibility dateに依存する。CLIのlegacy例という注記だけでは実行時APIの古さを解消できない。 |
 | F07 | 中 | [APM](../apm-usage/SKILL.md) | 更新手順の中心が`apm install --update`。手元のAPM 0.21.0のhelpですでにdeprecatedとなっており、`apm update`へ案内される。上流releaseは[v0.35.1](https://github.com/microsoft/apm/releases/tag/v0.35.1)。新規導入と固定済み旧版の説明を分け、更新・配置先・lockfileを一時ディレクトリで確認する。 |
 | F08 | 中 | [Pi](../pi-coding-agent/SKILL.md) | 旧`@mariozechner/pi-coding-agent` 0.73.1を説明する一方、リンク先の[現行SDK](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md)は`@earendil-works/pi-coding-agent` 1.5.2で構成も変化している。旧公開版が直ちに動かないとは判定していない。対象世代を明記し、現行版への移行を別途検証する。 |
@@ -122,17 +122,17 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [flaker-storage-cache-on-ci](../flaker-storage-cache-on-ci/SKILL.md) | 棚卸し | 毎日 | CLI・storage schema・Actionとcache保存仕様 |
 | [formal-methods-drift-guard](../formal-methods-drift-guard/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [formal-methods-reconciler](../formal-methods-reconciler/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
-| [frontend-expert](../frontend-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
-| [frontend-ops-expert](../frontend-ops-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
-| [frontend-review-ci](../frontend-review-ci/SKILL.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
-| [frontend-review-deps](../frontend-review-deps/SKILL.md) | 修正済み | 毎週 | F04/F05: 未同梱runner・JSON parser |
-| [frontend-review-hygiene](../frontend-review-hygiene/SKILL.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
-| [frontend-review-performance](../frontend-review-performance/SKILL.md) | 棚卸し | 毎月 | 観点とframework依存部分を分離し、参照checklistを確認 |
-| [frontend-review-security](../frontend-review-security/SKILL.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
-| [frontend-review-state](../frontend-review-state/SKILL.md) | 棚卸し | 毎月 | 観点とframework依存部分を分離し、参照checklistを確認 |
-| [frontend-review-testing](../frontend-review-testing/SKILL.md) | 修正済み | 毎週 | F04: 呼び出す監査runnerが未同梱 |
-| [frontend-review-triage](../frontend-review-triage/SKILL.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
-| [frontend-review-weekly](../frontend-review-weekly/SKILL.md) | 修正済み | 毎週 | F04: 収集runnerと外部skill依存 |
+| [frontend-expert](../frontend/references/architecture.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
+| [frontend-ops-expert](../frontend/references/operations.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
+| [frontend-review-ci](../frontend/references/ci.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
+| [frontend-review-deps](../frontend/references/dependencies.md) | 修正済み | 毎週 | F04/F05: 未同梱runner・JSON parser |
+| [frontend-review-hygiene](../frontend/references/hygiene.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
+| [frontend-review-performance](../frontend/references/performance.md) | 棚卸し | 毎月 | 観点とframework依存部分を分離し、参照checklistを確認 |
+| [frontend-review-security](../frontend/references/security.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
+| [frontend-review-state](../frontend/references/state.md) | 棚卸し | 毎月 | 観点とframework依存部分を分離し、参照checklistを確認 |
+| [frontend-review-testing](../frontend/references/testing.md) | 修正済み | 毎週 | F04: 呼び出す監査runnerが未同梱 |
+| [frontend-review-triage](../frontend/references/triage.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
+| [frontend-review-weekly](../frontend/references/weekly.md) | 修正済み | 毎週 | F04: 収集runnerと外部skill依存 |
 | [gh-fix-ci](../gh-fix-ci/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [gleam-practice](../gleam-practice/SKILL.md) | 監視追加・再検証待ち | 毎日 | Gleam/Hex registry監視追加。全サンプルcompileは未実行 |
 | [justfile](../justfile/SKILL.md) | 棚卸し | 毎日 | just構文・setup action metadata |
@@ -161,10 +161,10 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [security-expert](../security-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
 | [skill-finder](../skill-finder/SKILL.md) | 棚卸し | 毎日 | 公式catalog・探索先・評価runnerの互換性 |
 | [skill-selector](../skill-selector/SKILL.md) | 棚卸し | 毎日 | catalogと実配布先の対応 |
-| [sql-lint](../sql-lint/SKILL.md) | 修正済み | 四半期 | Node 24方針、CLI正常系確認 |
-| [sql-plan-audit](../sql-plan-audit/SKILL.md) | 修正済み | 四半期 | Node 24方針、実DBのSEARCH plan確認 |
-| [sql-schema-audit](../sql-schema-audit/SKILL.md) | 修正済み | 四半期 | Node 24方針、実DBのindex監査確認 |
-| [sql-security](../sql-security/SKILL.md) | 修正済み | 四半期 | Node 24方針、正常系と検出exit 1確認 |
+| [sql-lint](../database/references/lint.md) | 修正済み | 四半期 | Node 24方針、CLI正常系確認 |
+| [sql-plan-audit](../database/references/query-plans.md) | 修正済み | 四半期 | Node 24方針、実DBのSEARCH plan確認 |
+| [sql-schema-audit](../database/references/schema.md) | 修正済み | 四半期 | Node 24方針、実DBのindex監査確認 |
+| [sql-security](../database/references/security.md) | 修正済み | 四半期 | Node 24方針、正常系と検出exit 1確認 |
 | [sqlc-gen-moonbit-safety](../sqlc-gen-moonbit-safety/SKILL.md) | 部分検証済み | 毎日 | 既存gateは配布済み。generator/D1/JS ABI変更を監視 |
 | [stryker-js](../_deprecated/stryker-js/guide.md) | 棚卸し | 毎日 | runner peer・mutation report契約・Action pins |
 | [tech-article-reproducibility](../tech-article-reproducibility/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
