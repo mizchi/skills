@@ -62,7 +62,7 @@ moon add mizchi/x
 Use this **instead of** hand-binding `node:fs`/`node:http`/`node:child_process` whenever the ported code should also be runnable natively. The checked module depends on `moonbitlang/x` and `moonbitlang/regexp`; inspect its manifest when upgrading.
 
 ### `mizchi/cloudflare` — Cloudflare Workers (separate repo)
-Workers runtime bindings. Pair with `cloudflare-mbt-worker-bundle` for the build/bundle step.
+Workers runtime bindings. Pair with `cloudflare-practice` for the build/bundle step.
 ```bash
 moon add mizchi/cloudflare
 ```

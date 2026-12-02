@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cloudflare Practice"
+  short_description: "Workers deployment, Access, CI rollback, and telemetry"
+  icon_small: "./references/deploy/assets/cloudflare-small.svg"
+  icon_large: "./references/deploy/assets/cloudflare.png"
+  default_prompt: "Use $cloudflare-practice to plan this Worker deployment."

@@ -13,8 +13,6 @@ on:
       - "cloudflare.justfile"
       - "cloudflare-*/**"
       - "utels-project-bootstrap/**"
-      - "stryker-js/**"
-      - "stryker.justfile"
       - "publish-agent-skill/**"
       - "publish-agent-skill.justfile"
       - ".jev-lint/**"
@@ -34,8 +32,6 @@ on:
       - "cloudflare.justfile"
       - "cloudflare-*/**"
       - "utels-project-bootstrap/**"
-      - "stryker-js/**"
-      - "stryker.justfile"
       - "publish-agent-skill/**"
       - "publish-agent-skill.justfile"
       - ".jev-lint/**"
@@ -79,10 +75,8 @@ jobs:
       - name: Replay calibrated skill rules without API requests
         run: pnpm lint:skills:replay
       - name: Test cf deployment and secret helpers
-        run: node --test cloudflare-workers-cd-rollback/assets/scripts/deployment-state.test.ts utels-project-bootstrap/assets/scripts/setup-utels.test.ts cloudflare-mbt-worker-bundle/assets/scripts/check-worker-bundle.test.ts
+        run: node --test cloudflare-practice/references/workers-cd-rollback/assets/scripts/deployment-state.test.ts utels-project-bootstrap/assets/scripts/setup-utels.test.ts cloudflare-practice/references/mbt-worker-bundle/assets/scripts/check-worker-bundle.test.ts
       - name: Test CD workflow credential delivery
-        run: ruby cloudflare-workers-cd-rollback/assets/scripts/workflow-credentials_test.rb
-      - name: Test Stryker setup helpers
-        run: node --test stryker-js/tests/*.test.mjs
+        run: ruby cloudflare-practice/references/workers-cd-rollback/assets/scripts/workflow-credentials_test.rb
       - name: Test skill installation verifier
         run: node --test publish-agent-skill/tests/*.test.mjs

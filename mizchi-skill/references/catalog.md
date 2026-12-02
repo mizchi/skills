@@ -30,20 +30,14 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `aws-ecs-codedeploy-blue-green` | ECS blue/green — recommends ALB-native weighted routing; covers CodeDeploy for teams already using it. |
-| `aws-ecs-service-connect-ipv6` | Diagnose and work around ECS Service Connect DNS aliases returning IPv6 addresses to IPv4-only Fargate tasks. |
-| `aws-github-oidc-scoped-role` | GitHub Actions OIDC trust pattern — `job_workflow_ref` scoping vs `sub` alone, Bedrock cross-region inference ARNs, required `aws-marketplace` permissions, ReadOnlyAccess + explicit Deny for AI agent roles. |
-| `aws-vault-mfa-iam` | Configure aws-vault for IAM APIs blocked by MFA-required policies; FIDO2 passkey + virtual TOTP setup. |
+| `aws-practice` | ECS blue/green deployments and Service Connect IPv6, GitHub OIDC roles, Bedrock permissions, and aws-vault MFA. |
 
 ### Cloudflare
 
 | Skill | Use for |
 | --- | --- |
 | `void-app` | Build full-stack apps with Void and Vite+ — React Pages, typed loaders/actions/forms, D1 migrations, tests, and deployment. 日本語チートシート |
-| `cloudflare-deploy` | Deploy Workers and platform resources through cf and typed configuration. |
-| `cloudflare-access-app-setup` | One-shot Cloudflare Access self-hosted application provisioning via the API — app + email allowlist policy + service token. |
-| `cloudflare-workers-otel-utels` | Cloudflare Worker telemetry — OTLP traces / metrics / logs + utels error tracking + D1 Proxy slow-query warnings. |
-| `cloudflare-mbt-worker-bundle` | Bundle a Cloudflare Worker that combines MoonBit core code with a TypeScript entry. |
+| `cloudflare-practice` | Deploy with cf, provision Access, bundle MoonBit Workers, configure CI rollback, and instrument Worker and D1 requests. |
 
 ### SQL
 
@@ -76,15 +70,12 @@ asks for that skill or its job by name.
 | Skill | Use for |
 | --- | --- |
 | `hyperfine-benchmark` | Command-level benchmarks with hyperfine 2.x — 2.0 migration, choosing a metric that can show the change (wall time vs instructions vs memory), noise control, vetting a number, CI regression checks. |
-| `playwright-cli` | Run Playwright via terminal CLI (test runner, codegen, screenshot, CI sharding). |
-| `stryker-js` | Measure JavaScript/TypeScript test quality with StrykerJS; run Git diff mutations in CI and use surviving mutants to improve assertions locally. Includes setup snippets and AI-readable reports. |
 | `playwright-test` | Playwright Test (E2E) best practices — no fixed waits, network triggers, DnD, CI sharding/retry. |
 
 ### AI / VLM
 
 | Skill | Use for |
 | --- | --- |
-| `review-image` | Review screenshots or generated images with OpenRouter vision models via Deno scripts; includes a strict CI `pass/fail` wrapper for VRT prechecks. |
 | `vlmkit` | Entry-point for `@mizchi/vlmkit` — VLM-driven frontend toolkit (visual regression, markup synthesis from screenshots, design-token / theme / a11y / i18n audits, 2-stage VLM+LLM CSS auto-repair). Routes to 5 detailed sub-skills shipped under the vlmkit repo's `.claude/skills/`. |
 
 ### Formal Methods
@@ -103,7 +94,6 @@ asks for that skill or its job by name.
 | `ast-grep-practice` | Run ast-grep as a project lint tool — `sgconfig.yml`, fix/rewrite rules, constraints, CI. |
 | `chezmoi-management` | mizchi's personal chezmoi dotfiles workflow (diff/apply, skill placement, APM vs chezmoi boundary). (explicit only) |
 | `conventional-changelog` | Conventional Commits + CHANGELOG generator comparison (release-please, changesets, git-cliff, towncrier). |
-| `dotenvx` | dotenvx reference for existing adoption or explicit user choice (encryption, multi-env, CI). |
 | `bazel-build-cache` | When Bazel pays off (artifacts crossing languages, multi-minute CI builds, shared cache) and how to cache it — Bzlmod on Bazel 9, a GitHub Actions cache that actually updates, a hygiene check, cache-miss diagnosis. |
 | `justfile` | `just` command runner reference with GitHub Actions examples. |
 | `nix-setup` | Requested or existing Nix environments — flakes, per-language templates, direnv, CI; devbox only when already adopted or explicitly selected. |
@@ -129,7 +119,6 @@ asks for that skill or its job by name.
 | `otel-node` | Node.js OTel setup — SDK init, auto-instrumentation, and the esbuild ESM silent-failure gotcha. |
 | `gh-fix-ci` | Debug and fix failing GitHub Actions PR checks via `gh`. |
 | `flaker-storage-cache-on-ci` | Persist flaker's DuckDB storage across GitHub Actions via `actions/cache@v6` with sliding key. |
-| `cloudflare-workers-cd-rollback` | GitHub Actions CD for a Cloudflare Worker with auto-rollback on smoke failure. |
 
 ### Process / Meta
 
@@ -158,7 +147,6 @@ asks for that skill or its job by name.
 | --- | --- |
 | `actions-ci-tuning` | Use when auditing or improving GitHub Actions workflows for a project. |
 | `ai-index` | Method and tooling for measuring how AI-generated a piece of prose reads, in Japanese or English. |
-| `chloe-chat` | Persistent backstory and episodic memory for the Chloe persona, with semantic (RAG) recall. |
 | `dep-lib-review` | Periodic dependency review for Node.js/pnpm projects — outdated package triage, security audit, update batching strategy (patch/minor/major), validation checklist. |
 | `frontend-expert` | Frontend architect perspective for the weekly review. Focuses on component design, state management, DOM usage, developer experience, and build configuration. |
 | `frontend-ops-expert` | Frontend Ops specialist perspective for the weekly review. Focuses on CI/CD, Scheduler, KPI ratchet, release process, Renovate / Dependabot health. |

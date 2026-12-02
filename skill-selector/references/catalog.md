@@ -33,7 +33,6 @@ The "Install" column may also be:
 |---|---|---|---|
 | T1 | node-sqlite-vec | `mizchi/skills/node-sqlite-vec` | Project uses Node 24+ `node:sqlite` with `sqlite-vec` extension for vectors / RAG |
 | T1 | pi-coding-agent | `mizchi/skills/pi-coding-agent` | Embedding `@mariozechner/pi-coding-agent` as a coding-agent runtime in Node scripts |
-| T1 | dotenvx | `mizchi/skills/dotenvx` | Repo already uses dotenvx or the user explicitly selects it. Do not propose adoption solely for .env files, multiple environments, or secrets |
 | T1 | opentelemetry | `mizchi/skills/opentelemetry` | Signal design (traces/metrics/logs), span naming, context propagation, sampling strategy, OTLP exporter config — read before writing any OTel code |
 | T1 | otel-node | `mizchi/skills/otel-node` | Node.js OTel SDK setup; esbuild ESM bundle silently drops `instrumentation-*` auto-instrumentation — use when spans don't arrive after bundling |
 
@@ -107,11 +106,7 @@ The "Install" column may also be:
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | cloudflare-deploy | `mizchi/skills/cloudflare-deploy` | Deploying to Cloudflare Workers / Pages — cf commands, typed configuration, secrets, custom domains |
-| T1 | workers-cd-rollback | `mizchi/skills/cloudflare-workers-cd-rollback` | Adding push-to-deploy + automatic rollback on smoke failure to a Workers GitHub Actions pipeline |
-| T1 | cloudflare-workers-otel-utels | `mizchi/skills/cloudflare-workers-otel-utels` | Adding OTLP tracing / metrics / logs and utels error tracking to a Worker without touching handler code |
-| T1 | cloudflare-mbt-worker-bundle | `mizchi/skills/cloudflare-mbt-worker-bundle` | Bundling a Worker that combines a MoonBit moon-built JS module with a TypeScript entry via cf and the Cloudflare Vite plugin |
-| T3 | cloudflare-access-app-setup | `mizchi/skills/cloudflare-access-app-setup` | Gating a Worker behind Cloudflare Access via API in one shot — app + email allowlist + service token |
+| T1 | cloudflare-practice | `mizchi/skills/cloudflare-practice` | Deploy with cf, provision Access, bundle MoonBit Workers, configure CI rollback, and instrument Worker and D1 requests. |
 | T3 | utels-project-bootstrap | `mizchi/skills/utels-project-bootstrap` | Registering a new utels.dev project and writing the returned ingest token into a Worker secret through cf without argv/log exposure |
 
 ### AWS
@@ -119,10 +114,7 @@ The "Install" column may also be:
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | aws-github-oidc-scoped-role | `mizchi/skills/aws-github-oidc-scoped-role` | Wiring GitHub Actions to AWS via OIDC — `job_workflow_ref` scoping, Bedrock cross-region ARNs, `aws-marketplace` permissions, ReadOnlyAccess + Deny for AI agent roles |
-| T3 | aws-ecs-service-connect-ipv6 | `mizchi/skills/aws-ecs-service-connect-ipv6` | ECS Service Connect alias resolves to IPv6 in IPv4-only Fargate task; `network is unreachable` |
-| T3 | aws-vault-mfa-iam | `mizchi/skills/aws-vault-mfa-iam` | aws-vault session blocked by IAM MFA-required policy; `iam:*` rejected with `InvalidClientTokenId` |
-| T4 | aws-ecs-codedeploy-blue-green | `mizchi/skills/aws-ecs-codedeploy-blue-green` | Existing CodeDeploy blue/green setup that cannot be migrated — prefer ALB-native weighted routing for new setups |
+| T1 | aws-practice | `mizchi/skills/aws-practice` | ECS blue/green deployments and Service Connect IPv6, GitHub OIDC roles, Bedrock permissions, and aws-vault MFA. |
 
 ### Kubernetes
 **Signals**: `k8s/`, CRD YAML, zod/TypeBox/Valibot schema to CRD conversion
@@ -170,8 +162,6 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T1 | playwright-test | `mizchi/skills/playwright-test` | **Primary** for any Playwright project. Writing / reviewing E2E tests — no fixed waits, network triggers |
-| T1 | playwright-cli | `mizchi/skills/playwright-cli` | **Secondary** — add only when CI sharding, codegen, or one-off `screenshot/pdf` matters. Skip when test authoring is the only concern |
-| T2 | review-image | `mizchi/skills/review-image` | Reviewing screenshots / generated images via OpenRouter vision models, VRT prechecks |
 | T2 | vrt | `mizchi/vrt` | Visual Regression Testing + a11y semantic verification CLI (`vrt-test`, `vrt`, `vrt-update`, `vrt compare`, `vrt snapshot`, fix-loop, VLM model selection). Repo-root SKILL.md; verify with `apm view` |
 
 ### Frontend review (suite)
@@ -260,7 +250,6 @@ The "Install" column may also be:
 | T2 | mnemo-article-to-skill | `mizchi/mnemo/skills/mnemo-article-to-skill` | Turning an article, blog post, paper, or pasted long-form note into a hosted mnemo skill draft |
 | T2 | mnemo-session-journal | `mizchi/mnemo/skills/session/mnemo-session-journal` | `mnemo` for creating / appending / inspecting / resolving / searching session records |
 | T2 | mnemo-skill-select | `mizchi/mnemo/skills/mnemo-skill-select` | Selecting agent skills from hosted mnemo (list / search uploaded skills, then load matching local) |
-| T3 | dotenvx-in-actions | `mizchi/mnemo/skills/dotenvx-in-actions` | Existing or explicitly selected dotenvx encryption in GitHub Actions; never a default secrets setup |
 | T3 | worker-deploy-auto-rollback | `mizchi/mnemo/skills/worker-deploy-auto-rollback` | GitHub Actions manual-trigger CD for a Cloudflare Worker with automatic rollback on smoke failure |
 
 ### Security review (suite)

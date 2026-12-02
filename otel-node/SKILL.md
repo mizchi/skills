@@ -107,5 +107,5 @@ For that, temporarily add the Collector's `debug` exporter, send a request throu
 the built service and inspect the resulting trace IDs before removing the debug
 exporter. Separate exporter/authentication failures from missing instrumentation.
 
-Related: `opentelemetry` for signal design and `cloudflare-workers-otel-utels`
+Related: `opentelemetry` for signal design and `cloudflare-practice`
 for Workers-specific instrumentation.

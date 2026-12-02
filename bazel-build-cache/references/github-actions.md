@@ -66,6 +66,6 @@ build:remote-cache-readonly --remote_upload_local_results=false
 
 - main uploads, pull requests read only; fork PRs have no secret and fall back to the disk cache.
 - Secrets go through `setup-bazel`'s `bazelrc` input (written to `~/.bazelrc`), never into the workspace `.bazelrc` or a command line that is echoed.
-- For a GCS bucket, `setup-bazel` has a `google-credentials` input; for S3 or GCS behind OIDC, see `aws-github-oidc-scoped-role`.
+- For a GCS bucket, `setup-bazel` has a `google-credentials` input; for S3 or GCS behind OIDC, see `aws-practice`.
 
 The disk cache workflow above was run on GitHub Actions; results per run are in `verified-example.md`. The remote-cache variant was not run.

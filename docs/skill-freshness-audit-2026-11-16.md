@@ -14,12 +14,12 @@ Git管理対象と未追跡・非ignoreの追加から、トップレベルの76
 
 | ID | 優先度 | 対象 | 根拠と必要な変更 |
 | --- | --- | --- | --- |
-| F01 | 高 | [AWS OIDC](../aws-github-oidc-scoped-role/SKILL.md) | `token.actions.githubusercontent.com:job_workflow_ref` をAWS IAMの直接の条件キーにしている。[GitHubのAWS向け説明](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)ではカスタムclaimをサポートしない。`job_workflow_ref` は再利用可能workflowのclaimであり、任意の通常workflow指定とは異なる。`sub` のカスタマイズを含めて設計し直す必要がある。新しいリポジトリのimmutable subject形式も確認する。[claim仕様](https://docs.github.com/en/actions/reference/security/oidc) |
+| F01 | 高 | [AWS OIDC](../aws-practice/references/github-oidc-scoped-role.md) | `token.actions.githubusercontent.com:job_workflow_ref` をAWS IAMの直接の条件キーにしている。[GitHubのAWS向け説明](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)ではカスタムclaimをサポートしない。`job_workflow_ref` は再利用可能workflowのclaimであり、任意の通常workflow指定とは異なる。`sub` のカスタマイズを含めて設計し直す必要がある。新しいリポジトリのimmutable subject形式も確認する。[claim仕様](https://docs.github.com/en/actions/reference/security/oidc) |
 | F02 | 高 | [OpenTelemetry](../opentelemetry/SKILL.md)、[Node版](../otel-node/SKILL.md) | `new Resource`、`addSpanProcessor`、単数形`spanProcessor`、旧traceパッケージに依存している。[SDK 2移行](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/upgrade-to-2.x.md)、[SDK 3移行](https://github.com/open-telemetry/opentelemetry-js/blob/main/doc/3.x/migration-guide.md)との食い違い。公開版resources 3.1.1はResourceを型としてexportし、sdk-trace-base 2.12.0はdeprecated。API・SDK・exporterを互換性のある組で固定して例を再検証する。 |
 | F03 | 高 | [vlmkit](../vlmkit/SKILL.md) | インストール例は`@mizchi/vrt`だが、その[公開メタデータ](https://registry.npmjs.org/@mizchi/vrt/latest)のbinは`vrt`。本文の`vlmkit`コマンドは別の[@mizchi/vlmkit](https://registry.npmjs.org/@mizchi/vlmkit/latest)のbin。0.5.0の説明、npm 0.24.0、GitHub release v0.9.1、mainのCHANGELOG 0.27.0が混在する。配布物とmainを分け、インストールから最小コマンドまで検証する。 |
 | F04 | 高 | frontend-reviewの6入口、weekly | ci/deps/hygiene/security/testing/triageが要求する10種類の`audit-*.sh`等が各スキルにもルートにもない。入口ディレクトリにはSKILL.mdとREADME.mdだけ。取得先・依存宣言もないため、単体インストールした状態では記載どおりの監査を始められない。チェックリストやデータの配布元も含め、同梱または明示した上流依存へ戻す。weeklyにも影響する。 |
 | F05 | 中 | [依存監査](../dep-lib-review/SKILL.md)、[frontend依存監査](../frontend-review-deps/SKILL.md) | 例の`pnpm audit --json`の後に`.vulnerabilities`を読むjqは、手元のpnpm 10.28.2の出力でexit 5。実出力は`actions/advisories/metadata/muted`であり、件数は`metadata.vulnerabilities`。npm形式との混同を解消し、未知の形式を「問題なし」にしない。実行コードと記述を一緒に検証する。[pnpm audit](https://pnpm.io/cli/audit) |
-| F06 | 中 | [Cloudflare参照](../cloudflare-deploy/references/workerd/api.md) | `node:fs`・`node:http`・`node:net`を一括して利用不可としている。[公式互換表](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)には対応があり、APIごとの制限とcompatibility dateに依存する。CLIのlegacy例という注記だけでは実行時APIの古さを解消できない。 |
+| F06 | 中 | [Cloudflare参照](../cloudflare-practice/references/deploy/references/workerd/api.md) | `node:fs`・`node:http`・`node:net`を一括して利用不可としている。[公式互換表](https://developers.cloudflare.com/workers/runtime-apis/nodejs/)には対応があり、APIごとの制限とcompatibility dateに依存する。CLIのlegacy例という注記だけでは実行時APIの古さを解消できない。 |
 | F07 | 中 | [APM](../apm-usage/SKILL.md) | 更新手順の中心が`apm install --update`。手元のAPM 0.21.0のhelpですでにdeprecatedとなっており、`apm update`へ案内される。上流releaseは[v0.35.1](https://github.com/microsoft/apm/releases/tag/v0.35.1)。新規導入と固定済み旧版の説明を分け、更新・配置先・lockfileを一時ディレクトリで確認する。 |
 | F08 | 中 | [Pi](../pi-coding-agent/SKILL.md) | 旧`@mariozechner/pi-coding-agent` 0.73.1を説明する一方、リンク先の[現行SDK](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md)は`@earendil-works/pi-coding-agent` 1.5.2で構成も変化している。旧公開版が直ちに動かないとは判定していない。対象世代を明記し、現行版への移行を別途検証する。 |
 | F09 | 中 | [tech-trend-watch](../tech-trend-watch/SKILL.md) | RadarをQuarterlyとする表記は、[公式FAQ](https://www.thoughtworks.com/radar/faq)の年2回と異なる。四半期ごとに「確認する」のは可能だが、新版の発行頻度とは区別する。調査結果の取得先とschemaも公開時に検証する。 |
@@ -104,19 +104,19 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [ai-index](../ai-index/SKILL.md) | 棚卸し | 変更時 | 測定原理は低変動、LLM/model境界は別監視 |
 | [apm-usage](../apm-usage/SKILL.md) | 修正済み | 毎日 | F07: update手順・配置先を現行版で検証 |
 | [ast-grep-practice](../ast-grep-practice/SKILL.md) | 棚卸し | 毎日 | CLI/rule schema・言語grammarとmatcher回帰 |
-| [aws-ecs-codedeploy-blue-green](../aws-ecs-codedeploy-blue-green/SKILL.md) | 棚卸し | 四半期 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
-| [aws-ecs-service-connect-ipv6](../aws-ecs-service-connect-ipv6/SKILL.md) | 棚卸し | 四半期 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
-| [aws-github-oidc-scoped-role](../aws-github-oidc-scoped-role/SKILL.md) | 修正済み | 毎日 | F01: IAM条件キー・sub形式 |
-| [aws-vault-mfa-iam](../aws-vault-mfa-iam/SKILL.md) | 棚卸し | 四半期 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
+| [aws-ecs-codedeploy-blue-green](../aws-practice/references/ecs-codedeploy-blue-green.md) | 棚卸し | 四半期 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
+| [aws-ecs-service-connect-ipv6](../aws-practice/references/ecs-service-connect-ipv6.md) | 棚卸し | 四半期 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
+| [aws-github-oidc-scoped-role](../aws-practice/references/github-oidc-scoped-role.md) | 修正済み | 毎日 | F01: IAM条件キー・sub形式 |
+| [aws-vault-mfa-iam](../aws-practice/references/vault-mfa-iam.md) | 棚卸し | 四半期 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [chezmoi-management](../chezmoi-management/SKILL.md) | 棚卸し | 毎日 | APM配置先と実際のdotfiles境界 |
-| [cloudflare-access-app-setup](../cloudflare-access-app-setup/SKILL.md) | 再検証 | 毎日 | cf schema・Access API・token再実行動作 |
-| [cloudflare-deploy](../cloudflare-deploy/SKILL.md) | 修正済み | 毎日 | F06: Workers Node API表。cf CLIは再検証、Node例修正済み |
-| [cloudflare-mbt-worker-bundle](../cloudflare-mbt-worker-bundle/SKILL.md) | 再検証 | 毎日 | cf更新とMoonBit出力symbol変更の組合せ |
-| [cloudflare-workers-cd-rollback](../cloudflare-workers-cd-rollback/SKILL.md) | 一部再検証済み | 毎日 | deployment/credentialのローカル回帰テスト済み。実rollbackは別 |
-| [cloudflare-workers-otel-utels](../cloudflare-workers-otel-utels/SKILL.md) | 再検証 | 毎日 | Worker wrapper・OTLP exporter・非公開実装の来歴 |
+| [cloudflare-access-app-setup](../cloudflare-practice/references/access-app-setup/guide.md) | 再検証 | 毎日 | cf schema・Access API・token再実行動作 |
+| [cloudflare-deploy](../cloudflare-practice/references/deploy/guide.md) | 修正済み | 毎日 | F06: Workers Node API表。cf CLIは再検証、Node例修正済み |
+| [cloudflare-mbt-worker-bundle](../cloudflare-practice/references/mbt-worker-bundle/guide.md) | 再検証 | 毎日 | cf更新とMoonBit出力symbol変更の組合せ |
+| [cloudflare-workers-cd-rollback](../cloudflare-practice/references/workers-cd-rollback/guide.md) | 一部再検証済み | 毎日 | deployment/credentialのローカル回帰テスト済み。実rollbackは別 |
+| [cloudflare-workers-otel-utels](../cloudflare-practice/references/workers-otel-utels/guide.md) | 再検証 | 毎日 | Worker wrapper・OTLP exporter・非公開実装の来歴 |
 | [conventional-changelog](../conventional-changelog/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [dep-lib-review](../dep-lib-review/SKILL.md) | 修正済み | 毎週 | F05: pnpm audit JSON parser |
-| [dotenvx](../dotenvx/SKILL.md) | 棚卸し | 毎日 | 暗号化/鍵更新CLI。opt-in方針を保持 |
+| [dotenvx](../_deprecated/dotenvx/guide.md) | 棚卸し | 毎日 | 暗号化/鍵更新CLI。opt-in方針を保持 |
 | [empirical-prompt-tuning](../empirical-prompt-tuning/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [extract-glossary](../extract-glossary/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [flaker-storage-cache-on-ci](../flaker-storage-cache-on-ci/SKILL.md) | 棚卸し | 毎日 | CLI・storage schema・Actionとcache保存仕様 |
@@ -152,12 +152,12 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [otel-node](../otel-node/SKILL.md) | 修正済み | 毎週 | F02: SDK初期化・ESM loader |
 | [performance-expert](../performance-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
 | [pi-coding-agent](../pi-coding-agent/SKILL.md) | 修正済み | 毎日 | F08: package改名・SDK世代を明記。Node方針修正済み |
-| [playwright-cli](../playwright-cli/SKILL.md) | 棚卸し | 毎週 | test/codegen等のCLIと利用可能なbrowser tool |
+| [playwright-cli](../_deprecated/playwright-cli/guide.md) | 棚卸し | 毎週 | test/codegen等のCLIと利用可能なbrowser tool |
 | [playwright-test](../playwright-test/SKILL.md) | 再検証 | 毎日 | runner設定・report・browser/imageの版整合 |
 | [publish-agent-skill](../publish-agent-skill/SKILL.md) | 一部再検証済み | 毎日 | APM 0.35.1のconsumer確認済み。skills 1.8.1は監視追加 |
 | [react-expert](../react-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
 | [retrospective-codify](../retrospective-codify/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
-| [review-image](../review-image/SKILL.md) | 棚卸し | 毎月 | model提供状況・OpenRouter schema・JSON gate契約 |
+| [review-image](../_deprecated/review-image/guide.md) | 棚卸し | 毎月 | model提供状況・OpenRouter schema・JSON gate契約 |
 | [security-expert](../security-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
 | [skill-finder](../skill-finder/SKILL.md) | 棚卸し | 毎日 | 公式catalog・探索先・評価runnerの互換性 |
 | [skill-selector](../skill-selector/SKILL.md) | 棚卸し | 毎日 | catalogと実配布先の対応 |
@@ -166,7 +166,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [sql-schema-audit](../sql-schema-audit/SKILL.md) | 修正済み | 四半期 | Node 24方針、実DBのindex監査確認 |
 | [sql-security](../sql-security/SKILL.md) | 修正済み | 四半期 | Node 24方針、正常系と検出exit 1確認 |
 | [sqlc-gen-moonbit-safety](../sqlc-gen-moonbit-safety/SKILL.md) | 部分検証済み | 毎日 | 既存gateは配布済み。generator/D1/JS ABI変更を監視 |
-| [stryker-js](../stryker-js/SKILL.md) | 棚卸し | 毎日 | runner peer・mutation report契約・Action pins |
+| [stryker-js](../_deprecated/stryker-js/guide.md) | 棚卸し | 毎日 | runner peer・mutation report契約・Action pins |
 | [tech-article-reproducibility](../tech-article-reproducibility/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [tech-trend-watch](../tech-trend-watch/SKILL.md) | 修正済み | 毎週 | F09: Radar発行頻度・調査データの版 |
 | [translate-programming-language](../translate-programming-language/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |

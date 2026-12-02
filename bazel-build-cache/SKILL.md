@@ -81,4 +81,4 @@ When you set up or change Bazel in a repository, report:
 
 - `pkfire` — task runner for repositories where Bazel does not pay for itself
 - `actions-ci-tuning` — general GitHub Actions cache and parallelism tuning
-- `aws-github-oidc-scoped-role` — credentials for an S3 or GCS backed remote cache
+- `aws-practice` — credentials for an S3 or GCS backed remote cache

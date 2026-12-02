@@ -171,5 +171,5 @@ CRDs are a contract between humans, the apiserver, and your operator. The Struct
 
 ## Related skills
 
-- `cloudflare-deploy` — for Cloudflare-specific resource shapes if you're operating on CF (independent of CRD generation).
+- `cloudflare-practice` — for Cloudflare-specific resource shapes if you're operating on CF (independent of CRD generation).
 - `apm-usage` — for shipping the generated CRD bundle as a skill artifact.

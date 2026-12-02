@@ -9,8 +9,6 @@
     "chezmoi-management/SKILL-ja.md",
     "conventional-changelog/SKILL.md",
     "conventional-changelog/SKILL-ja.md",
-    "dotenvx/SKILL.md",
-    "dotenvx/SKILL-ja.md",
     "empirical-prompt-tuning/SKILL.md",
     "empirical-prompt-tuning/SKILL-ja.md",
     "formal-methods-drift-guard/SKILL.md",
@@ -65,14 +63,6 @@
     },
     "conventional-changelog-ja": {
       "path": "conventional-changelog/SKILL-ja.md",
-      "role": "document"
-    },
-    "dotenvx-en": {
-      "path": "dotenvx/SKILL.md",
-      "role": "reference"
-    },
-    "dotenvx-ja": {
-      "path": "dotenvx/SKILL-ja.md",
       "role": "document"
     },
     "empirical-prompt-tuning-en": {
@@ -290,38 +280,6 @@
         },
         {
           "source": "conventional-changelog-ja"
-        }
-      ]
-    },
-    {
-      "id": "dotenvx",
-      "topic": "Skill workflow, authorization requirements, and declared tool behavior",
-      "mode": "translation",
-      "reference": {
-        "source": "dotenvx-en"
-      },
-      "target": {
-        "source": "dotenvx-ja"
-      }
-    },
-    {
-      "id": "dotenvx-activation",
-      "topic": "Advertised capabilities and activation conditions, including explicit-only versus automatic invocation",
-      "mode": "translation",
-      "reference": {
-        "source": "dotenvx-en",
-        "contains": "name: dotenvx"
-      },
-      "target": {
-        "source": "dotenvx-ja",
-        "contains": "name: dotenvx"
-      },
-      "context": [
-        {
-          "source": "dotenvx-en"
-        },
-        {
-          "source": "dotenvx-ja"
         }
       ]
     },

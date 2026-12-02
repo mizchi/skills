@@ -41,6 +41,6 @@ Choose another slug or recover the existing token through the operator's support
 
 The [integration test](assets/scripts/setup-utels.test.ts) mocks utels registration and the pnpm child to verify Worker selection, stdin JSON, failed writes and token-free output without remote mutations.
 
-- [Cloudflare telemetry](../cloudflare-workers-otel-utels/SKILL.md): configure the returned ingest token as a Worker binding.
-- [cf API guide](../cloudflare-deploy/references/cf/api.md): secrets and command discovery.
+- [Cloudflare telemetry](../cloudflare-practice/references/workers-otel-utels/guide.md): configure the returned ingest token as a Worker binding.
+- [cf API guide](../cloudflare-practice/references/deploy/references/cf/api.md): secrets and command discovery.
 - [Bundled helper source](assets/scripts/setup-utels.ts): registration and cf secret delivery. Adapted from the owner's internal `mizchi/mnemo` helper; this copy is self-contained.

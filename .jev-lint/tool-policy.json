@@ -4,13 +4,11 @@
     "CLAUDE.md",
     "nix-setup/SKILL.md",
     "nix-setup/SKILL-ja.md",
-    "dotenvx/SKILL.md",
-    "dotenvx/SKILL-ja.md",
     "skill-selector/references/catalog.md",
     "optimizing-descriptions/SKILL.md",
     "utels-project-bootstrap/SKILL.md",
-    "cloudflare-workers-cd-rollback/SKILL.md",
-    "cloudflare-workers-cd-rollback/assets/workflows/deploy.yml"
+    "cloudflare-practice/references/workers-cd-rollback/guide.md",
+    "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml"
   ],
   "files": {
     "policy": {
@@ -23,14 +21,6 @@
     },
     "nix-ja": {
       "path": "nix-setup/SKILL-ja.md",
-      "role": "document"
-    },
-    "dotenvx-en": {
-      "path": "dotenvx/SKILL.md",
-      "role": "document"
-    },
-    "dotenvx-ja": {
-      "path": "dotenvx/SKILL-ja.md",
       "role": "document"
     },
     "catalog": {
@@ -46,11 +36,11 @@
       "role": "document"
     },
     "cd-guide": {
-      "path": "cloudflare-workers-cd-rollback/SKILL.md",
+      "path": "cloudflare-practice/references/workers-cd-rollback/guide.md",
       "role": "document"
     },
     "cd-template": {
-      "path": "cloudflare-workers-cd-rollback/assets/workflows/deploy.yml",
+      "path": "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml",
       "role": "document"
     }
   },
@@ -80,32 +70,8 @@
       }
     },
     {
-      "id": "dotenvx-en",
-      "topic": "dotenvx adoption: an existing tool or explicit user choice, never automatic adoption from generic environment or secret needs",
-      "mode": "semantic",
-      "reference": {
-        "source": "policy",
-        "heading": "Tool adoption policy"
-      },
-      "target": {
-        "source": "dotenvx-en"
-      }
-    },
-    {
-      "id": "dotenvx-ja",
-      "topic": "dotenvx adoption: an existing tool or explicit user choice, never automatic adoption from generic environment or secret needs",
-      "mode": "semantic",
-      "reference": {
-        "source": "policy",
-        "heading": "Tool adoption policy"
-      },
-      "target": {
-        "source": "dotenvx-ja"
-      }
-    },
-    {
       "id": "catalog",
-      "topic": "devbox and dotenvx adoption: an existing tool or explicit user choice, never automatic adoption from generic environment or secret needs",
+      "topic": "devbox adoption: an existing tool or explicit user choice, never automatic adoption from generic environment or secret needs",
       "mode": "semantic",
       "reference": {
         "source": "policy",

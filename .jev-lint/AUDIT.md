@@ -200,8 +200,8 @@ review; its instability does not remove the source-level ambiguity.
 
 ## Initial Classifier Uncertainty: dotenvx — Superseded
 
-[dotenvx/SKILL.md](../dotenvx/SKILL.md), line 3, names detailed trigger topics.
-The [companion](../dotenvx/SKILL-ja.md), line 3, only summarizes the tool and its
+[dotenvx/SKILL.md](../_deprecated/dotenvx/guide.md), line 3, names detailed trigger topics.
+The [companion](../_deprecated/dotenvx/guide-ja.md), line 3, only summarizes the tool and its
 encryption, environment-management, and GitHub Actions examples. It does not
 prohibit those triggers or state an incompatible invocation gate. The bodies
 cover the same operations, including the matching key-rotation sequence at

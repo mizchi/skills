@@ -14,10 +14,8 @@
         "nix-setup",
         "gleam-practice",
         "moonbit-practice",
-        "cloudflare-workers-cd-rollback",
-        "stryker-js",
-        "aws-github-oidc-scoped-role",
-        "dotenvx",
+        "cloudflare-practice",
+        "aws-practice",
         "flaker-storage-cache-on-ci",
         "ast-grep-practice"
       ],
@@ -106,12 +104,13 @@
       "targets": [
         ".github/workflows/skills.yml",
         ".github/workflows/markdown-links.yml",
-        "cloudflare-workers-cd-rollback/assets/workflows/deploy.yml",
-        "stryker-js/assets/mutation-diff.yml",
+        "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml",
         "gleam-practice/assets/github-actions/ci.yml",
         "nix-setup/assets/devbox/gh_action_example.yaml",
         ".github/workflows/skill-freshness.yml",
-        ".github/workflows/skill-review.yml"
+        ".github/workflows/skill-review.yml",
+        "cloudflare-practice/references/workers-cd-rollback/guide.md",
+        "aws-practice/references/github-oidc-scoped-role.md"
       ],
       "topic": "Only project Node 24+ and the embedded Node runtime of named GitHub Actions, including supported pinned older releases. Release examples need not track the newest patch; exclude unrelated deployment, caching and framework behavior.",
       "comparisons": [
@@ -126,10 +125,7 @@
           "path": ".github/workflows/markdown-links.yml"
         },
         {
-          "path": "cloudflare-workers-cd-rollback/assets/workflows/deploy.yml"
-        },
-        {
-          "path": "stryker-js/assets/mutation-diff.yml"
+          "path": "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml"
         },
         {
           "path": "gleam-practice/assets/github-actions/ci.yml"
@@ -149,11 +145,7 @@
       "id": "cloudflare",
       "cadence": "daily",
       "skills": [
-        "cloudflare-deploy",
-        "cloudflare-access-app-setup",
-        "cloudflare-mbt-worker-bundle",
-        "cloudflare-workers-cd-rollback",
-        "cloudflare-workers-otel-utels",
+        "cloudflare-practice",
         "utels-project-bootstrap"
       ],
       "sources": [
@@ -219,25 +211,30 @@
         "Use dry runs; no account mutations in an update check"
       ],
       "targets": [
-        "cloudflare-deploy/references/workerd/api.md",
-        "cloudflare-deploy/references/cf/README.md",
-        "cloudflare-deploy/references/cf/auth.md",
-        "cloudflare-deploy/references/cf/gotchas.md",
-        "cloudflare-deploy/references/cf/configuration.md",
-        "cloudflare-workers-cd-rollback/references/cd-traps.md"
+        "cloudflare-practice/references/deploy/references/workerd/api.md",
+        "cloudflare-practice/references/deploy/references/cf/README.md",
+        "cloudflare-practice/references/deploy/references/cf/auth.md",
+        "cloudflare-practice/references/deploy/references/cf/gotchas.md",
+        "cloudflare-practice/references/deploy/references/cf/configuration.md",
+        "cloudflare-practice/references/workers-cd-rollback/references/cd-traps.md",
+        "cloudflare-practice/references/deploy/guide.md",
+        "cloudflare-practice/references/access-app-setup/guide.md",
+        "cloudflare-practice/references/mbt-worker-bundle/guide.md",
+        "cloudflare-practice/references/workers-cd-rollback/guide.md",
+        "cloudflare-practice/references/workers-otel-utels/guide.md"
       ],
       "topic": "Only cf npm package naming, CLI discovery and current project prerequisites; or Workers support for node:fs, node:http and node:net. Historical beta baselines are not claims that newer versions are unavailable. Exclude app-specific utels, telemetry and rollback contracts.",
       "comparisons": [
         {
-          "path": "cloudflare-deploy/SKILL.md",
+          "path": "cloudflare-practice/references/deploy/guide.md",
           "heading": "Prerequisites"
         },
         {
-          "path": "cloudflare-deploy/SKILL.md",
+          "path": "cloudflare-practice/references/deploy/guide.md",
           "heading": "Discover Commands Before Running Them"
         },
         {
-          "path": "cloudflare-deploy/references/workerd/api.md",
+          "path": "cloudflare-practice/references/deploy/references/workerd/api.md",
           "contains": "**Check API-specific support:**"
         }
       ]
@@ -249,7 +246,7 @@
         "moonbit-practice",
         "moonbit-js-binding",
         "ts2moonbit-migration",
-        "cloudflare-mbt-worker-bundle",
+        "cloudflare-practice",
         "sqlc-gen-moonbit-safety"
       ],
       "sources": [
@@ -337,7 +334,8 @@
       "targets": [
         "ts2moonbit-migration/references/toolkit-map.md",
         "ts2moonbit-migration/references/build-and-publish.md",
-        "ts2moonbit-migration/assets/adapter-smoke/moon.mod"
+        "ts2moonbit-migration/assets/adapter-smoke/moon.mod",
+        "cloudflare-practice/references/mbt-worker-bundle/guide.md"
       ]
     },
     {
@@ -495,7 +493,7 @@
       "skills": [
         "opentelemetry",
         "otel-node",
-        "cloudflare-workers-otel-utels"
+        "cloudflare-practice"
       ],
       "sources": [
         {
@@ -540,7 +538,8 @@
         "Review semantic attribute renames"
       ],
       "targets": [
-        "otel-node/assets/smoke/instrumentation.ts"
+        "otel-node/assets/smoke/instrumentation.ts",
+        "cloudflare-practice/references/workers-otel-utels/guide.md"
       ],
       "topic": "Only SDK 3/API 1.10 initialization: resourceFromAttributes, sdk-trace and BatchSpanProcessor object options, spanProcessors and provider registration. SDK 2/API 1.9 historical guidance remains valid for that older cohort.",
       "comparisons": [
@@ -626,10 +625,8 @@
       "cadence": "weekly",
       "skills": [
         "playwright-test",
-        "playwright-cli",
         "actions-ci-tuning",
         "node-sqlite-vec",
-        "stryker-js",
         "frontend-review-testing"
       ],
       "sources": [
@@ -663,11 +660,11 @@
         "Compile runner configuration and verify sharding/report flags",
         "Reproduce version-specific incompatibilities before retaining blanket workarounds"
       ],
-      "topic": "The documented Playwright terminal CLI commands and flags, especially test, codegen, screenshot, pdf, browser installation and sharding. Exclude unrelated test-quality, sqlite or Stryker behavior.",
+      "topic": "Playwright Test sharding and browser projects in GitHub Actions, including browser installation and the --project and --shard flags.",
       "comparisons": [
         {
-          "path": "playwright-cli/SKILL.md",
-          "heading": "Quick Reference"
+          "path": "playwright-test/SKILL.md",
+          "heading": "Shard x Browser Matrix (Multiple Browsers in Parallel)"
         }
       ]
     },
@@ -746,7 +743,7 @@
       "id": "aws-oidc",
       "cadence": "weekly",
       "skills": [
-        "aws-github-oidc-scoped-role"
+        "aws-practice"
       ],
       "sources": [
         {
@@ -797,29 +794,30 @@
         "Require a reviewed isolated policy validation before replacing the trust example"
       ],
       "targets": [
-        "aws-github-oidc-scoped-role/references/oidc-subjects.md"
+        "aws-practice/references/oidc-subjects.md",
+        "aws-practice/references/github-oidc-scoped-role.md"
       ],
       "topic": "Only AWS IAM audience and subject trust conditions, custom job_workflow_ref embedded inside a customized sub for reusable workflows, and immutable subject formats. Exclude Bedrock and TLS provider setup.",
       "comparisons": [
         {
-          "path": "aws-github-oidc-scoped-role/SKILL.md",
+          "path": "aws-practice/references/github-oidc-scoped-role.md",
           "heading": "Scope trust through `aud` and `sub`"
         },
         {
-          "path": "aws-github-oidc-scoped-role/references/oidc-subjects.md"
+          "path": "aws-practice/references/oidc-subjects.md"
         },
         {
-          "path": "aws-github-oidc-scoped-role/SKILL.md",
+          "path": "aws-practice/references/github-oidc-scoped-role.md",
           "contains": "Current ReadOnlyAccess",
           "topic": "The actual current AWS managed ReadOnlyAccess permission document versus the explicitly dated statement about GetSecretValue and kms:Decrypt; explicit Deny is defense against additional policies."
         },
         {
-          "path": "aws-github-oidc-scoped-role/SKILL.md",
+          "path": "aws-practice/references/github-oidc-scoped-role.md",
           "heading": "Bedrock permissions and activation",
           "topic": "Converse IAM permissions versus separate model activation prerequisites; scope read-only policy details to the provided managed-policy document."
         },
         {
-          "path": "aws-github-oidc-scoped-role/SKILL.md",
+          "path": "aws-practice/references/github-oidc-scoped-role.md",
           "heading": "Common Pitfalls",
           "topic": "Full OIDC customized sub versus wildcard fallback; separate model activation/inference permission and broad ReadOnlyAccess data permissions."
         }
@@ -970,80 +968,6 @@
         "moonbit-practice/assets/nix-smoke/flake.nix",
         "moonbit-practice/assets/nix-smoke/flake.lock"
       ]
-    },
-    {
-      "id": "dotenvx-cli",
-      "cadence": "daily",
-      "skills": [
-        "dotenvx"
-      ],
-      "sources": [
-        {
-          "kind": "npm-dist-tag",
-          "package": "@dotenvx/dotenvx",
-          "tag": "latest"
-        },
-        {
-          "kind": "github-release",
-          "repository": "dotenvx/dotenvx"
-        },
-        {
-          "kind": "github-path",
-          "repository": "dotenvx/dotenvx",
-          "path": "README.md",
-          "focus": [
-            "first file",
-            "Subsequent files",
-            "overload",
-            "run -f"
-          ]
-        }
-      ],
-      "comparisons": [
-        {
-          "path": "dotenvx/SKILL.md",
-          "heading": "Basic Commands"
-        },
-        {
-          "path": "dotenvx/SKILL-ja.md",
-          "heading": "基本コマンド"
-        }
-      ],
-      "topic": "dotenvx environment-file precedence: shell values and earlier files win by default; overload allows later values to replace them. Adoption remains opt-in by repository policy."
-    },
-    {
-      "id": "stryker-cli",
-      "cadence": "daily",
-      "skills": [
-        "stryker-js"
-      ],
-      "sources": [
-        {
-          "kind": "npm-dist-tag",
-          "package": "@stryker-mutator/core",
-          "tag": "latest"
-        },
-        {
-          "kind": "github-release",
-          "repository": "stryker-mutator/stryker-js"
-        },
-        {
-          "kind": "documentation",
-          "url": "https://stryker-mutator.io/docs/stryker-js/getting-started/",
-          "focus": [
-            "@stryker-mutator/core",
-            "Node",
-            "stryker"
-          ]
-        }
-      ],
-      "comparisons": [
-        {
-          "path": "stryker-js/SKILL.md",
-          "contains": "Upstream package baseline"
-        }
-      ],
-      "topic": "StrykerJS npm package identity and published engine requirements; the repository uses Node 24+ even if a package supports an older runtime. This is a dated distribution baseline, not an assertion that every release is required."
     }
   ],
   "requiredResources": [

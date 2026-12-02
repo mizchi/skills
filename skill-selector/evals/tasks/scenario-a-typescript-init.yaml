@@ -29,7 +29,7 @@ inputs:
 expected:
   output_contains:
     - "playwright-test"
-    - "cloudflare-deploy"
+    - "cloudflare-practice"
     - "gh-fix-ci"
     - "apm-usage"
   outcomes:
@@ -51,7 +51,7 @@ graders:
       # to the manifest tool by `apm view` instead of `apm-usage`.
       assertions:
         - "'playwright-test' in output"
-        - "'cloudflare-deploy' in output"
+        - "'cloudflare-practice' in output"
         - "'gh-fix-ci' in output"
 
   - name: pinning_mentioned
@@ -76,7 +76,7 @@ graders:
       rubric: |
         deliverable は次をすべて満たしているか?
         1. Playwright E2E に対応する skill (playwright-test) が提案されている
-        2. Cloudflare Pages/Workers の deploy skill (cloudflare-deploy) が提案されている
+        2. Cloudflare Pages/Workers の deploy skill (cloudflare-practice) が提案されている
         3. GitHub Actions PR check 修正の skill (gh-fix-ci) が提案されている
         4. APM manifest 操作 skill (apm-usage) が提案されている、または `apm view` / `apm install` 等 APM 操作が言及され apm-usage を読む前提が暗黙にでも示されている
         5. project scope vs global scope の判断、もしくは「per-project の `apm.yml` を編集する」等の文言で scope が暗黙に示されている
