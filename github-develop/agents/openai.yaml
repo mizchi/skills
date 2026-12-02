@@ -1,0 +1,6 @@
+interface:
+  display_name: "GitHub Development"
+  short_description: "Fix PR checks, tune CI, and pin upstream fixes"
+  icon_small: "./assets/github-small.svg"
+  icon_large: "./assets/github.png"
+  default_prompt: "Use $github-develop to diagnose these failing GitHub Actions checks and propose a focused fix."

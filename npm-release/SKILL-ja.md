@@ -23,7 +23,7 @@ npm ライブラリのリリースは次の 4 段階で行う。release-please �
 - 「タグ push で npm publish」「OIDC / Trusted Publisher / provenance / npm trust」
 - release-please や NPM_TOKEN の構成から移行したい
 
-関連 skill: CI 失敗の調査は `gh-fix-ci`、CHANGELOG の書き方は `conventional-changelog`、MoonBit の npm 配布は `moonbit-practice`。
+関連 skill: CI 失敗の調査は `github-develop`、CHANGELOG の書き方は `conventional-changelog`、MoonBit の npm 配布は `moonbit-practice`。
 
 ## 全体フロー
 

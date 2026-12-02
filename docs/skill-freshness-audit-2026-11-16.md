@@ -54,7 +54,7 @@ F01〜F09を修正し、[運用手順](skill-freshness.md)と日次workflowを�
 
 Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だったため`v6`へ更新。現在のv6.1.1は`node24`。ルートworkflowのcheckout v6/setup-node v6、cache v5/upload-artifact v6も`node24`であることを確認した。スキル同梱YAMLに使う他の主要actionとcomposite内部の参照も確認した。ignore対象の探索用checkoutのworkflowは変更していない。
 
-[actions-ci-tuning](../actions-ci-tuning/SKILL.md)はNode 20の[2026-09-23廃止](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)を反映し、根拠のない「最初に対応したmajor」表をmetadataで確認した版の表に変更。現行releaseのSHA例も更新した。プロジェクトの`node-version: 24`だけでは別のactionの内蔵Nodeは変わらない。
+[actions-ci-tuning](../github-develop/references/tune-ci.md)はNode 20の[2026-09-23廃止](https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/)を反映し、根拠のない「最初に対応したmajor」表をmetadataで確認した版の表に変更。現行releaseのSHA例も更新した。プロジェクトの`node-version: 24`だけでは別のactionの内蔵Nodeは変わらない。
 
 検証では変更前に8箇所の旧指定を検出し、変更後はすべて解消。Node v24.22.2でSQL系の正常系4コマンドを実行し、意図したSQL injection例はexit 1になった。waxaの`deno task check`も通過した。GitHub上でコピー先の全workflowを実行したという意味ではない。
 
@@ -100,7 +100,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 
 | スキル | 判定 | 確認間隔 | 次の確認対象 |
 | --- | --- | --- | --- |
-| [actions-ci-tuning](../actions-ci-tuning/SKILL.md) | 修正済み | 毎日 | Node 24/Action runtime分離・metadata表・現行SHA |
+| [actions-ci-tuning](../github-develop/references/tune-ci.md) | 修正済み | 毎日 | Node 24/Action runtime分離・metadata表・現行SHA |
 | [ai-index](../ai-index/SKILL.md) | 棚卸し | 変更時 | 測定原理は低変動、LLM/model境界は別監視 |
 | [apm-usage](../apm-usage/SKILL.md) | 修正済み | 毎日 | F07: update手順・配置先を現行版で検証 |
 | [ast-grep-practice](../ast-grep-practice/SKILL.md) | 棚卸し | 毎日 | CLI/rule schema・言語grammarとmatcher回帰 |
@@ -133,7 +133,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [frontend-review-testing](../frontend/references/testing.md) | 修正済み | 毎週 | F04: 呼び出す監査runnerが未同梱 |
 | [frontend-review-triage](../frontend/references/triage.md) | 修正済み | 毎月 | F04: 呼び出す監査runnerが未同梱 |
 | [frontend-review-weekly](../frontend/references/weekly.md) | 修正済み | 毎週 | F04: 収集runnerと外部skill依存 |
-| [gh-fix-ci](../gh-fix-ci/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
+| [gh-fix-ci](../github-develop/references/fix-ci.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [gleam-practice](../gleam-practice/SKILL.md) | 監視追加・再検証待ち | 毎日 | Gleam/Hex registry監視追加。全サンプルcompileは未実行 |
 | [justfile](../justfile/SKILL.md) | 棚卸し | 毎日 | just構文・setup action metadata |
 | [k8s-crd-from-typed-schema](../k8s-crd-from-typed-schema/SKILL.md) | 棚卸し | 毎月 | CRD API・schema generator互換性 |
@@ -171,7 +171,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [tech-trend-watch](../tech-trend-watch/SKILL.md) | 修正済み | 毎週 | F09: Radar発行頻度・調査データの版 |
 | [translate-programming-language](../translate-programming-language/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | `ts2moonbit-migration` | 一部再検証済み | 毎日 | js_core 0.13.0 / x 0.7.0のJS/Native実行済み |
-| [upstream-fix-and-pin](../upstream-fix-and-pin/SKILL.md) | 要確認 | 毎週 | 既存SHA曖昧さ。pnpm build許可設定も版確認 |
+| [upstream-fix-and-pin](../github-develop/references/fix-and-pin.md) | 要確認 | 毎週 | 既存SHA曖昧さ。pnpm build許可設定も版確認 |
 | [utels-project-bootstrap](../cloudflare/references/utels-bootstrap/guide.md) | 一部再検証済み | 毎日 | cf secret stdin契約の回帰テスト済み。実登録は別 |
 | `vlmkit` | 修正済み | 毎日 | F03: package/binと公開経路の混在 |
 | [void-app](../cloudflare/references/void/guide.md) | 一部再検証済み | 毎週 | 1.9.1のreset/redirect・永続化・build済み。全旧実験は別 |

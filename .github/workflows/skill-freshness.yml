@@ -14,6 +14,7 @@ on:
       - 'skill-freshness.justfile'
       - 'frontend/**'
       - 'cloudflare/**'
+      - 'github-develop/**'
       - 'dep-lib-review/**'
   push:
     paths:
@@ -28,6 +29,7 @@ on:
       - 'skill-freshness.justfile'
       - 'frontend/**'
       - 'cloudflare/**'
+      - 'github-develop/**'
       - 'dep-lib-review/**'
   schedule:
     - cron: '23 21 * * *'

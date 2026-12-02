@@ -23,7 +23,7 @@ Release an npm library in four stages. release-please and `NPM_TOKEN` are not us
 - "publish to npm on tag push", "OIDC / Trusted Publisher / provenance / npm trust"
 - Migrating off release-please or `NPM_TOKEN`
 
-Related skills: `gh-fix-ci` for failing CI, `oss-maintainer` for the release policy and changelog template, `conventional-changelog` for the commit format, `moonbit-practice` for shipping MoonBit to npm.
+Related skills: `github-develop` for failing CI, `oss-maintainer` for the release policy and changelog template, `conventional-changelog` for the commit format, `moonbit-practice` for shipping MoonBit to npm.
 
 ## Overall flow
 

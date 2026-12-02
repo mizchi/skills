@@ -439,7 +439,7 @@ git cz
 
 - `npm-release` — manual first publish, `npm trust`, then tag-triggered publish via OIDC Trusted Publishing (no release-please)
 - `apm-usage` references/publishing.md — CHANGELOG conventions when publishing a skill
-- `gh-fix-ci` — when the release workflow fails in CI
+- `github-develop` — when the release workflow fails in CI
 - Keep a Changelog: https://keepachangelog.com/
 - Conventional Commits: https://www.conventionalcommits.org/
 - release-please: https://github.com/googleapis/release-please

@@ -449,5 +449,5 @@ rewrite from step 4. Do not re-send the same text with a bump comment.
 | `scripts/*_test.ts` | `node --test 'scripts/*_test.ts'` |
 
 Related skills: `natural-writing-ja`, `natural-writing-en`, `ai-index`
-(slop lint and its limits), `upstream-fix-and-pin` (keeping your project moving
+(slop lint and its limits), `github-develop` (keeping your project moving
 while the upstream PR is pending).

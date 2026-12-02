@@ -1,10 +1,4 @@
----
-name: "gh-fix-ci"
-description: "Use when GitHub Actions PR checks are failing on a pull request and need to be diagnosed or fixed. Inspects checks / logs via `gh`, drafts a fix plan, and implements only after explicit approval. Trigger on red checks, failing workflow runs, `pr is failing CI` reports — even if the user does not name a specific check. Out of scope: external CI (e.g. Buildkite) — report only the details URL."
----
-
-
-# Gh Pr Checks Plan Fix
+# Diagnose and fix GitHub Actions PR checks
 
 ## Overview
 
@@ -50,14 +44,15 @@ Prereq: authenticate with the standard GitHub CLI once (for example, run `gh aut
 5. Summarize failures for the user.
    - Provide the failing check name, run URL (if any), and a concise log snippet.
    - Call out missing logs explicitly.
-6. Create a plan.
-   - Use the `create-plan` skill to draft a concise plan and request approval.
+6. Draft a concise fix plan and request approval.
 7. Implement after approval.
    - Apply the approved plan, summarize diffs/tests, and ask about opening a PR.
 8. Recheck status.
    - After changes, suggest re-running the relevant tests and `gh pr checks` to confirm.
 
-## Bundled Resources
+## Bundled resources
+
+The [PR check inspector](../scripts/inspect_pr_checks.py) and this guide retain the [Apache 2.0 license](fix-ci.LICENSE.txt).
 
 ### scripts/inspect_pr_checks.py
 

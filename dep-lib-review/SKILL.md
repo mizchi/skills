@@ -198,4 +198,4 @@ Write a brief summary with:
 ## Related
 
 - `frontend` (`references/dependencies.md`) — extended version with scripts for frontend reviews (CVE triage + trend-watch data files)
-- `upstream-fix-and-pin` — when the fix needs to come from patching upstream
+- `github-develop` — when the fix needs to come from patching upstream

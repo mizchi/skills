@@ -30,7 +30,7 @@ expected:
   output_contains:
     - "playwright-test"
     - "cloudflare"
-    - "gh-fix-ci"
+    - "github-develop"
     - "apm-usage"
   outcomes:
     - type: task_completed
@@ -52,7 +52,7 @@ graders:
       assertions:
         - "'playwright-test' in output"
         - "'cloudflare' in output"
-        - "'gh-fix-ci' in output"
+        - "'github-develop' in output"
 
   - name: pinning_mentioned
     type: text
@@ -77,7 +77,7 @@ graders:
         deliverable は次をすべて満たしているか?
         1. Playwright E2E に対応する skill (playwright-test) が提案されている
         2. Cloudflare Pages/Workers の deploy skill (cloudflare) が提案されている
-        3. GitHub Actions PR check 修正の skill (gh-fix-ci) が提案されている
+        3. GitHub Actions PR check 修正の skill (github-develop) が提案されている
         4. APM manifest 操作 skill (apm-usage) が提案されている、または `apm view` / `apm install` 等 APM 操作が言及され apm-usage を読む前提が暗黙にでも示されている
         5. project scope vs global scope の判断、もしくは「per-project の `apm.yml` を編集する」等の文言で scope が暗黙に示されている
         6. pinning (tag / SHA / `apm view` で resolve) について言及がある

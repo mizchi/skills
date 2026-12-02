@@ -439,7 +439,7 @@ git cz
 
 - `npm-release` — 初回手動 publish → `npm trust` → タグ push で OIDC Trusted Publishing（release-please 不使用）
 - `apm-usage` references/publishing.md — skill 公開時の CHANGELOG 慣習
-- `gh-fix-ci` — release workflow が CI で落ちたとき
+- `github-develop` — release workflow が CI で落ちたとき
 - Keep a Changelog: https://keepachangelog.com/
 - Conventional Commits: https://www.conventionalcommits.org/
 - release-please: https://github.com/googleapis/release-please

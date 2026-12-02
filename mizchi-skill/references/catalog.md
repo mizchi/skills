@@ -77,7 +77,6 @@ asks for that skill or its job by name.
 | `justfile` | `just` command runner reference with GitHub Actions examples. |
 | `nix-setup` | Requested or existing Nix environments — flakes, per-language templates, direnv, CI; devbox only when already adopted or explicitly selected. |
 | `disk-cleanup` | Bounded disk survey, inactive project caches, pushed worktrees and merged local branches, Nix GC/optimisation, and obsolete tool-version cleanup. |
-| `upstream-fix-and-pin` | Upstream PR + temporary git-ref pin workflow — branch HEAD SHA → merge SHA, `link:` fallback, pnpm v10 build script gating. |
 | `oss-maintainer` | Write and review READMEs, contribution guides, changelogs, and release pages, and check a repository against the OSS release policy. |
 | `npm-release` | Manual first publish, `npm trust` for OIDC Trusted Publishing, then tag-triggered npm publishes with protected `v*` tags. |
 | `oss-maintainer-review` | Review incoming PRs for CI, dependency, and client execution risks before testing contributor code. |
@@ -95,7 +94,7 @@ asks for that skill or its job by name.
 | --- | --- |
 | `opentelemetry` | Platform-agnostic OTel reference — signal selection, span design, context propagation, sampling, OTLP exporter config. |
 | `otel-node` | Node.js OTel setup — SDK init, auto-instrumentation, and the esbuild ESM silent-failure gotcha. |
-| `gh-fix-ci` | Debug and fix failing GitHub Actions PR checks via `gh`. |
+| `github-develop` | Diagnose failing PR checks, tune GitHub Actions, and pin upstream fixes until they merge or ship. |
 
 ### Process / Meta
 
@@ -121,7 +120,6 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `actions-ci-tuning` | Use when auditing or improving GitHub Actions workflows for a project. |
 | `ai-index` | Method and tooling for measuring how AI-generated a piece of prose reads, in Japanese or English. |
 | `dep-lib-review` | Periodic dependency review for Node.js/pnpm projects — outdated package triage, security audit, update batching strategy (patch/minor/major), validation checklist. |
 | `natural-writing-en` | English prose norm for writing explanatory text that does not read as machine-generated. |

@@ -83,12 +83,12 @@ The "Install" column may also be:
 | T2 | check-similarity-rs | `mizchi/similarity/.claude/skills/check-similarity-rs` | Same, Rust (`.rs`) only |
 | T2 | check-similarity-ts | `mizchi/similarity/.claude/skills/check-similarity-ts` | Same, TypeScript / JavaScript only |
 
-### CI / GitHub Actions
-**Signals**: `.github/workflows/`, failing PR checks
+### GitHub development
+**Signals**: `.github/workflows/`, failing PR checks, slow GitHub Actions, dependency fixes waiting on upstream
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | gh-fix-ci | `mizchi/skills/gh-fix-ci` | Debugging or fixing failing GitHub Actions PR checks via `gh` |
+| T1 | github-develop | `mizchi/skills/github-develop` | Diagnose failing GitHub Actions PR checks, tune CI, or pin a dependency to an upstream fix |
 
 ### Local CI runner
 **Signals**: `actrun.toml`, running GitHub Actions workflows locally
@@ -126,7 +126,6 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T1 | conventional-changelog | `mizchi/skills/conventional-changelog` | Setting up or unifying a release flow with Conventional Commits + auto changelog |
-| T3 | upstream-fix-and-pin | `mizchi/skills/upstream-fix-and-pin` | A dependency has a bug or missing feature; you need to pin a fork while waiting for upstream merge |
 | T2 | npm-release | `(out-of-band)` | npm publishing: manual first publish, `npm trust`, tag-triggered OIDC publish. Local-only; ask mizchi |
 
 ### Dependency management

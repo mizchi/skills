@@ -173,7 +173,7 @@ the Japanese-writing skill as an explicit exception. These two entrypoints have
 Japanese operative prose outside code examples:
 
 - [extract-glossary/SKILL.md](../extract-glossary/SKILL.md)
-- [upstream-fix-and-pin/SKILL.md](../upstream-fix-and-pin/SKILL.md)
+- [upstream-fix-and-pin/SKILL.md](../github-develop/references/fix-and-pin.md)
 
 They can be aligned by preserving the original as SKILL-ja.md and translating the
 canonical entrypoint. This audit does not treat Japanese quotations, code comments,
@@ -181,7 +181,7 @@ or the deliberate mizchi-blog-style exception as violations.
 
 ## Confirmed SHA Selection Ambiguity
 
-[upstream-fix-and-pin](../upstream-fix-and-pin/SKILL.md) describes the transition
+[upstream-fix-and-pin](../github-develop/references/fix-and-pin.md) describes the transition
 from a branch HEAD SHA to a merge SHA at line 3 and in its flow at line 28.
 However, lines 109–111 retrieve the current `origin/main` HEAD, and line 114
 calls it a merge SHA without distinguishing later main commits.
