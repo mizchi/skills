@@ -531,6 +531,8 @@ node --input-type=module -e 'import("./_build/js/debug/build/js_binding_proj.js"
 
 ## References
 
+- [Adapter smoke project](assets/adapter-smoke/moon.mod) checks the `mizchi/js_core` property and Promise adapters on JS and the `mizchi/x` file and process adapters on JS and Native. The repository's MoonBit adapter workflow runs these checks.
+
 - [promise-bridging.md](references/promise-bridging.md)
 - [interop-patterns.md](references/interop-patterns.md)
 - [error-handling.md](references/error-handling.md)
