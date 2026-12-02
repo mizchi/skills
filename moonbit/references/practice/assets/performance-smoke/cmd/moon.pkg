@@ -1,0 +1,6 @@
+import {
+  "example/perf",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
