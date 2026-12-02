@@ -130,7 +130,7 @@ defines rule authoring, calibration and record/replay behavior.
 ## Tool Adoption Policy
 
 Devbox and dotenvx are optional: use them for existing adoption or explicit user
-selection, following [CLAUDE.md](../CLAUDE.md#tool-adoption-policy). The policy
+selection, following [AGENTS.md](../AGENTS.md#tool-adoption-policy). The policy
 manifest binds that instruction to nine affected entrypoints, examples and
 templates, independently of the editorial rules:
 

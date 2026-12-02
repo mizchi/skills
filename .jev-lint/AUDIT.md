@@ -69,7 +69,7 @@ not ordinary documentation in fixture directories.
 ## Current Tool Policy
 
 The user subsequently decided that neither devbox nor dotenvx is a default.
-[CLAUDE.md](../CLAUDE.md#tool-adoption-policy) now makes existing adoption or
+[AGENTS.md](../AGENTS.md#tool-adoption-policy) now makes existing adoption or
 explicit user selection the condition for using either tool. Choosing another
 setup no longer requires explaining why devbox was rejected.
 
@@ -168,7 +168,7 @@ description-only interpretation was too narrow.
 
 ## Canonical Language Differences
 
-[CLAUDE.md](../CLAUDE.md) makes SKILL.md the English source of truth and permits
+[AGENTS.md](../AGENTS.md) makes SKILL.md the English source of truth and permits
 the Japanese-writing skill as an explicit exception. These two entrypoints have
 Japanese operative prose outside code examples:
 

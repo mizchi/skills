@@ -50,7 +50,7 @@ F01〜F09を修正し、[運用手順](skill-freshness.md)と日次workflowを�
 
 ## Node 24以上への統一 — 実施済み
 
-ユーザー指定を[共通方針](../CLAUDE.md#tool-adoption-policy)に追加した。nix-setupのDevbox例・テンプレート、SQL系4スキル、Piの利用環境、MoonBitのTypeScript連携、CloudflareのNode導入例、waxaのREADMEと次回npmビルドの`engines`をNode 24以上へ揃えた。既存公開パッケージのメタデータは変更していない。過去のリリース履歴やSQLite導入時期の説明は履歴として保持した。
+ユーザー指定を[共通方針](../AGENTS.md#tool-adoption-policy)に追加した。nix-setupのDevbox例・テンプレート、SQL系4スキル、Piの利用環境、MoonBitのTypeScript連携、CloudflareのNode導入例、waxaのREADMEと次回npmビルドの`engines`をNode 24以上へ揃えた。既存公開パッケージのメタデータは変更していない。過去のリリース履歴やSQLite導入時期の説明は履歴として保持した。
 
 Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だったため`v6`へ更新。現在のv6.1.1は`node24`。ルートworkflowのcheckout v6/setup-node v6、cache v5/upload-artifact v6も`node24`であることを確認した。スキル同梱YAMLに使う他の主要actionとcomposite内部の参照も確認した。ignore対象の探索用checkoutのworkflowは変更していない。
 
