@@ -2,6 +2,8 @@
 
 This repo is the upstream source for mizchi's agent skills. Each top-level directory is a skill distributed via [APM](https://github.com/microsoft/apm).
 
+Follow the [skill maintenance criteria](AGENTS.md) when adding or reviewing a skill.
+
 ## When editing a skill in this repo
 
 Skills here are installed to `~/.claude/skills/<name>/` via `apm install -g mizchi/skills/<name>`. When you edit a file here, the local copy that Claude Code actually reads does NOT update automatically.
