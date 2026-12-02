@@ -211,6 +211,14 @@ export async function runReview(
     }));
     const complete = assessTextRecord(record, expected);
     report.text.exitCode = complete === 3 ? 3 : checked.status;
+    if (report.text.exitCode === 3 && checked.stdout) {
+      // Record only status codes. Provider response bodies may contain input text.
+      const { errors = [] } = JSON.parse(checked.stdout);
+      report.text.httpStatusCodes = [...new Set(errors.flatMap(({ error }) => {
+        const status = String(error).match(/\bHTTP (\d{3})\b/);
+        return status ? [Number(status[1])] : [];
+      }))];
+    }
     if (input) {
       const recordFile = join(directory, 'translations.jev.json');
       const checked = invoke([

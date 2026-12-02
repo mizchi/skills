@@ -231,9 +231,13 @@ test('runner refuses an incomplete current record even when the process exits ze
           path,
           JSON.stringify({ schema: 'jev-lint-run-1', answers: [] }),
         );
-        return { status: 0 };
+        return {
+          status: 0,
+          stdout: JSON.stringify({ errors: [{ error: 'HTTP 429: response body' }] }),
+        };
       },
     });
+    assert.deepEqual(result.text.httpStatusCodes, [429]);
     assert.equal(result.exitCode, 3);
     assert.equal(
       JSON.parse(
