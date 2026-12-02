@@ -35,7 +35,7 @@ Level 3 is usually one small script that imports the same library version the ap
    - Consumers several hops downstream.
 4. **Rate each risk honestly.** How likely and how costly. Keep confirmed risks; list checked-and-cleared ones separately. Cite a real `file:line`. A search that finds nothing is an answer — say what you searched. Never invent a caller or an API.
 5. **Prove the one fact.** Write the level-3 script or test, run it, and paste the command and its output. Keep it so the reviewer can rerun it.
-6. **For a wide change**, get an independent pass (a different model or a fresh subagent given the diff, not your conclusion) and merge only findings that it backs with a run. See `multi-agent-orchestration` for briefing.
+6. **For a wide change**, review the diff against the affected callers again and run a check for each finding you keep. An authorized independent review can use the same diff and checks.
 
 ## Output
 

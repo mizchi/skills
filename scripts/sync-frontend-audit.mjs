@@ -27,7 +27,7 @@ const files = {
 for (const [name, mode] of Object.entries(collectors)) {
   files[`frontend/scripts/${name}`] = `#!/bin/sh\nset -eu\nexec node "$(dirname "$0")/frontend-audit.mjs" ${mode} "$@"\n`;
 }
-for (const skill of ['react-expert', 'performance-expert', 'security-expert']) {
+for (const skill of ['performance-expert', 'security-expert']) {
   files[`${skill}/references/collection-contract.md`] = contract;
 }
 for (const [path, content] of Object.entries(files)) {

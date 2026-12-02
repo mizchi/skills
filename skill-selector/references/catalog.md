@@ -167,7 +167,6 @@ The "Install" column may also be:
 |---|---|---|---|
 | T1 | frontend | `mizchi/skills/frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
 | T2 | performance-expert | `mizchi/skills/performance-expert` | Performance perspective sub-skill (bundle size, LCP / CLS / INP, avoidable work) |
-| T2 | react-expert | `mizchi/skills/react-expert` | React-specialist perspective sub-skill (hooks, re-rendering, Suspense / RSC) |
 | T2 | security-expert | `mizchi/skills/security-expert` | Security-specialist perspective sub-skill (XSS / CSRF, authz boundaries, input validation) |
 
 ---
@@ -178,7 +177,7 @@ The "Install" column may also be:
 |---|---|---|---|
 | T1 | flaker-setup | `mizchi/flaker/skills/flaker-setup` | Introducing `@mizchi/flaker` to a repo for flaky-test detection / GitHub Actions integration |
 | T1 | flaker-management | `mizchi/flaker/skills/flaker-management` | Operating `@mizchi/flaker` after setup — day-to-day runs, sampling / quarantine review, KPI ratchet |
-| T1 | flaker-storage-cache-on-ci | `mizchi/skills/flaker-storage-cache-on-ci` | Persisting flaker's DuckDB storage across GitHub Actions runs via `actions/cache@v6`; debugging "history vanished every run"; adding a new ingest source |
+| T1 | flaker-storage-cache-on-ci | `mizchi/flaker/skills/flaker-storage-cache-on-ci` | Persisting flaker's DuckDB storage across GitHub Actions runs via `actions/cache@v6`; debugging "history vanished every run"; adding a new ingest source |
 
 ---
 

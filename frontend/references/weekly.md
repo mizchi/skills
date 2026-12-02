@@ -39,7 +39,7 @@ These write to `<client-repo>/.frontend-review/report/latest/md/`.
 Use available parallel-agent tools for the five perspective reviews when that execution is authorized and beneficial; otherwise run them sequentially. No external orchestration skill is required. Each reads the raw JSON and produces a perspective-specific markdown report:
 
 - [Architecture](architecture.md)
-- `react-expert`
+- [React](react.md)
 - `performance-expert`
 - `security-expert`
 - [Operations](operations.md)

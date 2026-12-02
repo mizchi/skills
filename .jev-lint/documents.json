@@ -17,8 +17,6 @@
     "formal-methods-reconciler/SKILL-ja.md",
     "gleam-practice/SKILL.md",
     "gleam-practice/SKILL-ja.md",
-    "multi-agent-orchestration/SKILL.md",
-    "multi-agent-orchestration/SKILL-ja.md",
     "nix-setup/SKILL.md",
     "nix-setup/SKILL-ja.md",
     "playwright-test/SKILL.md",
@@ -95,14 +93,6 @@
     },
     "gleam-practice-ja": {
       "path": "gleam-practice/SKILL-ja.md",
-      "role": "document"
-    },
-    "multi-agent-orchestration-en": {
-      "path": "multi-agent-orchestration/SKILL.md",
-      "role": "reference"
-    },
-    "multi-agent-orchestration-ja": {
-      "path": "multi-agent-orchestration/SKILL-ja.md",
       "role": "document"
     },
     "nix-setup-en": {
@@ -408,38 +398,6 @@
         },
         {
           "source": "gleam-practice-ja"
-        }
-      ]
-    },
-    {
-      "id": "multi-agent-orchestration",
-      "topic": "Skill workflow, authorization requirements, and declared tool behavior",
-      "mode": "translation",
-      "reference": {
-        "source": "multi-agent-orchestration-en"
-      },
-      "target": {
-        "source": "multi-agent-orchestration-ja"
-      }
-    },
-    {
-      "id": "multi-agent-orchestration-activation",
-      "topic": "Advertised capabilities and activation conditions, including explicit-only versus automatic invocation",
-      "mode": "translation",
-      "reference": {
-        "source": "multi-agent-orchestration-en",
-        "contains": "name: multi-agent-orchestration"
-      },
-      "target": {
-        "source": "multi-agent-orchestration-ja",
-        "contains": "name: multi-agent-orchestration"
-      },
-      "context": [
-        {
-          "source": "multi-agent-orchestration-en"
-        },
-        {
-          "source": "multi-agent-orchestration-ja"
         }
       ]
     },

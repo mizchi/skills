@@ -1,6 +1,6 @@
 # Flue mapping (optional)
 
-Read this file **only** when the user asked for Flue code, or the repo already has `'use agent'` modules / `@flue/runtime`. Otherwise stop at the orchestration plan in `SKILL.md`.
+Read this file **only** when the user asked for Flue code, or the repo already has `'use agent'` modules / `@flue/runtime`. Otherwise stop at the orchestration plan in `guide.md`.
 
 Flue 2.0 (see [flueframework.com](https://flueframework.com/) and [Workflows](https://flueframework.com/docs/guide/workflows/)): a workflow is a **TypeScript program that drives agents**. There is no `defineWorkflow`. Do not import it.
 
@@ -34,7 +34,7 @@ The parent script owns the DAG. `useSubagent` is model-driven delegation — use
 
 ## Generate this, in order
 
-1. Gate + topology from `SKILL.md` (if single → one agent module + `flue run`, stop).
+1. Gate + topology from `guide.md` (if single → one agent module + `flue run`, stop).
 2. Frozen contract as a TypeScript value in the driver (not an extra agent).
 3. One worker module per disjoint writeScope.
 4. Driver script: `start({ agents })` → fan-out → merge → verifier.

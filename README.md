@@ -53,7 +53,7 @@ pkf run check:readme   # CI: verify they are in sync
 | --- | --- | --- |
 | [frontend](frontend/) | `frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
 
-The weekly guide also uses the `react-expert`, `performance-expert`, and `security-expert` perspectives.
+The weekly guide also uses the `performance-expert` and `security-expert` perspectives.
 
 ### Node.js
 
@@ -147,14 +147,12 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 | [opentelemetry](opentelemetry/) | `opentelemetry` | Platform-agnostic OTel reference — signal selection, span design, context propagation, sampling, OTLP exporter config. |
 | [otel-node](otel-node/) | `otel-node` | Node.js OTel setup — SDK init, auto-instrumentation, and the esbuild ESM silent-failure gotcha. |
 | [gh-fix-ci](gh-fix-ci/) | `gh-fix-ci` | Debug and fix failing GitHub Actions PR checks via `gh`. |
-| [flaker-storage-cache-on-ci](flaker-storage-cache-on-ci/) | `flaker-storage-cache-on-ci` | Persist flaker's DuckDB storage across GitHub Actions via `actions/cache@v6` with sliding key. |
 
 ### Process / Meta
 
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [publish-agent-skill](publish-agent-skill/) | `publish-agent-skill` | Publish and update portable skills through Claude Code marketplaces, APM and the skills CLI; verify discovery, installed resources and consumer updates. |
-| [multi-agent-orchestration](multi-agent-orchestration/) | `multi-agent-orchestration` | Decide whether to spawn agents and which topology to use — single-agent default, independently verifiable work, DAG + verifier. |
 | [empirical-prompt-tuning](empirical-prompt-tuning/) | `empirical-prompt-tuning` | Iteratively evaluate and improve agent-facing text instructions using unbiased subagent executors. |
 | [task-based-eval](task-based-eval/) | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
 | [rex-control](rex-control/) | `rex-control` | Run commands in reusable Rex side panes, switch commands and capture output from an agent session. |
@@ -182,7 +180,7 @@ The [2026-11-16 skill freshness audit](docs/skill-freshness-audit-2026-11-16.md)
 inventories all 76 maintained entrypoints, separates confirmed stale guidance
 from version-specific examples needing revalidation, and prioritizes update
 detection. The [upstream watchlist](docs/skill-upstream-watchlist.json) records
-sources and validation gates for 12 groups covering 26 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
+sources and validation gates for 12 groups covering 25 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
 compares declared topics with jev-lint and fails on unreviewed upstream drift.
 It reports candidates without rewriting skills or accepting a baseline automatically.
 Run `just --justfile skill-freshness.justfile check`.

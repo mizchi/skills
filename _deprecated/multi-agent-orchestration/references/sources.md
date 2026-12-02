@@ -1,6 +1,6 @@
 # Sources
 
-Operational rules live in `SKILL.md`. This file holds attribution and author-reported numbers. Treat numbers as in-paper results, not production guarantees. Compare topologies under a fixed token budget before adopting one.
+Operational rules live in `guide.md`. This file holds attribution and author-reported numbers. Treat numbers as in-paper results, not production guarantees. Compare topologies under a fixed token budget before adopting one.
 
 ## Distillation source
 

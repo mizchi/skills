@@ -24,7 +24,7 @@ Say once that the mode is active: "mizchi-mode で進めます。"
 
 ## Subagents
 
-A subagent cannot load this mode by itself. Each kickoff states `Mode: mizchi-mode` and these rules: TDD with Red output before implementation; no guessing — an unclear point stops that part of the work and comes back as an unresolved item; write only inside the approved plan's files. See `multi-agent-orchestration` → Briefing a worker.
+A subagent cannot load this mode by itself. Each kickoff states `Mode: mizchi-mode` and these rules: TDD with Red output before implementation; no guessing — an unclear point stops that part of the work and comes back as an unresolved item; write only inside the approved plan's files.
 
 ## Fixing a repository to this mode
 

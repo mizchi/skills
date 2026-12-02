@@ -119,7 +119,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [dotenvx](../_deprecated/dotenvx/guide.md) | 棚卸し | 毎日 | 暗号化/鍵更新CLI。opt-in方針を保持 |
 | [empirical-prompt-tuning](../empirical-prompt-tuning/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [extract-glossary](../extract-glossary/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
-| [flaker-storage-cache-on-ci](../flaker-storage-cache-on-ci/SKILL.md) | 棚卸し | 毎日 | CLI・storage schema・Actionとcache保存仕様 |
+| `flaker-storage-cache-on-ci` | 棚卸し | 毎日 | CLI・storage schema・Actionとcache保存仕様 |
 | [formal-methods-drift-guard](../formal-methods-drift-guard/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [formal-methods-reconciler](../formal-methods-reconciler/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [frontend-expert](../frontend/references/architecture.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
@@ -142,7 +142,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [mizchi-blog-style](../mizchi-blog-style/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [moonbit-js-binding](../moonbit-js-binding/SKILL.md) | 部分検証済み | 毎日 | 直接FFI例は検証済み、外部adapter APIは別確認。Node方針修正済み |
 | [moonbit-practice](../moonbit-practice/SKILL.md) | 部分検証済み | 毎日 | 最新3記事・compiler例は先行作業で検証済み、CLIを継続監視 |
-| [multi-agent-orchestration](../multi-agent-orchestration/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
+| [multi-agent-orchestration](../_deprecated/multi-agent-orchestration/guide.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [natural-writing-en](../natural-writing-en/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [natural-writing-ja](../natural-writing-ja/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [nix-setup](../nix-setup/SKILL.md) | 修正済み | 毎日 | Node 24のDevbox例とテンプレート。opt-in方針を保持 |
@@ -155,7 +155,7 @@ Cloudflare CI例の`pnpm/action-setup@v4`は上流metadataが`node20`だった�
 | [playwright-cli](../_deprecated/playwright-cli/guide.md) | 棚卸し | 毎週 | test/codegen等のCLIと利用可能なbrowser tool |
 | [playwright-test](../playwright-test/SKILL.md) | 再検証 | 毎日 | runner設定・report・browser/imageの版整合 |
 | [publish-agent-skill](../publish-agent-skill/SKILL.md) | 一部再検証済み | 毎日 | APM 0.35.1のconsumer確認済み。skills 1.8.1は監視追加 |
-| [react-expert](../react-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
+| [react-expert](../frontend/references/react.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |
 | [retrospective-codify](../retrospective-codify/SKILL.md) | 棚卸し | 変更時 | 原則・手順は低変動。依存CLI/APIまたは利用環境変更時に再確認 |
 | [review-image](../_deprecated/review-image/guide.md) | 棚卸し | 毎月 | model提供状況・OpenRouter schema・JSON gate契約 |
 | [security-expert](../security-expert/SKILL.md) | 棚卸し | 四半期 | 観点は比較的安定。入力raw JSONと外部checklistの配布を確認 |

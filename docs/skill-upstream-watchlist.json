@@ -16,7 +16,6 @@
         "moonbit-practice",
         "cloudflare-practice",
         "aws-practice",
-        "flaker-storage-cache-on-ci",
         "ast-grep-practice"
       ],
       "sources": [

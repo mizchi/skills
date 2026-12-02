@@ -99,14 +99,12 @@ asks for that skill or its job by name.
 | `opentelemetry` | Platform-agnostic OTel reference — signal selection, span design, context propagation, sampling, OTLP exporter config. |
 | `otel-node` | Node.js OTel setup — SDK init, auto-instrumentation, and the esbuild ESM silent-failure gotcha. |
 | `gh-fix-ci` | Debug and fix failing GitHub Actions PR checks via `gh`. |
-| `flaker-storage-cache-on-ci` | Persist flaker's DuckDB storage across GitHub Actions via `actions/cache@v6` with sliding key. |
 
 ### Process / Meta
 
 | Skill | Use for |
 | --- | --- |
 | `publish-agent-skill` | Publish and update portable skills through Claude Code marketplaces, APM and the skills CLI; verify discovery, installed resources and consumer updates. |
-| `multi-agent-orchestration` | Decide whether to spawn agents and which topology to use — single-agent default, independently verifiable work, DAG + verifier. |
 | `empirical-prompt-tuning` | Iteratively evaluate and improve agent-facing text instructions using unbiased subagent executors. (explicit only) |
 | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
 | `rex-control` | Run commands in reusable Rex side panes, switch commands and capture output from an agent session. |
@@ -132,6 +130,5 @@ asks for that skill or its job by name.
 | `natural-writing-en` | English prose norm for writing explanatory text that does not read as machine-generated. |
 | `natural-writing-ja` | Japanese prose norm for writing explanatory text that does not read as machine-generated. |
 | `performance-expert` | Performance specialist perspective for the weekly review. Focuses on bundle size, LCP / CLS / INP, avoidable re-work, image and font optimization. |
-| `react-expert` | React specialist perspective for the weekly review. Focuses on hooks discipline, re-rendering, Suspense / RSC, and Context design. Opinionated on React idioms. |
 | `security-expert` | Security specialist perspective for the weekly review. Focuses on XSS/CSRF, authorization boundaries, input validation, secrets handling, and dependency CVEs. |
 | `tech-trend-watch` | Long-term technology stack review using State of JS, State of CSS, and Thoughtworks Technology Radar — satisfaction×usage matrix, ADOPT/TRIAL/ASSESS/HOLD mapping, P0–P3 migration priority. |
