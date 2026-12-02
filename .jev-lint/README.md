@@ -66,7 +66,7 @@ positives, zero false positives, zero false negatives, and no decision flips.
 These measurements describe this corpus; the [audit](AUDIT.md) separately reviews
 results on repository skills the initial corpus had not seen.
 
-The added description-trigger policy comes from `optimizing-descriptions`.
+The added description-trigger policy comes from the [description optimization guide](../skills/references/optimizing-descriptions.md).
 Its first development run missed a Meta capability summary that omitted the
 explicit-request gate. The revised question checks the description itself;
 relying on a later body restriction is insufficient for description-based

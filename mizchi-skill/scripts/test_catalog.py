@@ -20,14 +20,26 @@ def skill(root, name, desc):
 def repo(tmp):
     root = os.path.join(tmp, "skills")
     skill(root, "alpha", "Use when deploying alpha things.")
+    skill(root, "tool-practice", "Use when working with the tool.")
+    os.rename(os.path.join(root, "tool-practice"), os.path.join(root, "tool"))
+    skill(os.path.join(root, "category"), "nested", "Use when working with a nested skill.")
     skill(root, "beta", "Use when testing beta. " + "Long detail. " * 40)
     skill(root, "gamma-meta", "Meta-skill. Invoke ONLY when the user explicitly asks for gamma.")
     skill(root, "mizchi-skill", "The router itself.")
     skill(root, "delta-opt", "Use for Nix. Use devbox only when the project already uses it or the user explicitly selects it.")
-    os.makedirs(os.path.join(root, "_tmp_upstream", "zeta"))
+    skill(os.path.join(root, "_tmp_upstream"), "zeta", "Private draft.")
     with open(os.path.join(root, "README.md"), "w") as f:
         f.write("# skills\n\n## Skills\n\n### Deploy\n\n| Skill | Install path | Description |\n| --- | --- | --- |\n"
                 "| [alpha](alpha/) | `alpha` | Ship alpha to production. |\n\n## Tools\n\nnot skills\n")
+    os.makedirs(os.path.join(root, "skills", "references"))
+    with open(os.path.join(root, "skills", "references", "catalog.md"), "w") as f:
+        f.write("| T1 | tool-practice | `mizchi/skills/tool` | A shorter install path |\n"
+                "| T1 | external | `owner/repo/path` | An external skill |\n")
+    with open(os.path.join(root, ".gitignore"), "w") as f:
+        f.write("private-skill/\n")
+    skill(root, "private-skill", "Private local skill.")
+    subprocess.run(["git", "init", "-q", root], check=True)
+    subprocess.run(["git", "-C", root, "add", "."], check=True)
     return root
 
 
@@ -49,6 +61,10 @@ class Catalog(unittest.TestCase):
             self.assertNotIn("`mizchi-skill`", out)  # not itself
             self.assertNotIn("zeta", out)  # only directories with SKILL.md
             self.assertEqual(out.count("`alpha`"), 1)
+            self.assertIn("| `tool-practice` | Use when working with the tool. |", out)
+            self.assertNotIn("| `tool` |", out)
+            self.assertNotIn("| `nested` |", out)
+            self.assertNotIn("private-skill", out)
 
     def test_marks_explicit_only_skills(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -79,10 +95,49 @@ class Catalog(unittest.TestCase):
             self.assertEqual(self.gen(root).returncode, 0)
             self.assertEqual(self.gen(root, "--check").returncode, 0)
             skill(root, "delta", "Use when delta.")
+            subprocess.run(["git", "-C", root, "add", "delta/SKILL.md"], check=True)
             self.assertEqual(self.gen(root, "--check").returncode, 1)
+
+    def test_check_rejects_wrong_local_install_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = repo(tmp)
+            self.assertEqual(self.gen(root).returncode, 0)
+            self.assertEqual(self.gen(root, "--check").returncode, 0)
+            cases = [
+                ("README.md", "| `alpha` |", "| `beta` |", "alpha"),
+                ("skills/references/catalog.md", "`mizchi/skills/tool`", "`mizchi/skills/tool-practice`", "tool-practice"),
+                ("skills/references/catalog.md", "| external | `owner/repo/path`", "| private-skill | `mizchi/skills/private-skill`", "private-skill"),
+            ]
+            for relative, original, wrong, name in cases:
+                with self.subTest(source=relative):
+                    source = os.path.join(root, relative)
+                    with open(source) as f:
+                        content = f.read()
+                    with open(source, "w") as f:
+                        f.write(content.replace(original, wrong))
+                    result = self.gen(root, "--check")
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn(relative, result.stderr)
+                    self.assertIn(name, result.stderr)
+                    with open(source, "w") as f:
+                        f.write(content)
 
 
 class Fetch(unittest.TestCase):
+    def test_finds_a_shortened_directory_by_skill_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = os.path.realpath(tmp)
+            root = repo(tmp)
+            env = dict(os.environ, MIZCHI_SKILLS_DIR=root, HOME=tmp)
+            for source in (root, os.path.join(tmp, ".claude", "skills")):
+                with self.subTest(source=source):
+                    if source != root:
+                        os.makedirs(source)
+                        os.rename(os.path.join(root, "tool"), os.path.join(source, "tool"))
+                    r = subprocess.run(["bash", FETCH, "tool-practice"], capture_output=True, text=True, env=env, cwd=tmp)
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    self.assertEqual(r.stdout.strip(), os.path.join(source, "tool"))
+
     def test_prints_the_skill_directory_from_a_local_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = repo(tmp)
@@ -102,8 +157,9 @@ class Fetch(unittest.TestCase):
     def test_unknown_skill_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             env = dict(os.environ, MIZCHI_SKILLS_DIR=repo(tmp), HOME=tmp)
-            r = subprocess.run(["bash", FETCH, "nope"], capture_output=True, text=True, env=env)
-            self.assertNotEqual(r.returncode, 0)
+            for name in ("nope", "zeta", "nested"):
+                r = subprocess.run(["bash", FETCH, name], capture_output=True, text=True, env=env)
+                self.assertNotEqual(r.returncode, 0)
             r = subprocess.run(["bash", FETCH, "../alpha"], capture_output=True, text=True, env=env)
             self.assertNotEqual(r.returncode, 0)
 

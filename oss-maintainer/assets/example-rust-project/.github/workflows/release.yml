@@ -1,8 +1,7 @@
 name: release
 
-# Push a v* tag to release. The job checks the tagged commit, then creates the
-# GitHub Release page from .github/releases/<tag>.md plus the CHANGELOG.md
-# section. Publishing the crate to crates.io is not part of this template.
+# Push a v* tag to check the release, publish an eligible crate to crates.io,
+# and create the GitHub Release page.
 on:
   push:
     tags: ["v*"]
@@ -11,19 +10,36 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: release
     permissions:
       contents: write # gh release create
+      id-token: write # crates.io Trusted Publishing
+    env:
+      CRATE_NAME: line-count
     steps:
       - uses: actions/checkout@v6
       - uses: jdx/mise-action@v5 # installs Node.js and pnpm from mise.toml
       - run: pnpm install --frozen-lockfile
-      - name: Tag matches package.json version
+      - name: Tag matches the crate and package.json versions
+        id: crate
         run: |
           version=$(node -p "require('./package.json').version")
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
             echo "package.json is $version, tag is $GITHUB_REF_NAME"
             exit 1
           fi
+          cargo metadata --format-version 1 --no-deps --locked > "$RUNNER_TEMP/cargo-metadata.json"
+          node --input-type=module <<'JS'
+          import { appendFileSync, readFileSync } from "node:fs";
+          const { CRATE_NAME, GITHUB_REF_NAME, GITHUB_OUTPUT, RUNNER_TEMP } = process.env;
+          const { packages } = JSON.parse(readFileSync(`${RUNNER_TEMP}/cargo-metadata.json`, "utf8"));
+          const crate = packages.find(({ name }) => name === CRATE_NAME);
+          if (!crate || `v${crate.version}` !== GITHUB_REF_NAME) {
+            throw new Error(`${CRATE_NAME} is ${crate?.version ?? "missing"}, tag is ${GITHUB_REF_NAME}`);
+          }
+          const publish = crate.publish === null || crate.publish.includes("crates-io");
+          appendFileSync(GITHUB_OUTPUT, `publish=${publish}\n`);
+          JS
       - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
@@ -32,8 +48,9 @@ jobs:
         run: |
           version=${GITHUB_REF_NAME#v}
           summary=.github/releases/$GITHUB_REF_NAME.md
-          awk -v h="## $version" '$0 == h || index($0, h" ") == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > changes.md
-          if [ ! -s changes.md ]; then
+          changes="$RUNNER_TEMP/changes.md"
+          awk -v h="## $version" '$0 == h || index($0, h" ") == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$changes"
+          if [ ! -s "$changes" ]; then
             echo "CHANGELOG.md has no section for $version. Run pnpm changelog and commit it before tagging."
             exit 1
           fi
@@ -44,11 +61,20 @@ jobs:
               *) echo "Missing $summary. Write it from .github/release-notes.md before tagging."; exit 1 ;;
             esac
           fi
-          { cat "$summary"; printf '\n## Changes\n'; cat changes.md; } > notes.md
+          { cat "$summary"; printf '\n## Changes\n'; cat "$changes"; } > "$RUNNER_TEMP/notes.md"
+      - name: Authenticate with crates.io
+        if: steps.crate.outputs.publish == 'true'
+        id: crates-io-auth
+        uses: rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18 # v1.0.5
+      - name: Publish to crates.io
+        if: steps.crate.outputs.publish == 'true'
+        run: cargo publish --locked --registry crates-io -p "$CRATE_NAME"
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates-io-auth.outputs.token }}
       - name: GitHub Release
         run: |
           prerelease=""
           case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md $prerelease
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" $prerelease
         env:
           GH_TOKEN: ${{ github.token }}

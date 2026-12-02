@@ -1,6 +1,6 @@
 ---
 name: mizchi-skill
-description: Use at the start of a software task to find and load the matching skill from mizchi/skills — repository setup, CI and GitHub Actions, releases and npm publishing, OSS docs and changelogs, dependency updates, testing, Playwright and flaky tests, Cloudflare, AWS or Kubernetes deploys, SQL, Nix, task runners (pkfire, just), MoonBit, Gleam or TypeScript practice, frontend review, OpenTelemetry, technical writing, project retrospectives and KPIs. Skip it when an installed skill already matches or the request is a one-line answer.
+description: Find and load a matching skill from the mizchi/skills catalog for development, testing, CI, publishing, operations, or technical writing. Use at task start when no installed skill already fits and the request needs specialized guidance.
 ---
 
 # mizchi-skill
@@ -18,11 +18,12 @@ loads it on demand, so the other skills need not be installed or listed in every
 3. **Load it.** If the skill is already in your list of available skills, invoke it with the Skill tool. Otherwise
    run `bash scripts/fetch_skill.sh <name>` from this skill's base directory, read `<printed dir>/SKILL.md`, and
    follow it as if it had been invoked. Resolve its relative links and scripts against the printed directory.
-4. **Say which skill you loaded**, in one line, before acting on it: "Using `npm-release` for the publish setup."
+4. **Say which skill you loaded**, in one line, before acting on it: "Using `nodejs` for the publish setup."
 
 `fetch_skill.sh` prefers an installed copy, then `$MIZCHI_SKILLS_DIR`, then a shallow clone of
 github.com/mizchi/skills in `~/.cache/mizchi-skills`. It installs nothing. When the user relies on one skill often,
-suggest `apm install -g mizchi/skills/<name>`; do not install it unasked.
+suggest `apm install -g mizchi/skills/<install-path>` using the repository README's install path.
+The install path for a `*-practice` skill omits the suffix. Do not install it unasked.
 
 ## Common mistakes
 
@@ -35,5 +36,5 @@ suggest `apm install -g mizchi/skills/<name>`; do not install it unasked.
 
 ## Maintenance
 
-`python3 scripts/gen_catalog.py` regenerates `references/catalog.md` from the repository README and each SKILL.md;
-`--check` fails when it is stale (part of `pkf run test`). `python3 scripts/test_catalog.py` tests both scripts.
+`python3 scripts/gen_catalog.py` regenerates `references/catalog.md` from the repository README and tracked skill entrypoints;
+`--check` fails when it is stale or a local install path in the README or curated catalog disagrees with the tracked skill directory. Repository CI and `pkf run test` both run this check. `python3 scripts/test_catalog.py` tests generation and lookups.

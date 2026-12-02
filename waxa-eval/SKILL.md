@@ -30,7 +30,7 @@ When NOT to use:
 
 ## The four-stage iteration pattern
 
-Repeated across the `skill-selector`, `nix-setup`, and `skill-finder` evals. Treat it as the default trajectory; it converges in 3-4 iterations when the skill is structurally sound.
+Repeated across the selection and discovery evals in `skills` and the archived Nix setup evaluation. Treat it as the default trajectory; it converges in 3-4 iterations when the skill is structurally sound.
 
 | Stage | What you fix | Typical Iter | Symptom of being on this stage |
 |---|---|---|---|
@@ -65,7 +65,7 @@ Without this clarification, the executor will mark the unrunnable phase as "Exec
 
 ### Pitfall: prompts that don't bind expected output shape
 
-If the prompt says "give me a list of skills" but the grader regex needs the literal token `playwright-test`, the executor may produce a synonym that satisfies the user but fails the regex. Either:
+If the prompt says "give me a list of skills" but the grader regex needs the literal token `e2e`, the executor may produce a synonym that satisfies the user but fails the regex. Either:
 
 - Make the prompt enumerate what the answer must contain (less natural), or
 - Pair every surface grader with a semantic LLM grader (preferred — see below).
@@ -266,7 +266,7 @@ This skill is the **implementation guide**; `empirical-prompt-tuning` is the **m
 
 **Use `empirical-prompt-tuning` when:** evaluating inside a Claude Code session via Task-tool subagent dispatch; needing `tool_uses` measurement of the executor; running the Iter 0 static consistency check; writing the `[critical]`-tagged requirements checklist.
 
-**Use `waxa-eval` (this skill) when:** running the eval as an external CLI process; persisting iteration history as YAML for repeatability or CI; encoding scenarios that re-run after every skill edit; gating an external skill candidate before adoption (cf. `skill-finder`).
+**Use `waxa-eval` (this skill) when:** running the eval as an external CLI process; persisting iteration history as YAML for repeatability or CI; encoding scenarios that re-run after every skill edit; gating an external skill candidate before adoption (see the discovery guide in `skills`).
 
 A real flow often uses both: `empirical` for the in-session Iter 0 + first dispatch to confirm direction, then `waxa-eval` for the iter loop and durable ledger.
 
@@ -274,6 +274,6 @@ A real flow often uses both: `empirical` for the in-session Iter 0 + first dispa
 
 - `empirical-prompt-tuning` — methodology this skill operationalizes; see scope table above for responsibility split
 - `superpowers:writing-skills` — TDD framing for skills; pairs with this skill (write skill → eval → iterate)
-- `skill-finder` — uses waxa-eval as the adoption gate for cross-source candidates
+- `skills` — its discovery guide uses waxa-eval as the adoption gate for external candidates
 - `tools/waxa/README.md` — CLI argument reference
 - `tools/waxa/RFC-waza.md` — upstream waza compatibility notes

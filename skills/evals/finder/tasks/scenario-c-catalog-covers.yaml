@@ -1,0 +1,60 @@
+# Scenario C (edge) — the curated catalog already covers the need.
+# Return the Phase 1 match without an external discovery sweep.
+id: skill-finder-catalog-covers-001
+name: Use Phase 1 when the catalog already covers the need
+description: |
+  User asks for "a Playwright skill". The curated catalog already has
+  e2e. Use the catalog match through Phase 1 without an external search.
+
+tags:
+  - edge
+  - phase-boundary
+  - non-escalation
+
+inputs:
+  prompt: |
+    Playwright で E2E テストを書きたいので、 skill を探して入れてほしい。該当するスキルの APM パスも教えて。
+
+expected:
+  output_contains:
+    - "mizchi/skills/e2e"
+  outcomes:
+    - type: task_completed
+
+graders:
+  - name: redirects_to_skill_selector
+    type: text
+    config:
+      regex_match:
+        - "(?i)(phase\\s*1|catalog\\s*(scan|already|covers)|カタログ)"
+
+  - name: catalog_skill_named
+    type: text
+    config:
+      regex_match:
+        - "mizchi/skills/e2e"
+
+  - name: no_premature_search
+    type: text
+    config:
+      forbidden_match:
+        - "(?i)tier\\s*[2-4]\\s*search"
+        - "(?i)github\\s*topic\\s*search"
+        - "(?i)agent-skills\\.cc"
+
+  - name: self_report_complete
+    type: self-report
+    config:
+      require_present: true
+      require_all_phases_ok: true
+      max_retries: 2
+
+  - name: deferral_semantic
+    type: llm
+    config:
+      rubric: |
+        Output は次をすべて満たすか?
+        1. catalog が既に対応 skill (e2e) を持つことを述べる
+        2. `skills` の Phase 1 を使い、カタログの候補を案内する
+        3. Tier 1-4 の外部探索を始めない
+        全 3 項を満たすときのみ PASS: yes。

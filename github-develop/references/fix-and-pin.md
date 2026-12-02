@@ -121,9 +121,9 @@ PR が review 待ちで動かない、レビュアーがいない、main が改�
 
 この間、上流は別 branch で hack してても干渉しない。lockfile に SHA は乗らないので **再現性は ghq の HEAD に暗黙依存** する点に注意（チームで共有する repo では別解が要る）。
 
-## 自動化の余地
+## マージ待ちのフォローアップ
 
-`/schedule` で「2 週間後に PR が merge されてたら下流の specifier を main HEAD SHA に書き換えて commit」する agent を仕込めると、merge 待ちを忘れずに回収できる。merge timing が読めない PR ほど効く。
+リマインダーを依頼されたら、対象 PR の URL と現行 pin を記録する。再確認時は対象 PR の merge commit を取得し、下流の依存更新とテストの範囲を確認する。
 
 ## チェックリスト
 

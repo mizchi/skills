@@ -1,6 +1,6 @@
 ---
 name: bazel-build-cache
-description: Use when deciding whether a repository should adopt Bazel, or when setting up Bazel builds and their caches locally and on GitHub Actions. Bazel fits when at least two hold — artifacts flow between languages, a full CI build takes minutes while changes touch a small part, or a shared cache or reproducibility is required. Covers that decision and when to stay with a task runner such as pkfire, a Bzlmod-only setup verified on Bazel 9, disk / repository / remote cache layers, a GitHub Actions workflow whose cache actually updates, a hygiene check that blocks sandbox and cache escapes, and cache-miss diagnosis.
+description: Decide when Bazel is worth adopting, configure a Bazel 9 Bzlmod build and caches locally or in GitHub Actions, or diagnose an unexpected cache miss.
 ---
 
 # Bazel build cache

@@ -1,0 +1,279 @@
+# Curated skill catalog (Phase 1)
+
+Reference list for [Phase 1](selector.md). Skills here have been vetted by mizchi for fit and quality. Group by project signal so the matching step is mechanical: detect the signal, propose the matching rows.
+
+If a skill belongs to multiple axes, list it under its primary one.
+
+Install strings are written for global scope (`apm install -g <string>`). For project scope, drop the `-g` and add the same string under `dependencies.apm` in `apm.yml`.
+
+The "Install" column may also be:
+
+- `(out-of-band)` — not installable via public APM (chezmoi-local, internal-only, gated). Mention in prose when relevant; do NOT add to `apm.yml`.
+- A row whose description names a specific platform (CI provider, runtime, cloud). When the project's platform differs, the core capability may still apply — read the underlying `SKILL.md` before deciding whether to adopt.
+- A subpath that diverges from the `<owner>/<repo>/skills/<name>` convention (e.g., `moonbitlang/moonbit-agent-guide/moonbit-c-binding`). This reflects an upstream layout that does not put skills under `skills/`. Run `apm view <owner>/<repo>` (or open the upstream README) once before committing to confirm the subpath is correct.
+
+## Tier legend
+
+| Tier | Policy |
+|---|---|
+| **T0** | Always want. Suggest proactively for every mizchi repo regardless of signals. |
+| **T1** | Applicable. Suggest when the section's signals are present. |
+| **T2** | Instructed. Only when mizchi explicitly asks ("do a security review", "run waxa", etc.). Never auto-suggest. |
+| **T3** | Occasionally effective. Mention in prose if the situation closely matches; do not include in the default proposal. |
+| **T4** | Superseded or not recommended. Effective only in specific legacy/edge cases; note the preferred alternative instead. |
+
+---
+
+## Languages / runtimes
+
+### Node.js / TypeScript
+**Signals**: `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `node_modules/`
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | nodejs | `mizchi/skills/nodejs` | The project uses `node:sqlite` with sqlite-vec or needs npm Trusted Publishing |
+| T1 | otel | `mizchi/skills/otel` | OpenTelemetry signal and span design, propagation, sampling, Node.js SDK setup, and missing spans after ESM bundling |
+
+### MoonBit
+**Signals**: `moon.mod` / `moon.pkg` (DSL), the deprecated `moon.mod.json` / `moon.pkg.json`, `_build/`, `.mooncakes/`, `.mbtx` scripts
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | moonbit | `mizchi/skills/moonbit` | Write or review MoonBit code, upgrade toolchains, or bind JavaScript APIs |
+| T1 | moonbit-c-binding | `moonbitlang/moonbit-agent-guide/moonbit-c-binding` | MoonBit project links a C library via native FFI |
+| T1 | tuimbt-practice | `mizchi/tui.mbt/skills/tuimbt-practice` | Building terminal UI in MoonBit using `tui.mbt` |
+| T1 | mooncheat | `mizchi/js.mbt/.claude/skills/mooncheat` | MoonBit cheatsheet for syntax / corelibrary lookups while writing `.mbt` |
+| T1 | moon-component | `mizchi/moon-component/skill` | Using the `moon-component` CLI for MoonBit WIT / WebAssembly Component workflow |
+| T2 | moonbit-refactoring | `moonbitlang/moonbit-agent-guide/moonbit-refactoring` | Refactoring an existing MoonBit package idiomatically |
+| T3 | moonbit-agent-guide | `moonbitlang/moonbit-agent-guide/moonbit-agent-guide` | First-time MoonBit project setup — moon tooling, layout conventions (one-time; skip once the project is bootstrapped) |
+| T3 | vibe-scratch-workflow | `mizchi/vibe-lang` | `vibe-lang` scratch-db workflow — `vibe new` → `vibe shell-stdin --restore` → `finalize` / `normalize` / `apply` (repo-root SKILL.md; verify with `apm view`) |
+
+### Gleam
+**Signals**: `gleam.toml`, `manifest.toml`, `.gleam_version`
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | gleam-practice | `mizchi/skills/gleam` | Building or reviewing Gleam projects on the Erlang target (Wisp + Mist, OTP) |
+
+### OCaml and OxCaml
+**Signals**: `dune-project`, `*.opam`, OxCaml compiler switches
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | ocaml | `mizchi/skills/ocaml` | Maintain OCaml/OxCaml toolchains and tests, port shared code to Wasm, or validate locality and Domain parallelism |
+
+### Lean, Rust, and Python
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | lean | `mizchi/skills/lean` | Maintain Lean 4 proofs, Elan toolchains, Lake builds, or theorem axiom checks |
+| T1 | rust | `mizchi/skills/rust` | Maintain a Cargo workspace, pinned toolchain, workspace checks, or crate benchmarks |
+| T1 | python | `mizchi/skills/python` | Maintain Python CLI helpers for repository checks, structured reports, or CI |
+
+---
+
+## Tooling / Infra
+
+### Build / task running
+**Signals**: `justfile`, `Taskfile.yml`, `Taskfile.pkl`
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T0 | pkfire | `mizchi/pkfire/skills/pkfire` | Adding, editing, or troubleshooting tasks in a project that uses `pkf` / `Taskfile.pkl`; choosing pkfire over just / Taskfile.yml |
+| T3 | justfile | `mizchi/skills/justfile` | Existing repo already uses `just` — respect as-is; for new repos prefer pkfire |
+
+### Static analysis / lint
+**Signals**: `sgconfig.yml`, ad-hoc lint requirements that ESLint/biome can't express
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | ast-grep | `ast-grep/agent-skill/ast-grep` | Writing ast-grep rules / structural search (general guide) |
+| T2 | check-similarity | `mizchi/similarity/.claude/skills/check-similarity` | Detect duplicate code via AST-based similarity; auto-selects per-language tool |
+| T2 | check-similarity-mbt | `mizchi/similarity/.claude/skills/check-similarity-mbt` | Same, MoonBit (`.mbt`) only |
+| T2 | check-similarity-py | `mizchi/similarity/.claude/skills/check-similarity-py` | Same, Python (`.py`) only |
+| T2 | check-similarity-rs | `mizchi/similarity/.claude/skills/check-similarity-rs` | Same, Rust (`.rs`) only |
+| T2 | check-similarity-ts | `mizchi/similarity/.claude/skills/check-similarity-ts` | Same, TypeScript / JavaScript only |
+
+### GitHub development
+**Signals**: `.github/workflows/`, failing PR checks, slow GitHub Actions, dependency fixes waiting on upstream
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | github-develop | `mizchi/skills/github-develop` | Diagnose failing PR checks, tune CI, write ast-grep lint rules, or pin an upstream fix |
+
+### Local CI runner
+**Signals**: `actrun.toml`, running GitHub Actions workflows locally
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T2 | actrun | `mizchi/actrun/.claude/skills/actrun` | Reference for the `actrun` CLI — local GitHub Actions runner; workflow proposal / parsing / execution support |
+| T2 | actrun-init | `mizchi/actrun/.claude/skills/actrun-init` | Introducing actrun to a project — install, `actrun.toml`, workflow adjustments |
+| T2 | actrun-debug | `mizchi/actrun/.claude/skills/actrun-debug` | Diagnosing actrun execution failures — log analysis, root-cause, fix suggestions |
+
+### Cloudflare
+**Signals**: `cloudflare.config.ts`, cf CLI, Cloudflare account, Workers deploy, Wrangler migration, Void with D1
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | cloudflare | `mizchi/skills/cloudflare` | Void and Vite+ apps, Workers deployment, Access, CI rollback, D1 codegen, and telemetry |
+
+### AWS
+**Signals**: ECS / Fargate service, GitHub Actions → AWS OIDC, aws-vault MFA error
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | aws-practice | `mizchi/skills/aws` | ECS blue/green deployments and Service Connect IPv6, GitHub OIDC roles, Bedrock permissions, and aws-vault MFA. |
+
+### Kubernetes
+**Signals**: `k8s/`, CRD YAML, zod/TypeBox/Valibot schema to CRD conversion
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T3 | infra | `mizchi/skills/infra` | Generating CRDs from a typed schema source (zod / TypeBox / Valibot) — Structural Schema dialect restrictions, `/status` subresource trap, metadata-prohibition rule |
+
+### Release / changelog
+
+For npm Trusted Publishing, use the release guide in `nodejs` (listed under Node.js / TypeScript).
+**Signals**: `CHANGELOG.md`, release-please config, `.changeset/`, version-tag-driven release
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | oss-maintainer | `mizchi/skills/oss-maintainer` | Setting up releases, Conventional Commits, and changelogs; documenting repository terminology, implementation maps, and onboarding diagrams |
+
+### Dependency management
+**Signals**: `pnpm outdated` results, security alert, major ecosystem release, annual maintenance
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | security | `mizchi/skills/security` | Auditing and updating library dependencies — patch/minor/major batching, CVE attack-vector triage, deprecated package detection, validation checklist |
+| T3 | tech-trend-watch | `mizchi/skills/tech-trend-watch` | Annual tech-stack review using State of JS/CSS + Thoughtworks Tech Radar — satisfaction×usage matrix, ADOPT/TRIAL/ASSESS/HOLD mapping, migration roadmap |
+
+### SQL / Database
+**Signals**: `sqlc.yaml`, `*.sql` query catalog, SQLite / D1 schema, `sqlc-gen-moonbit`
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | database | `mizchi/skills/database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
+| T3 | codegen-apply-verify | `mizchi/mnemo/skills/codegen-apply-verify` | Adding a `--verify` CI gate to any code-generation step — exits non-zero if generated output has drifted from committed patches |
+| T3 | d1-query-telemetry | `mizchi/mnemo/skills/d1-query-telemetry` | Adding per-D1-query OTEL child spans and slow-query `console.warn` to a Cloudflare Worker via a transparent `Proxy` wrapper |
+
+---
+
+## Testing / Browser
+
+**Signals**: `playwright.config.*`, `e2e/`, image-diff requirements
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | e2e | `mizchi/skills/e2e` | **Primary** for any Playwright project. Writing / reviewing E2E tests — no fixed waits, network triggers |
+| T1 | vlmkit | `mizchi/vlmkit` | Visual and semantic verification, including responsive layouts, accessibility, and visual regression |
+| T2 | vrt | `mizchi/vrt` | Visual Regression Testing + a11y semantic verification CLI (`vrt-test`, `vrt`, `vrt-update`, `vrt compare`, `vrt snapshot`, fix-loop, VLM model selection). Repo-root SKILL.md; verify with `apm view` |
+
+### Frontend review (suite)
+**Signals**: a frontend project where someone wants a structured review pass (CI / hygiene / deps / testing / security / state / performance / weekly cadence)
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | frontend | `mizchi/skills/frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
+| T2 | performance | `mizchi/skills/performance` | Command benchmarking with hyperfine 2.x and weekly frontend performance review (bundle size, LCP / CLS / INP, avoidable work) |
+
+---
+
+## Reliability / Flakiness
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | flaker-setup | `mizchi/flaker/skills/flaker-setup` | Introducing `@mizchi/flaker` to a repo for flaky-test detection / GitHub Actions integration |
+| T1 | flaker-management | `mizchi/flaker/skills/flaker-management` | Operating `@mizchi/flaker` after setup — day-to-day runs, sampling / quarantine review, KPI ratchet |
+| T1 | flaker-storage-cache-on-ci | `mizchi/flaker/skills/flaker-storage-cache-on-ci` | Persisting flaker's DuckDB storage across GitHub Actions runs via `actions/cache@v6`; debugging "history vanished every run"; adding a new ingest source |
+
+---
+
+## Formal Methods / Verification
+
+**Signals**: user asks about formal methods, Z3, Alloy, TLA+, P, Dafny, MoonBit prove, Lean, Rocq, specs-vs-code reconciliation, config consistency, authz soundness, model checking, proof obligations, or turning counterexamples into domain-owner questions
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | formal | `mizchi/skills/formal` | Build and verify models, maintain existing formal checks as specs and code change, and translate verifier results into domain decisions |
+
+---
+
+## Process / Meta
+
+### Skill / prompt authoring
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T2 | waxa-eval | `mizchi/skills/waxa-eval` | Iterating on a skill's prompt with the waxa CLI — scenarios, graders, ledger, convergence |
+| T2 | skills | `mizchi/skills/skills` | Explicitly requested skill selection or discovery, APM dependency management, description audits, or distribution verification |
+| T2 | empirical-prompt-tuning | `mizchi/skills/empirical-prompt-tuning` | Iteratively improving an agent-facing instruction via subagent execution |
+
+### Personal / dotfiles
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T2 | chezmoi-management | `mizchi/skills/chezmoi-management` | Touching mizchi's chezmoi-managed dotfiles (`~/.claude/`, `~/.config/`, `~/.zshrc`) |
+
+### Writing / publishing
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | natural-writing | `mizchi/skills/natural-writing` | Drafting or revising Japanese or English prose, or measuring AI-like patterns in a draft |
+| T2 | mizchi-blog-style | `mizchi/skills/mizchi-blog-style` | Drafting or reviewing a blog post to be published as mizchi. Style matching and technical reproducibility checks |
+
+### Migration / porting
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+
+### Memory / session (mnemo)
+**Signals**: agent needs persistent cross-session memory or session journaling; `mnemo` CLI on PATH
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T1 | mnemo-retrospective | `mizchi/mnemo/skills/mnemo-retrospective` | Capturing a task-completion retrospective — at the end of a substantial coding / debug / research / deploy task when a reusable lesson was learned |
+| T2 | mnemo-cmd | `mizchi/mnemo/skills/mnemo-cmd` | Using the `mnemo` command entrypoint to inspect and mutate mnemo memory / sessions / skills / prompts |
+| T2 | mnemo-article-to-skill | `mizchi/mnemo/skills/mnemo-article-to-skill` | Turning an article, blog post, paper, or pasted long-form note into a hosted mnemo skill draft |
+| T2 | mnemo-session-journal | `mizchi/mnemo/skills/session/mnemo-session-journal` | `mnemo` for creating / appending / inspecting / resolving / searching session records |
+| T2 | mnemo-skill-select | `mizchi/mnemo/skills/mnemo-skill-select` | Selecting agent skills from hosted mnemo (list / search uploaded skills, then load matching local) |
+| T3 | worker-deploy-auto-rollback | `mizchi/mnemo/skills/worker-deploy-auto-rollback` | GitHub Actions manual-trigger CD for a Cloudflare Worker with automatic rollback on smoke failure |
+
+### Security review (suite)
+
+For the weekly XSS, CSRF, authorization, input validation, and secrets review, use the frontend guide in `security` (listed under Dependency management).
+**Signals**: user asks for a security review of a web application repository
+
+| T | Skill | Install | Use when |
+|---|---|---|---|
+| T2 | security-review | `mizchi/security-review/skills/security-review` | **Orchestrator** — runs the three sub-skills in order |
+| T2 | security-review-whitebox | `mizchi/security-review/skills/security-review-whitebox` | Static + source-code review with language-appropriate scanners |
+| T2 | security-review-blackbox | `mizchi/security-review/skills/security-review-blackbox` | OWASP ZAP baseline + optional authenticated active scan against a localhost target |
+| T2 | security-review-exploit | `mizchi/security-review/skills/security-review-exploit` | Confirming whitebox hypotheses via live HTTP probes or PoC |
+
+---
+
+## Deliberately not in catalog
+
+Some axes have no catalog row by design. Do **not** escalate to Phase 2 for these — they are one-off setup tasks, not recurring skill-shaped needs. Solve inline with framework docs.
+
+| Axis | Reason no skill |
+|---|---|
+| Vite / React / Next.js / Solid frontend scaffolding | One-off setup; framework docs are sufficient. Recurring patterns (E2E, build, CI) are covered by other catalog rows. |
+| Single-shot config conversions (e.g., webpack → Vite, Jest → Vitest) | One-off migration; AI-aided porting handles this inline. |
+| Ad-hoc data migrations / one-time backfills | One-off; doesn't recur. |
+| ORMs / DB clients in general | Too project-specific; only listed when a concrete operational pain has been encoded (e.g., sqlite-vec in `nodejs`). |
+
+If you find yourself wanting a skill on one of these axes, that's a Phase 2 escalation candidate — but verify the need is recurring across multiple sessions before searching.
+
+## When the catalog has no fit
+
+If no row matches and the need is recurring, follow the [external discovery guide](finder.md). It codifies the source priority (Anthropic official → claude-skill-registry → VoltAgent/awesome-agent-skills → ComposioHQ → obra/superpowers → GitHub topic) and gates adoption through a mandatory waxa eval. Do not run a GitHub topic search inline.
+
+## Catalog hygiene
+
+- A row here means: someone has actually used this skill on a real project and it pulled its weight.
+- When a new skill enters `mizchi/skills` (or an upstream repo this catalog references), add a row only after the first real use in a project.
+- When a skill is removed or deprecated, drop the row in the same edit.
+- Skills found through external discovery are promoted here only after a passing waxa eval AND use in 2+ projects.
+- If you find yourself frequently citing a Phase-2 result, that's the trigger to promote it: open a PR adding it to this file with the project signal that triggered the match.

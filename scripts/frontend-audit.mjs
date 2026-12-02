@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readdirSync, mkdirSync, writeFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { normalizeAudit } from '../dep-lib-review/scripts/audit-report.mjs';
+import { normalizeAudit } from '../security/scripts/audit-report.mjs';
 
 const modes = new Set(['triage', 'ci', 'deps', 'trend-watch', 'typescript', 'lint', 'similarity', 'coverage', 'security']);
 const ignored = new Set(['.git', 'node_modules', '.frontend-review', '.cache', 'dist', 'build', '_build', '.mooncakes']);

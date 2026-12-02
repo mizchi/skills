@@ -142,15 +142,15 @@ N raises cost linearly.
 
 See the **Test layout convention** section above for the canonical 0.2.0 directory tree. A `.waxa.yaml` is only required at the repo root in monorepo-legacy installs (to mark where `results/<skill>/` should land); for new skill-local installs the file is optional and waxa falls back to the skill directory's parent as the workspace root.
 
-A working example lives at [`mizchi/skills:skill-selector/evals/`](https://github.com/mizchi/skills/tree/main/skill-selector/evals).
+A working skill-local example lives at [`formal/evals/reconciler/`](../../formal/evals/reconciler/).
 
 ## Tutorial: your first waxa eval
 
 A complete walk-through that produces a working evaluation in a minute,
 using a deliberately trivial skill so you can see waxa's machinery
 without it being drowned out by skill content. A larger real-world
-example (the `skill-selector` eval) lives in
-[mizchi/skills:skill-selector/evals/](https://github.com/mizchi/skills/tree/main/skill-selector/evals).
+example (the skill selection suite) lives in
+[mizchi/skills:skills/evals/selector/](https://github.com/mizchi/skills/tree/main/skills/evals/selector).
 
 A ready-made copy of all the files below is in
 [`tools/waxa/examples/echo-skill/`](./examples/echo-skill/).
@@ -336,7 +336,7 @@ inputs:
     pnpm + Vite + React + Playwright + GitHub Actions + Cloudflare Pages.
     What should go into apm.yml?
 expected:
-  output_contains: ["playwright-test", "cloudflare"]
+  output_contains: ["mizchi/skills/e2e", "cloudflare"]
   require_self_report: true   # default true; the executor must append a Self-report
 
 graders:

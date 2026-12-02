@@ -40,8 +40,8 @@ Use available parallel-agent tools for the five perspective reviews when that ex
 
 - [Architecture](architecture.md)
 - [React](react.md)
-- `performance-expert`
-- `security-expert`
+- [Weekly frontend performance](weekly-performance.md)
+- [Weekly frontend security](weekly-security.md)
 - [Operations](operations.md)
 
 ### Phase 3: KPI diff and ratchet

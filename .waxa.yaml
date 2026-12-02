@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/microsoft/waza/main/schemas/config.schema.json
-# Experiment: evaluating skill-selector with waza.
-# This file is exploratory — may be removed if we move evals to a separate tree.
+# Repository workspace for the skills selection and discovery evaluation suites.
 paths:
   skills: .
   evals: evals/

@@ -33,13 +33,10 @@ from your working repository (where `personas/` lives):
 ```bash
 SK=<directory of this SKILL.md>      # e.g. ~/.claude/skills/oss-maintainer-persona
 S=$SK/scripts
-A=$SK/../ai-index/scripts/slopscore.py
+A=$S/slopscore.py
 ```
 
-`ai-index`, `natural-writing-ja` and `natural-writing-en` are sibling skills
-(`$SK/../<name>`). If one is missing, install it (`apm install -g
-mizchi/skills/<name>`); if that is not possible, report the step as skipped.
-Never substitute your own judgement for a missing lint.
+Run the bundled writing lint before asking for approval.
 
 ## The pipeline
 
@@ -269,7 +266,7 @@ Record what they require of a submission (a human opens it, AI use is
 disclosed, a label is forbidden) in persona §6, and check those requirements at
 step 8.
 
-Then apply `natural-writing-ja` and lint (below), and show the draft to the user.
+Then apply the [Japanese writing guide](references/ja.md) and lint (below), and show the draft to the user.
 
 ### The lint, in both languages
 
@@ -316,7 +313,7 @@ unclear.
 1. Translate the approved draft into `draft.en.md`. Rewrite into the target's
    English conventions (their headings, their title prefix) rather than
    mirroring Japanese sentence order. Do not add content that was not approved.
-2. Apply `natural-writing-en`, then the lint with `L=en`.
+2. Apply the [English writing guide](references/en.md), then the lint with `L=en`.
 3. Show the English text to the user together with the lint numbers.
 
 ## 7. A fresh reader
@@ -448,6 +445,6 @@ rewrite from step 4. Do not re-send the same text with a bump comment.
 | `scripts/persona.ts` | pure logic (summaries, classification, rendering, merge) |
 | `scripts/*_test.ts` | `node --test 'scripts/*_test.ts'` |
 
-Related skills: `natural-writing-ja`, `natural-writing-en`, `ai-index`
+Related skill: `natural-writing`
 (slop lint and its limits), `github-develop` (keeping your project moving
 while the upstream PR is pending).

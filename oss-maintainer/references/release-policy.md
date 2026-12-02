@@ -26,13 +26,13 @@ During `0.0.x`, release as often as the work needs and skip any item. Run `--as 
 
 ### Release
 
-- **npm is the default distribution.** Publish from a workflow that runs on a `v*` tag push, with npm trusted publishing (OIDC). Do not store an npm token in the repository. The first version of a package is published by hand because a trusted publisher can only be registered for an existing package. The `npm-release` skill has the full procedure: first publish, `npm trust`, tag protection, and the release workflow.
+- **Use Trusted Publishing for public packages.** Publish Node.js packages to npm and Rust crates to crates.io from a workflow that runs on a `v*` tag push. Publish the first version locally, then register the workflow with the registry. See the [Node.js example's release instructions](../assets/example-project/CONTRIBUTING.md) and the [Rust release guide](../assets/example-rust-project/CONTRIBUTING.md#enable-cratesio-publishing).
 - **The tag is the release.** The tag `v<version>` must equal the manifest version. The workflow checks this, runs the project checks, publishes, and then creates the GitHub Release page.
 - **Each tag gets a release page with a summary.** Write `.github/releases/v<version>.md` before tagging: who benefits, one task to try with real input and the expected result, and what callers of the previous version must change. The workflow puts this summary above the generated changelog section. See "Release page" in SKILL.md for how to write it.
 - **CHANGELOG.md is generated.** Use git-cliff with the template `cliff.toml`. Do not edit entries by hand: fix the commit message or the configuration and regenerate. Review the generated section against the release diff before committing it.
 - **Outside contributors are credited by name.** The template adds `by @login` to each entry whose author is not the repository owner or a bot, and lists first-time contributors. Run the generator with `GITHUB_TOKEN` set so the lookups succeed. For a repository owned by an organization, replace the owner comparison in `cliff.toml` with the maintainer list.
 
-Release steps with the template:
+Release steps with the Node.js template:
 
 ```sh
 npm version <version> --no-git-tag-version

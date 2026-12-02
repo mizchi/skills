@@ -14,11 +14,11 @@ Terminal-based browser automation using `npx playwright`. This skill covers the 
 | Run E2E tests | `npx playwright test` (this skill) |
 | Record a browser session → test code | `npx playwright codegen` (this skill) |
 | One-off screenshot / PDF from a URL | `npx playwright screenshot` / `pdf` (this skill) |
-| Write / review / tune a Playwright test suite | `playwright-test` skill |
+| Write / review / tune a Playwright test suite | `e2e` skill |
 | **Agent-driven real-time browser control** (navigate → click → read → assert) | `mcp__claude-in-chrome__*` tools (not this skill) |
 | Interactive data scraping / SPA exploration | `claude-in-chrome` MCP tools or a Playwright script executed via `npx playwright test` |
 
-For data scraping / SPA flows where you need to programmatically navigate, click "Load More", extract DOM, and save JSON: write a `tests/*.spec.ts` and run `npx playwright test`. See `playwright-test` skill for the test-authoring patterns.
+For data scraping / SPA flows where you need to programmatically navigate, click "Load More", extract DOM, and save JSON: write a `tests/*.spec.ts` and run `npx playwright test`. See `e2e` skill for the test-authoring patterns.
 
 ## Quick Reference
 

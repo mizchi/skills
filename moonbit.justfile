@@ -1,7 +1,7 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-smoke := "moonbit-practice/assets/update-smoke"
-bindings := "moonbit-js-binding/assets/js_binding_proj"
+smoke := "moonbit/references/practice/assets/update-smoke"
+bindings := "moonbit/references/js-binding/assets/js_binding_proj"
 
 test: test-language test-script test-native test-js
 
@@ -29,4 +29,4 @@ test-js:
 
 # Nix is opt-in; this target requires the selected host's Nix installation.
 test-nix host:
-    nix build path:./moonbit-practice/assets/nix-smoke#checks.{{host}}.output --no-link
+    nix build path:./moonbit/references/practice/assets/nix-smoke#checks.{{host}}.output --no-link

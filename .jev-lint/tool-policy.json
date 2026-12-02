@@ -2,10 +2,9 @@
   "schema": "jev-lint-documents-manifest-1",
   "roots": [
     "AGENTS.md",
-    "nix-setup/SKILL.md",
-    "nix-setup/SKILL-ja.md",
-    "skill-selector/references/catalog.md",
-    "optimizing-descriptions/SKILL.md",
+    "github-develop/references/tune-ci.md",
+    "skills/references/catalog.md",
+    "skills/references/optimizing-descriptions.md",
     "cloudflare/references/utels-bootstrap/guide.md",
     "cloudflare/references/workers-cd-rollback/guide.md",
     "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml"
@@ -15,20 +14,16 @@
       "path": "AGENTS.md",
       "role": "reference"
     },
-    "nix-en": {
-      "path": "nix-setup/SKILL.md",
-      "role": "document"
-    },
-    "nix-ja": {
-      "path": "nix-setup/SKILL-ja.md",
+    "ci-nix": {
+      "path": "github-develop/references/tune-ci.md",
       "role": "document"
     },
     "catalog": {
-      "path": "skill-selector/references/catalog.md",
+      "path": "skills/references/catalog.md",
       "role": "document"
     },
     "description-example": {
-      "path": "optimizing-descriptions/SKILL.md",
+      "path": "skills/references/optimizing-descriptions.md",
       "role": "document"
     },
     "bootstrap": {
@@ -46,27 +41,16 @@
   },
   "comparisons": [
     {
-      "id": "nix-en",
-      "topic": "devbox adoption: an existing tool or explicit user choice, never automatic adoption from generic environment or secret needs",
+      "id": "ci-nix",
+      "topic": "Nix is scoped to a specific build, check, or dev shell and follows the project or user tool choice.",
       "mode": "semantic",
       "reference": {
         "source": "policy",
         "heading": "Tool adoption policy"
       },
       "target": {
-        "source": "nix-en"
-      }
-    },
-    {
-      "id": "nix-ja",
-      "topic": "devbox adoption: an existing tool or explicit user choice, never automatic adoption from generic environment or secret needs",
-      "mode": "semantic",
-      "reference": {
-        "source": "policy",
-        "heading": "Tool adoption policy"
-      },
-      "target": {
-        "source": "nix-ja"
+        "source": "ci-nix",
+        "heading": "Nix for individual checks"
       }
     },
     {

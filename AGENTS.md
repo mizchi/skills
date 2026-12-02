@@ -1,6 +1,6 @@
 # Skills repository — maintainer notes
 
-This repo is the upstream source for mizchi's agent skills. Each top-level directory is a skill distributed via [APM](https://github.com/microsoft/apm).
+This repo is the upstream source for mizchi's agent skills. Each top-level skill directory has its own `SKILL.md` and bundles the guides, scripts, and assets needed to use it by itself. It is the install path for [APM](https://github.com/microsoft/apm). Repository infrastructure (`docs/`, `scripts/`, `tools/`), hidden directories, and directories prefixed with `_` are exempt.
 
 ## スキルの管理方針
 
@@ -13,7 +13,7 @@ This repo is the upstream source for mizchi's agent skills. Each top-level direc
 
 ## When editing a skill in this repo
 
-Skills here are installed to `~/.claude/skills/<name>/` via `apm install -g mizchi/skills/<name>`. When you edit a file here, the local copy that Claude Code actually reads does NOT update automatically.
+Install skills via `apm install -g mizchi/skills/<install-path>` using the path in the repository catalog. When you edit a file here, the local copy that Claude Code actually reads does NOT update automatically.
 
 **Propagation rule**: every time a file under `<skill-name>/` is edited, mirror the same change to `~/.claude/skills/<skill-name>/` so the running Claude Code session picks it up immediately.
 
@@ -38,7 +38,8 @@ Keep draft skills and their supporting files in `_experiments/<name>/`. Name the
 - Run `pnpm links:install` once, then `just --justfile markdown-links.justfile check` after Markdown edits. Use `online` for HTTP(S) status checks; see `docs/markdown-links.md` for scope and reports.
 - For a commit-to-commit skill review, use `pnpm review:skills --base <sha> --head <sha> --dry-run` before the live run. See `docs/skill-review-ci.md` for the PR execution boundary.
 - For upstream freshness, use `just --justfile skill-freshness.justfile plan` and `check`; review current evidence and relevant smoke tests before explicit `accept`. Do not accept baselines automatically in CI. See `docs/skill-freshness.md`.
-- Skill directory name must match the `name:` in its `SKILL.md` frontmatter.
+- The repository directory name matches the `name:` in its `SKILL.md` frontmatter, with the `-practice` suffix omitted from the directory.
+- After changing a source listed in `scripts/sync-skill-resources.mjs`, regenerate its bundled copies with `node scripts/sync-skill-resources.mjs`.
 - Do not commit MoonBit build artifacts (`_build/`, `.mooncakes/`) or `node_modules/` — `.gitignore` covers them.
 - If a skill gains security-sensitive detail, move it to a gitignored or chezmoi-local file and remove it from this repo.
 
@@ -54,6 +55,7 @@ Keep draft skills and their supporting files in `_experiments/<name>/`. Name the
 
 - Use Node.js 24 or newer for maintained scripts, runtime requirements and new examples. Select a supported patch release that satisfies the installed packages' `engines`; a bare major-version minimum does not replace those constraints.
 - GitHub JavaScript actions must use a supported action release whose own `runs.using` is `node24` or newer. Setting `actions/setup-node` to 24 changes project commands, not other actions' embedded runtimes. Verify action metadata before updating tags or SHA pins.
+- Keep the existing toolchain. Use Nix for a specific build, check, or dev shell when the project already provides it or when the user selects it to address a concrete dependency or reproducibility problem.
 - Do not introduce devbox or dotenvx as a default for new projects, CI, environment variables, or secrets. Retain the project's existing tools.
 - Use devbox when the project already uses it or the user explicitly selects it. Choosing another environment setup requires no justification for rejecting devbox.
 - Use dotenvx when the project already uses it or the user explicitly selects it. Ordinary `.env` files, multiple environments, and a need for secrets do not by themselves authorize adopting dotenvx.

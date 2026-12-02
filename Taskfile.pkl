@@ -7,9 +7,10 @@ local skillFrontmatterSources: Listing<String> = new {
 
 local checkFrontmatter: Task = new {
   name = "check:frontmatter"
-  description = "Validate YAML frontmatter in tracked SKILL.md files"
+  description = "Validate tracked skill directories and SKILL.md frontmatter"
   cmd = "ruby scripts/validate-skill-frontmatter.rb"
   inputs = skillFrontmatterSources
+  cache = false
 }
 
 local testFrontmatter: Task = new {
@@ -69,9 +70,9 @@ local testMizchiSkill: Task = new {
 local testRexControl: Task = new {
   name = "test:rex-control"
   description = "Check Rex side pane selection with live and stale anchors"
-  cmd = "node --test rex-control/scripts/registry.test.mts"
+  cmd = "node --test rex/scripts/registry.test.mts"
   inputs {
-    "rex-control/scripts/*.mts"
+    "rex/scripts/*.mts"
   }
 }
 
@@ -88,18 +89,18 @@ local testBazelBuildCache: Task = new {
 local testHyperfineBenchmark: Task = new {
   name = "test:hyperfine-benchmark"
   description = "Test the hyperfine export comparison script"
-  cmd = "python3 hyperfine-benchmark/scripts/test_compare_runs.py"
+  cmd = "python3 performance/references/hyperfine/scripts/test_compare_runs.py"
   inputs {
-    "hyperfine-benchmark/scripts/*.py"
+    "performance/references/hyperfine/scripts/*.py"
   }
 }
 
 local testFormalMethodsReconciler: Task = new {
   name = "test:formal-methods-reconciler"
   description = "Test the proof-escape checker"
-  cmd = "python3 formal-methods-reconciler/scripts/test_check_proof_escapes.py"
+  cmd = "python3 formal/scripts/test_check_proof_escapes.py"
   inputs {
-    "formal-methods-reconciler/scripts/*.py"
+    "formal/scripts/*.py"
   }
 }
 

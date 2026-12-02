@@ -1,5 +1,64 @@
 # Skill Consistency Audit — 2026-11-15
 
+## Post-consolidation review — 2026-12-03
+
+Reviewed the 36 tracked public entrypoints and four top-level Japanese
+companions for activation, scope, naming, and routes to bundled resources.
+Reviewed linked guides where an entrypoint delegated a workflow or where
+adjacent skills shared a responsibility. The following outcomes record source
+review. The runtime checks below cover the named commands and invariants.
+
+| Skill | Review outcome |
+| --- | --- |
+| aws-practice | The `aws/` install path retains its invocation name. ECS, GitHub OIDC, and MFA route to bundled guides. |
+| bazel-build-cache | Shortened discovery to Bazel adoption, Bzlmod setup, and cache diagnosis. The body retains the adoption threshold and exclusions. |
+| chezmoi-management | Both languages gate invocation on explicit dotfile intent. The Nix and APM guidance describes the user's existing environment. |
+| cloudflare | Void, deploy, bindings, and telemetry each route to a task-specific bundled guide. |
+| database | Kept the SQL catalog, plan, schema, and host-language security routes. D1 binding generation has a separate Cloudflare route. |
+| disk-cleanup | The survey and destructive cleanup have distinct scope checks. The guide preserves source and local work by default. |
+| e2e | Synchronized the Playwright projects, installed browsers, and shard matrix in both language guides. |
+| empirical-prompt-tuning | Aligned explicit activation in both bodies and terminated an Iteration 0-only request before executor dispatch. |
+| formal | Checked both language routes for building new checks and maintaining existing checks. Both evaluation suites name the consolidated entrypoint. |
+| frontend | Weekly performance and security guides now synchronize from their standalone sources. Broad domain review and weekly orchestration stay here. |
+| github-develop | Corrected CI lockfile replay commands and made pin follow-up consistently use the target PR's merge commit. |
+| gleam-practice | Aligned English and Japanese on reproducing behavior changes and preserving the project's task runner. Scoped the bundled CI template to projects using `just`. |
+| infra | The description and bundled guide both focus on CRDs generated from typed schemas. |
+| justfile | Its compatibility boundary is an existing `just` task workflow. |
+| metal-practice | The `metal/` install path retains its invocation name. The entrypoint names the platform and prerequisites for the bundled GPU smoke check. |
+| mizchi-blog-style | Japanese is the documented language exception. The skill's authority is the author's style and reproducibility criteria. |
+| mizchi-mode | Kept the user or repository opt-in and the scope of the approval-before-edit mode. |
+| mizchi-skill | Shortened discovery and generated the public catalog from tracked entrypoints, excluding local-only skills. |
+| moonbit | The Nix reference scopes Nix to the MoonBit task. Language, upgrade, FFI, and Marketplace guidance have separate routes. |
+| natural-writing | The two prose guides and AI Index have separate routes. The lint is resolved from the loaded skill. |
+| nodejs | Aligned the two npm guides on requested migrations and the actual permission that triggers tag-based publication. |
+| oss-maintainer | Kept the distinction between reader-facing docs, changelog and release policy, templates, and retrospectives. The Rust template carries the crates.io route. |
+| oss-maintainer-persona | The scope is an outgoing issue or PR. Drafting, approval, and sending remain distinct steps. |
+| oss-maintainer-review | The scope is incoming contributor code. The guide separates the decision to test from authorization to merge or publish. |
+| otel | The core and Node.js guides cover the shared telemetry workflow. Cloudflare takes the worker-specific case. |
+| performance | Separated field Core Web Vitals from Lighthouse lab data. Missing collectors now mean unmeasured, and bundle budgets come from the project. |
+| python | The guide covers the pinned interpreter, helper-relative resources, and observable CLI results. Added the curated catalog route. |
+| refactoring | Replaced a broad safety guarantee with the specific assumption a focused check can support. |
+| rex | Confirmed the public `rex skill show` command and resolved the pane helper from the loaded skill. |
+| rust | Workspace and crate checks match the description. Added the curated catalog route. |
+| security | The standalone frontend guide now covers a source review without collector reports and retains the weekly output format. |
+| skills | Scoped selection and installation to the request, distinguished named candidate evaluation from discovery, and reused the APM guide for target resolution. |
+| task-based-eval | Preserved scope for planning-only and grading-only requests and the requirement to judge observable outcomes. |
+| tech-trend-watch | Aligned new-adoption and source cross-check instructions. Added it to the public README. |
+| waxa-eval | Kept the explicit boundary for CLI evaluation and the division from the general evaluation methodology. |
+| zed | The guide scopes extension capability claims to the tested version and distinguishes editor checks from protocol and browser checks. |
+
+The offline replay passed three rule suites. The activation rule's replay
+rejects the prior baseline because the consolidation changed the guide URL
+inside its hashed context. All four suites pass in a temporary copy with the
+recorded context restored. The live check requires a Typesafe API key and this
+environment has none. Existing records remain tied to their original snapshots.
+
+Local verification passed repository tests, the frontend collector and audit
+parser tests, the generated resource check, and the local Markdown link scan.
+A disposable Playwright 1.65.0 fixture using the guide's configuration passed
+the setup, Chromium, and Firefox cases, then passed the Firefox shard with its
+setup dependency.
+
 The later [freshness review](../docs/skill-freshness-audit-2026-11-16.md)
 checks upstream API and distribution drift separately from these semantic-rule
 records. It also aligns maintained Node requirements and examples with Node 24+.
@@ -13,7 +72,7 @@ Five maintained skills were reviewed against the latest three release articles
 moonbit-practice, moonbit-js-binding, ts2moonbit-migration,
 cloudflare-mbt-worker-bundle, and sqlc-gen-moonbit-safety. Related configuration,
 script, FFI, testing, and Marketplace references were updated too.
-The [release baseline](../moonbit-practice/reference/updates.md) explicitly gives
+The [release baseline](../moonbit/references/practice/reference/updates.md) explicitly gives
 newer applicable articles precedence and records the replaced runner, script,
 cancellation, derive, configuration, and array guidance. The stale implicit-core
 import advice and remaining JSON-deprecation claim were corrected too.
@@ -42,7 +101,7 @@ an explicit arm. Both produced `partial_match` diagnostics under `--deny-warn`.
 The unchanged fixture passes. Older external adapter and Nix overlay integrations
 retain explicit verification limits in their references.
 
-The [upgrade procedure](../moonbit-practice/reference/upgrading.md) adds toolchain
+The [upgrade procedure](../moonbit/references/practice/reference/upgrading.md) adds toolchain
 selection, manifest migration, dependency compatibility, conditional fix-driver
 use, and final API/CI validation. A temporary legacy executable failed its initial
 JSON-manifest check, then passed after two formatter runs. The second pass
@@ -138,7 +197,7 @@ freshness and retains contradictions and unassessed results.
 
 | Skill | English source | Japanese companion | Suggested alignment |
 | --- | --- | --- | --- |
-| [apm-usage](../apm-usage/SKILL.md) | Consult for explicit APM/configuration requests or unfamiliar CLI details; avoid automatic invocation on routine related work | [Companion](../apm-usage/SKILL-ja.md) advertises broad skill/dependency management triggers | Carry the English activation restriction into the companion description |
+| [apm-usage](../skills/references/apm.md) | Consult for explicit APM/configuration requests or unfamiliar CLI details; avoid automatic invocation on routine related work | [Companion](../skills/references/apm-ja.md) advertises broad skill/dependency management triggers | Carry the English activation restriction into the companion description |
 | [empirical-prompt-tuning](../empirical-prompt-tuning/SKILL.md) | Operator-triggered empirical evaluation; explicitly excludes reflexive use after edits | [Companion](../empirical-prompt-tuning/SKILL-ja.md) suggests use after creating or substantially revising prompts/skills | Preserve explicit invocation in the companion |
 | `retrospective-codify` | Explicit request only; do not invoke at every task completion | Japanese companion includes ordinary end-of-task retrospection as an activation condition | Remove the automatic-completion interpretation from the companion |
 
@@ -155,10 +214,10 @@ observed at runtime.
 The first audit called nix-setup a summary-scope difference. Checking the bodies
 shows a substantive choice rule as well:
 
-- [English source](../nix-setup/SKILL.md), lines 10 and 19, makes devbox the default
+- [English source](../_deprecated/nix-setup/guide.md), lines 10 and 19, makes devbox the default
   for ordinary new projects. Line 27 requires an explicit reason when choosing
   pure flakes instead.
-- [Japanese companion](../nix-setup/SKILL-ja.md), lines 8–16, assumes a flake-based
+- [Japanese companion](../_deprecated/nix-setup/guide-ja.md), lines 8–16, assumes a flake-based
   setup and includes new-project requests without the devbox selection gate.
 
 For the same ordinary new-project request, the former companion could choose a
@@ -172,7 +231,7 @@ description-only interpretation was too narrow.
 the Japanese-writing skill as an explicit exception. These two entrypoints have
 Japanese operative prose outside code examples:
 
-- [extract-glossary/SKILL.md](../extract-glossary/SKILL.md)
+- [extract-glossary/SKILL.md (now the repository glossary guide)](../oss-maintainer/references/extract-glossary-ja.md)
 - [upstream-fix-and-pin/SKILL.md](../github-develop/references/fix-and-pin.md)
 
 They can be aligned by preserving the original as SKILL-ja.md and translating the

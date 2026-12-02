@@ -23,7 +23,7 @@
     "lint:freshness": "node scripts/lint-freshness.mjs",
     "test:freshness": "node --test scripts/skill-freshness_test.mjs scripts/lint-freshness_test.mjs",
     "test:frontend-audit": "node --test scripts/frontend-audit_test.mjs",
-    "test:audit-report": "node --test dep-lib-review/scripts/audit-report_test.mjs",
+    "test:audit-report": "node --test security/scripts/audit-report_test.mjs",
     "freshness:controls": "node scripts/check-freshness-controls.mjs",
     "frontend:sync": "node scripts/sync-frontend-audit.mjs",
     "frontend:sync:check": "node scripts/sync-frontend-audit.mjs --check",

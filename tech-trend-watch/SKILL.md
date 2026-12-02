@@ -152,16 +152,16 @@ Write a review doc with:
 
 - **Annual**: Run full review aligned with State of JS/CSS release (typically November–January).
 - **Quarterly review**: Check whether a new Radar volume has appeared; publication is twice yearly, so a quarterly check may find no new volume.
-- **On-demand (new adoption)**: Run Step 3 (Radar only) when evaluating whether to add a new library with no existing incumbent.
+- **On-demand (new adoption)**: Start with Step 3. For a JS/CSS candidate covered by the surveys, check its adoption and satisfaction in Step 2 as well. Record missing survey coverage and assess the candidate against the project need.
 - **On-demand (replacement decision)**: Run Steps 2–5 for both the current tool and the candidate. Omit Step 1 stack inventory and Step 6 full output doc — produce a single migration evaluation instead. Use this path when the question has an incumbent ("should we switch from X to Y?" or "should we add Y or keep X?").
 
 ## Boundaries
 
-- This skill covers strategic decisions, not implementation. For executing updates, use `dep-lib-review`.
-- Do not use Tech Radar alone — it lags the JS ecosystem. Always cross-reference with State of JS/CSS.
+- This skill covers strategic decisions, not implementation. For executing updates, use the dependency review guide in `security`.
+- Use State of JS/CSS to cross-check Radar when the surveys cover the technology. A missing Radar or survey entry provides no adoption or satisfaction evidence.
 - "Everyone is migrating to X" is not sufficient reason to migrate. Evaluate migration cost vs. actual pain with the current tool.
 
 ## Related
 
-- `dep-lib-review` — executes the actual update (patch/minor/major batching)
+- `security` — dependency update batching and advisory triage
 - `frontend` (`references/dependencies.md`) — operational dependency audit with CVE triage and trend-watch scripts

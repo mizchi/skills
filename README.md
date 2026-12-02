@@ -2,14 +2,14 @@
 
 A collection of agent skills maintained by [@mizchi](https://github.com/mizchi), distributed via [APM](https://github.com/microsoft/apm) (Agent Package Manager).
 
-Each directory is a standalone skill following the [agentskills.io](https://agentskills.io/specification) open standard.
+Skills use the [Agent Skills](https://agentskills.io/specification) format. For skills named `*-practice`, the repository directory drops the suffix and the skill's frontmatter keeps it.
 
 ## Install
 
 Install an individual skill (global / user scope):
 
 ```sh
-apm install -g mizchi/skills/<skill-name>
+apm install -g mizchi/skills/<install-path>
 ```
 
 Or add to a project's `apm.yml`:
@@ -17,18 +17,17 @@ Or add to a project's `apm.yml`:
 ```yaml
 dependencies:
   apm:
-    - mizchi/skills/<skill-name>
+    - mizchi/skills/<install-path>
 ```
 
 Pin to a tag:
 
 ```sh
-apm install -g mizchi/skills/<skill-name>#v0.1.0
+apm install -g mizchi/skills/<install-path>#v0.1.0
 ```
 
-These follow the open [Agent Skills](https://agentskills.io) format, so any
-compatible agent (Claude Code, Codex, opencode, Gemini CLI, Cursor, …) can use
-them without APM. Each skill's README shows a `npx skills add` command (the
+Use the **Install path** column for APM and the **Skill** column for name-based
+selection. Each skill's README shows a `npx skills add` command (the
 [`skills`](https://github.com/vercel-labs/skills) CLI, installs into every
 detected agent) and a raw `npx degit` folder copy as alternatives:
 
@@ -53,19 +52,25 @@ pkf run check:readme   # CI: verify they are in sync
 | --- | --- | --- |
 | [frontend](frontend/) | `frontend` | Initial and weekly frontend reviews, CI, TypeScript hygiene, dependencies, testing, security, state and rendering performance. |
 
-The weekly guide also uses the `performance-expert` and `security-expert` perspectives.
+The weekly guide includes bundled performance and security review instructions.
+
+### Security
+
+| Skill | Install path | Description |
+| --- | --- | --- |
+| [security](security/) | `security` | Audit and update Node.js dependencies, triage reachable advisories, and review frontend security. |
 
 ### Node.js
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [node-sqlite-vec](node-sqlite-vec/) | `node-sqlite-vec` | Combine Node 24+ `node:sqlite` with the `sqlite-vec` extension — extension load, vec0 BigInt rowids, why vitest fails, CLI shebang. |
+| [nodejs](nodejs/) | `nodejs` | Publish npm packages with OIDC Trusted Publishing and use the sqlite-vec extension with Node.js. |
 
 ### AWS
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [aws-practice](aws-practice/) | `aws-practice` | ECS blue/green deployments and Service Connect IPv6, GitHub OIDC roles, Bedrock permissions, and aws-vault MFA. |
+| [aws-practice](aws/) | `aws` | ECS blue/green deployments and Service Connect IPv6, GitHub OIDC roles, Bedrock permissions, and aws-vault MFA. |
 
 ### Cloudflare
 
@@ -83,23 +88,30 @@ The weekly guide also uses the `performance-expert` and `security-expert` perspe
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [moonbit-practice](moonbit-practice/) | `moonbit-practice` | MoonBit code generation best practices — syntax, tests, benchmarks, FFI, Nix, mbtx. |
-| [moonbit-js-binding](moonbit-js-binding/) | `moonbit-js-binding` | Write MoonBit bindings to JavaScript with `extern "js"` (Promises, opaque types, esm/cjs/iife). |
-| [gleam-practice](gleam-practice/) | `gleam-practice` | Build and review Gleam projects on the Erlang target (Wisp + Mist, OTP, just, CI). |
-| [translate-programming-language](translate-programming-language/) | `translate-programming-language` | Plan and execute language-to-language migrations with behavior parity — oracles, fixtures, parity tests, compatibility layers. |
+| [moonbit](moonbit/) | `moonbit` | Write and upgrade MoonBit code, test Wasm and native targets, and bind JavaScript APIs with `extern "js"`. |
+| [gleam-practice](gleam/) | `gleam` | Build and review Gleam projects on the Erlang target (Wisp + Mist, OTP, just, CI). |
+| [ocaml](ocaml/) | `ocaml` | Develop and test OCaml and OxCaml with opam, Dune, Cram, QCheck, Eio, and Wasm_of_ocaml. |
+| [lean](lean/) | `lean` | Develop Lean 4 proofs and libraries, maintain Elan and Lake pins, and audit theorem dependencies. |
+| [rust](rust/) | `rust` | Maintain Cargo workspaces, pin toolchains, and run checks and crate benchmarks. |
+| [python](python/) | `python` | Maintain Python CLI helpers and test their output and exit behavior. |
 
 ### Graphics / GPU
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [metal-practice](metal-practice/) | `metal-practice` | Apple Metal rendering and compute — MetalKit, shader ABI, resource synchronization, Metal 4, GPU validation and profiling. |
+| [metal-practice](metal/) | `metal` | Apple Metal rendering and compute — MetalKit, shader ABI, resource synchronization, Metal 4, GPU validation and profiling. |
+
+### Performance
+
+| Skill | Install path | Description |
+| --- | --- | --- |
+| [performance](performance/) | `performance` | Benchmark commands with hyperfine 2.x and review bundle size and Core Web Vitals. |
 
 ### Testing / Browser
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [hyperfine-benchmark](hyperfine-benchmark/) | `hyperfine-benchmark` | Command-level benchmarks with hyperfine 2.x — 2.0 migration, choosing a metric that can show the change (wall time vs instructions vs memory), noise control, vetting a number, CI regression checks. |
-| [playwright-test](playwright-test/) | `playwright-test` | Playwright Test (E2E) best practices — no fixed waits, network triggers, DnD, CI sharding/retry. |
+| [e2e](e2e/) | `e2e` | Playwright Test (E2E) best practices — no fixed waits, network triggers, DnD, CI sharding/retry. |
 
 ### AI / VLM
 
@@ -109,57 +121,53 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [formal-methods-reconciler](formal-methods-reconciler/) | `formal-methods-reconciler` | Reconcile specs, docs, code, tests, config, logs, and incidents with formal-methods checks — start from confirmed bug classes, not an inferred oracle; measure what the check catches with mutants; rule out vacuous proofs and sorry/axiom escapes; report each claim with its oracle, scope and method. |
-| [formal-methods-drift-guard](formal-methods-drift-guard/) | `formal-methods-drift-guard` | Maintain existing formal models by checking spec/code/model drift, classifying stale claims, and translating verifier changes into domain questions. |
+| [formal](formal/) | `formal` | Build formal checks from confirmed bug classes, verify what the model catches, and maintain alignment between specs, code, models, and CI. |
 
 ### Tooling / Infra
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [apm-usage](apm-usage/) | `apm-usage` | Use APM (Agent Package Manager) to manage agent skills and dependencies. |
-| [zed-extension-development](zed-extension-development/) | `zed-extension-development` | Build Zed language extensions with Tree-sitter, native language servers, Markdown split previews and interactive browser views. |
-| [ast-grep-practice](ast-grep-practice/) | `ast-grep-practice` | Run ast-grep as a project lint tool — `sgconfig.yml`, fix/rewrite rules, constraints, CI. |
+| [zed](zed/) | `zed` | Build Zed language extensions with Tree-sitter, native language servers, Markdown split previews and interactive browser views. |
 | [chezmoi-management](chezmoi-management/) | `chezmoi-management` | mizchi's personal chezmoi dotfiles workflow (diff/apply, skill placement, APM vs chezmoi boundary). |
-| [conventional-changelog](conventional-changelog/) | `conventional-changelog` | Conventional Commits + CHANGELOG generator comparison (release-please, changesets, git-cliff, towncrier). |
 | [bazel-build-cache](bazel-build-cache/) | `bazel-build-cache` | When Bazel pays off (artifacts crossing languages, multi-minute CI builds, shared cache) and how to cache it — Bzlmod on Bazel 9, a GitHub Actions cache that actually updates, a hygiene check, cache-miss diagnosis. |
 | [justfile](justfile/) | `justfile` | `just` command runner reference with GitHub Actions examples. |
-| [nix-setup](nix-setup/) | `nix-setup` | Requested or existing Nix environments — flakes, per-language templates, direnv, CI; devbox only when already adopted or explicitly selected. |
 | [disk-cleanup](disk-cleanup/) | `disk-cleanup` | Bounded disk survey, inactive project caches, pushed worktrees and merged local branches, Nix GC/optimisation, and obsolete tool-version cleanup. |
-| [oss-maintainer](oss-maintainer/) | `oss-maintainer` | Write and review READMEs, contribution guides, changelogs, and release pages, and check a repository against the OSS release policy. |
-| [npm-release](npm-release/) | `npm-release` | Manual first publish, `npm trust` for OIDC Trusted Publishing, then tag-triggered npm publishes with protected `v*` tags. |
+| [oss-maintainer](oss-maintainer/) | `oss-maintainer` | Scaffold Node.js and Rust projects, set up OIDC releases to npm and crates.io, and maintain OSS documentation, changelogs, repository glossaries, and retrospectives. |
 | [oss-maintainer-review](oss-maintainer-review/) | `oss-maintainer-review` | Review incoming PRs for CI, dependency, and client execution risks before testing contributor code. |
 | [oss-maintainer-persona](oss-maintainer-persona/) | `oss-maintainer-persona` | Measure a target repo's maintainers into an editable persona file, branch by OSS first-time / returning / internal team, draft in Japanese then translate and slop-check against their own PRs, gate the send. |
+| [tech-trend-watch](tech-trend-watch/) | `tech-trend-watch` | Assess stack health and migration candidates using State of JS/CSS, Technology Radar, and project evidence. |
 
-### Kubernetes
+### Infrastructure
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [k8s-crd-from-typed-schema](k8s-crd-from-typed-schema/) | `k8s-crd-from-typed-schema` | Generate Kubernetes CRDs from a typed schema source (zod / TypeBox / Valibot / json-schema) — Structural Schema dialect, /status subresource trap, metadata-prohibition rule. |
+| [infra](infra/) | `infra` | Generate Kubernetes CRDs from typed schemas and handle Structural Schema, status subresources, and metadata validation. |
 
 ### DevOps
 
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [otel](otel/) | `otel` | OpenTelemetry signal design, propagation and sampling, Node.js SDK initialization, and diagnosis of missing spans. |
-| [github-develop](github-develop/) | `github-develop` | Diagnose failing PR checks, tune GitHub Actions, and pin upstream fixes until they merge or ship. |
+| [github-develop](github-develop/) | `github-develop` | Diagnose failing PR checks, tune GitHub Actions, write ast-grep lint rules, and pin upstream fixes. |
+
+### Writing
+
+| Skill | Install path | Description |
+| --- | --- | --- |
+| [natural-writing](natural-writing/) | `natural-writing` | Draft and revise Japanese and English prose, and measure AI-like patterns with the AI Index. |
 
 ### Process / Meta
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [publish-agent-skill](publish-agent-skill/) | `publish-agent-skill` | Publish and update portable skills through Claude Code marketplaces, APM and the skills CLI; verify discovery, installed resources and consumer updates. |
-| [empirical-prompt-tuning](empirical-prompt-tuning/) | `empirical-prompt-tuning` | Iteratively evaluate and improve agent-facing text instructions using unbiased subagent executors. |
+| [empirical-prompt-tuning](empirical-prompt-tuning/) | `empirical-prompt-tuning` | On request, run an empirical evaluation with fresh executors or check description and body agreement. |
 | [task-based-eval](task-based-eval/) | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
-| [rex-control](rex-control/) | `rex-control` | Run commands in reusable Rex side panes, switch commands and capture output from an agent session. |
-| [repo-retrospective](repo-retrospective/) | `repo-retrospective` | A repository's history as data: decision points from git, KPI history recorded or re-measured at past commits, and a data contract so dashboards stay disposable views. |
-| [blast-radius](blast-radius/) | `blast-radius` | Find what a small-looking change breaks outside its diff and prove the one fact it is safe because of by running real code. |
+| [rex](rex/) | `rex` | Manage Rex sessions and tabs, and run commands in reusable panes with output capture. |
+| [refactoring](refactoring/) | `refactoring` | Trace the blast radius of a refactor or other code change and verify the behavior it depends on. |
 | [mizchi-mode](mizchi-mode/) | `mizchi-mode` | Opt-in careful mode: strict TDD, questions before acting on unclear instructions, and an approved plan before file changes. Pin it per repository from CLAUDE.md. |
 | [mizchi-skill](mizchi-skill/) | `mizchi-skill` | One installed router for this catalog: finds the skill that fits the task and loads it on demand, so the rest need not be installed. |
-| [skill-selector](skill-selector/) | `skill-selector` | Decide which skills to add to a project — Phase 1 picks from a curated catalog (Phase 2 escalates to `skill-finder`). |
-| [skill-finder](skill-finder/) | `skill-finder` | Cross-source skill discovery (Anthropic official → claude-skill-registry → VoltAgent → ComposioHQ → Superpowers → GitHub topic) with a mandatory waxa eval gate before adoption. |
+| [skills](skills/) | `skills` | Choose from the curated catalog, evaluate external candidates, manage APM dependencies, audit skill descriptions, and verify publication through APM, Claude Code or the skills CLI. |
 | [waxa-eval](waxa-eval/) | `waxa-eval` | Operating manual for the `waxa` CLI — scenario authoring, grader selection, ledger schema, the four-stage iteration pattern, convergence rules. |
-| [extract-glossary](extract-glossary/) | `extract-glossary` | Extract domain-specific terms, repository implementation maps, and onboarding Mermaid diagrams from one or more repos / GitHub orgs. |
-| [optimizing-descriptions](optimizing-descriptions/) | `optimizing-descriptions` | Audit and rewrite SKILL.md `description` fields per the agentskills.io optimizing-descriptions framework. |
 | [mizchi-blog-style](mizchi-blog-style/) | `mizchi-blog-style` | Style, AI-tone review, and reproducibility checks for technical articles published as mizchi. |
 
 Work in progress and reproducible experiments are listed in [_experiments](_experiments/README.md).
@@ -213,7 +221,7 @@ and replays calibrated rule fixtures without making API requests. See the
 
 ### `waxa` — skill evaluation CLI
 
-Lives at [`tools/waxa/`](tools/waxa/) and is published as [`@mizchi/waxa`](https://www.npmjs.com/package/@mizchi/waxa). Used by the `waxa-eval` skill, and forms the adoption gate of `skill-finder`.
+Lives at [`tools/waxa/`](tools/waxa/) and is published as [`@mizchi/waxa`](https://www.npmjs.com/package/@mizchi/waxa). Used by the `waxa-eval` skill, and runs the [external discovery adoption gate](skills/references/finder.md).
 
 Run via `npx` (no global install needed):
 
@@ -263,9 +271,7 @@ targets:
   - claude
 dependencies:
   apm:
-    - mizchi/skills/apm-usage          # APM manifest reference
-    - mizchi/skills/skill-selector        # Phase 1: pick from curated catalog
-    - mizchi/skills/skill-finder          # Phase 2: cross-source discovery + waxa eval gate
+    - mizchi/skills/skills                 # Selection, discovery, and APM
     - mizchi/skills/waxa-eval             # waxa CLI operating manual
     - mizchi/skills/empirical-prompt-tuning  # methodology / Iter 0 / [critical]-tag checklist
 ```
@@ -278,7 +284,7 @@ npx @mizchi/waxa --help                    # cache the waxa CLI on first call
 # (or `npm i -g @mizchi/waxa` if you call waxa often enough that startup matters)
 ```
 
-The skill-selection / discovery / evaluation flow then proceeds as: `skill-selector` (catalog pre-flight) → if no fit, `skill-finder` (Tier 1-4 sweep) → adoption gated by `waxa-eval` running `waxa iterate` against a `evals/<skill>/` directory you author. `empirical-prompt-tuning` covers what `waxa` cannot reach (the Iter 0 description / body consistency check, `tool_uses`-based skill self-containment diagnosis, and the `[critical]`-tagged requirements checklist that gives binary success judgment).
+The skill-selection / discovery / evaluation flow then proceeds as: [selection](skills/references/selector.md) (catalog pre-flight) → if no fit, [discovery](skills/references/finder.md) (Tier 1–4 sweep) → adoption gated by `waxa-eval` running `waxa iterate` against a `evals/<skill>/` directory you author. `empirical-prompt-tuning` covers what `waxa` cannot reach (the Iter 0 description / body consistency check, `tool_uses`-based skill self-containment diagnosis, and the `[critical]`-tagged requirements checklist that gives binary success judgment).
 
 ## Language
 

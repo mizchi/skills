@@ -9,12 +9,12 @@ description: Japanese style guide and AI-tone rubric for mizchi-authored blog po
 
 mizchi 個人ブログ向けの文体評価 skill。記事を書いた後に「mizchi 文体度」と「AI 臭度」を判定させて反復改善する。
 
-一般的な日本語の自然文の規範は `natural-writing-ja`、AI 指数の測定手法は `ai-index` にある。
+日本語の自然文の規範と AI 指数の測定手法は `natural-writing` にある。
 本 skill はその上に乗る**声固有の層**だけを扱う。
 
 **すべての数値は実測**。zenn API から 18 本 (2025-06〜2026-09)、コードブロックを除いた
 散文 937 文 / 766 段落 / 64,340 文字を計測した。再現手順は
-`../ai-index/references/calibration.md`。
+`../natural-writing/references/calibration.md`。
 
 ## 先に結論: マーカーを追うと失敗する
 
@@ -36,7 +36,7 @@ mizchi 個人ブログ向けの文体評価 skill。記事を書いた後に「m
 
 ## 1. 構造成分 (これが本体)
 
-`python3 ../ai-index/scripts/slopscore.py --lang ja draft.md` が全部出す。
+`python3 ../natural-writing/scripts/slopscore.py --lang ja draft.md` が全部出す。
 
 ### 1.1 段落 = 1 文
 
@@ -185,7 +185,7 @@ Jev を一晩叩いたので、その感想を書きます。タイトルは超�
 
 ## 2. 内容成分
 
-構造が合っていても中身が無ければ意味がないので、`natural-writing-ja` の判定軸を通す。
+構造が合っていても中身が無ければ意味がないので、`natural-writing` の日本語ガイドの判定軸を通す。
 
 **その文が更新するのは「状況」か、「文書」か。**
 
@@ -258,7 +258,7 @@ Jev を一晩叩いたので、その感想を書きます。タイトルは超�
 ## 6. 評価ワークフロー
 
 1. **ドラフトを書く**。この skill を先に読ませない (過剰適応する)
-2. **構造を先に測る**: `python3 ../ai-index/scripts/slopscore.py --lang ja draft.md`。
+2. **構造を先に測る**: `python3 ../natural-writing/scripts/slopscore.py --lang ja draft.md`。
    §1 の 5 項目が全部 ok になるまで、subagent を呼ばない。
    段落粒度は機械的に直せるので、人間や LLM の判断を使うのが無駄
 3. **subagent dispatch**: 新規 subagent に §3 の採点と状況/文書テストを依頼
@@ -280,7 +280,7 @@ Jev を一晩叩いたので、その感想を書きます。タイトルは超�
 
 ## まず読むもの
 - <repo>/mizchi-blog-style/SKILL.md (実測付き文体プロファイル)
-- <repo>/natural-writing-ja/SKILL.md (状況/文書の判定軸)
+- <repo>/natural-writing/references/ja.md (状況/文書の判定軸)
 
 ## 前提 (再計測不要)
 構造は slopscore で計測済み: <文/段落・一文段落%・5文以上%・見出しラベル%・冒頭文数>
@@ -315,6 +315,5 @@ E. 個別指摘 最大 5 件 (行番号 + 引用 + 改善案)。
 
 ## 関連
 
-- `natural-writing-ja` — 日本語の自然文の一般規範 (状況/文書の判定軸)
-- `ai-index` — 測定手法・slopscore.py・実測ベースライン
+- `natural-writing` — 日本語の文章ガイド、測定手法、slopscore.py、実測ベースライン
 - `empirical-prompt-tuning` — subagent dispatch + 反復改善のメタ skill

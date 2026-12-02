@@ -1,17 +1,15 @@
 ---
 name: empirical-prompt-tuning
-description: Methodology for iteratively improving agent-facing instructions (skills / slash commands / CLAUDE.md / code-gen prompts) via bias-free executor + two-sided evaluation (self-report + instruction-side metrics). Meta-skill, invoke ONLY when the user explicitly asks for an "empirical" eval of a prompt or skill, or for the Iter-0 description / body consistency check. Do NOT auto-invoke after every skill edit; this loop is operator-triggered by name.
+description: Use only when the user explicitly requests empirical evaluation of agent instructions or an Iteration 0 check of description and body agreement. Use fresh executors and outcome evidence for empirical runs.
 ---
 
 # Empirical Prompt Tuning
 
-The author of a prompt cannot judge its quality. The clearer the writer thinks something is, the more likely another agent will stumble on it. The core of this skill is to **have a bias-free executor actually run the instruction, evaluate it two-sidedly, and iterate**. Do not stop until improvements plateau.
+Run the instruction with an executor that has no authoring context. Compare its outcome with the instruction and the fixed requirements. Iterate until the stopping criteria are met.
 
 ## When to use
 
-- Right after creating or substantially revising a skill / slash command / task prompt
-- When an agent does not behave as expected and you want to attribute the cause to ambiguity on the instruction side
-- When hardening high-importance instructions (frequently used skills, automation-core prompts)
+Start only on an explicit request for empirical evaluation or an Iteration 0 check. Recent edits, observed failures, and high-impact instructions help choose an evaluation case once requested.
 
 When not to use:
 - One-off throwaway prompts (evaluation cost does not pay off)
@@ -23,6 +21,7 @@ When not to use:
    - Read the triggers / use cases claimed by the frontmatter `description`
    - Read the scope the body actually covers
    - If there is a gap, reconcile description or body before moving to iter 1
+   - When the request is limited to Iteration 0, report the comparison and stop here.
    - Example: description says "navigation / form filling / data extraction" but the body is only a CLI reference for `npx playwright test` — detect that kind of gap
    - If you skip this, the subagent will "reinterpret" the body to match the description, and accuracy will come out high even though the skill does not actually meet the requirements (false positive)
 

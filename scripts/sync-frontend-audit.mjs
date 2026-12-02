@@ -16,8 +16,8 @@ const collectors = {
 };
 const check = process.argv.includes('--check');
 const core = readFileSync(join(root, 'scripts/frontend-audit.mjs'), 'utf8')
-  .replace("'../dep-lib-review/scripts/audit-report.mjs'", "'./audit-report.mjs'");
-const parser = readFileSync(join(root, 'dep-lib-review/scripts/audit-report.mjs'), 'utf8');
+  .replace("'../security/scripts/audit-report.mjs'", "'./audit-report.mjs'");
+const parser = readFileSync(join(root, 'security/scripts/audit-report.mjs'), 'utf8');
 const contract = readFileSync(join(root, 'frontend/references/collection-contract.md'), 'utf8');
 
 const files = {
@@ -27,8 +27,12 @@ const files = {
 for (const [name, mode] of Object.entries(collectors)) {
   files[`frontend/scripts/${name}`] = `#!/bin/sh\nset -eu\nexec node "$(dirname "$0")/frontend-audit.mjs" ${mode} "$@"\n`;
 }
-for (const skill of ['performance-expert', 'security-expert']) {
+for (const skill of ['performance', 'security']) {
   files[`${skill}/references/collection-contract.md`] = contract;
+  files[`frontend/references/weekly-${skill}.md`] = readFileSync(
+    join(root, skill, 'references/frontend-weekly.md'),
+    'utf8',
+  );
 }
 for (const [path, content] of Object.entries(files)) {
   const dest = join(root, path);

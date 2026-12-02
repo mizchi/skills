@@ -14,9 +14,13 @@ on:
       - 'skill-freshness.justfile'
       - 'frontend/**'
       - 'cloudflare/**'
+      - 'moonbit/**'
       - 'otel/**'
       - 'github-develop/**'
-      - 'dep-lib-review/**'
+      - 'e2e/**'
+      - 'nodejs/**'
+      - 'skills/**'
+      - 'security/**'
   push:
     paths:
       - '**/SKILL*.md'
@@ -30,9 +34,13 @@ on:
       - 'skill-freshness.justfile'
       - 'frontend/**'
       - 'cloudflare/**'
+      - 'moonbit/**'
       - 'otel/**'
       - 'github-develop/**'
-      - 'dep-lib-review/**'
+      - 'e2e/**'
+      - 'nodejs/**'
+      - 'skills/**'
+      - 'security/**'
   schedule:
     - cron: '23 21 * * *'
   workflow_dispatch:

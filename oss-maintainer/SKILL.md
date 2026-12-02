@@ -1,6 +1,6 @@
 ---
 name: oss-maintainer
-description: Write or review OSS READMEs, contribution guides (CONTRIBUTING.md or CONTRIBUTE.md), changelogs, and release pages, check a repository against the OSS release policy (0.0.x prototype vs 0.1.0+ requirements for npm tag releases, generated changelog with contributor credits, CI, license, English docs), or scaffold a Node.js or Rust OSS project with CI and contributor tooling.
+description: Write or review OSS READMEs, contribution guides (CONTRIBUTING.md or CONTRIBUTE.md), changelogs, and release pages, or extract a glossary, repository map, or onboarding diagram from one or more repositories. Use to configure Conventional Commits and changelog generation, check release readiness, scaffold a Node.js or Rust OSS project, reconstruct decisions and KPI history from Git, or set up tag-triggered OIDC Trusted Publishing to npm or crates.io with GitHub Actions.
 ---
 
 # OSS maintainer documentation
@@ -16,13 +16,21 @@ node scripts/release-policy.mjs <repo>              # against the current versio
 node scripts/release-policy.mjs <repo> --as 0.1.0   # what is left before the first public release
 ```
 
-`0.0.x` is a prototype: the check lists gaps as `todo` and nothing blocks a release. From `0.1.0` a `FAIL` blocks the release. The policy in brief: publish to npm from a `v*` tag workflow with OIDC, give each tag a release page with a usable summary, generate CHANGELOG.md with git-cliff and credit outside contributors by name, run CI on pull requests, ship CONTRIBUTING.md and a LICENSE (MIT or Apache-2.0 preferred), and write the README and other documents in English with Japanese as a linked supplement. The script only confirms that each piece is present. Fix a `FAIL` by copying the matching file from the example project and adapting it, then review the documents with the sections below.
+`0.0.x` is a prototype. The check lists gaps as `todo` and nothing blocks a release. From `0.1.0` a `FAIL` blocks the release. Publish public npm packages and Rust crates from a `v*` tag workflow with OIDC. Give each tag a release page with a usable summary, generate CHANGELOG.md with git-cliff and credit outside contributors by name, run CI on pull requests, ship CONTRIBUTING.md and a LICENSE (MIT or Apache-2.0 preferred), and write the README and other documents in English with Japanese as a linked supplement. The script checks for expected files and patterns. Fix a `FAIL` by copying the matching file from the example project and adapting it, then review the documents with the sections below.
+
+## Repository retrospectives
+
+Use the [repository retrospective guide](references/retrospective.md) to extract decision candidates from Git, recover KPI history, and validate the data behind a timeline or dashboard.
+
+## Repository glossaries and onboarding
+
+Use the [glossary and repository mapping guide (Japanese)](references/extract-glossary-ja.md) to document terms, implementation boundaries, and architecture from local checkouts or GitHub repositories. Cite source files at the version you inspected and mark terms whose meanings are inferred.
 
 ## Initialize a project template
 
 Ship a root AGENTS.md with project-specific checks, an apm.yml declaring external skills and targets, and the generated apm.lock.yaml. From the copied project root, run `just init` to replay the lock with `apm install --frozen`. Keep the manifest and lock under version control and ignore the generated cache and deployed skill copies. Include an unanchored `.env` entry in every project template’s .gitignore so it covers nested packages too.
 
-Recommend KPIs in the initial AGENTS.md. Have the project name the few numbers that decide whether a change is an improvement, such as build time, bundle or binary size, peak memory, test pass rate against an external suite, or latency. Ask it to state for each how to measure it with one command, which direction is better, and how much noise to expect. Have agents log the values after each change that could move them, in a checked-in file such as `bench/kpi_log.tsv` or in CI benchmark history, and explain any regression in the change itself. A KPI recorded from the start lets a later retrospective use real history instead of re-measuring old commits (see the repo-retrospective skill). The templates’ AGENTS.md carries this as a placeholder to fill in when the project starts.
+Recommend KPIs in the initial AGENTS.md. Have the project name the few numbers that decide whether a change is an improvement, such as build time, bundle or binary size, peak memory, test pass rate against an external suite, or latency. Ask it to state for each how to measure it with one command, which direction is better, and how much noise to expect. Have agents log the values after each change that could move them, in a checked-in file such as `bench/kpi_log.tsv` or in CI benchmark history, and explain any regression in the change itself. A KPI recorded from the start lets a later retrospective use real history instead of re-measuring old commits (see the [repository retrospective guide](references/retrospective.md)). The templates’ AGENTS.md carries this as a placeholder to fill in when the project starts.
 
 ## Scaffold a Node.js project
 
@@ -37,6 +45,8 @@ For a new project choose MIT or Apache-2.0, include the full license text, and m
 Copy [the Rust example](assets/example-rust-project/README.md) including dotfiles. Pin the compiler and components in `rust-toolchain.toml`, the filename rustup discovers, to an exact version rather than `stable` (`toolchain.rust` in the policy check). The Node.js and pnpm used for repository tooling (secretlint, git-cliff) are pinned in `mise.toml` as in the Node.js template; do not put Rust in mise.toml as well, so each version has one home. Use a virtual workspace at the root and place member packages under `crates/<name>/`. Commit the workspace lockfile.
 
 Run `just check` for fmt, Clippy across all targets, and workspace tests. Keep Criterion benchmarks in the owning crate’s `benches/` directory with `harness = false`. Use `just bench` for measurements and the benchmark’s `--test` mode for a CI smoke test. Use `just mutants` to check whether tests catch changes to production logic. The example preserves the issue forms, pre-commit secret scanning, changelog generation, and release guide from the Node.js template.
+
+For a public crate, follow the [Rust template’s release guide](assets/example-rust-project/CONTRIBUTING.md#enable-cratesio-publishing) to publish the first version locally and register the workflow as a Trusted Publisher. Adapt `CRATE_NAME` in the workflow to the crate you intend to release.
 
 ## Configure dependency automerge
 
@@ -65,6 +75,8 @@ The contribution guide is the home of the development setup: prerequisites, inst
 GitHub CLI answers whether to open an issue or a PR before explaining how to build. Its build section then tells contributors how to invoke the binary they just compiled. Borrow both decisions: give one example on each side of your project’s issue/PR boundary, then show how to exercise a local change when a released binary may already be on PATH. Derive labels and approval rules from the target project. [GitHub CLI v2.60.0 contribution guide](https://github.com/cli/cli/blob/v2.60.0/.github/CONTRIBUTING.md)
 
 ## CHANGELOG — What changed between two versions?
+
+Read the [commit and changelog guide](references/conventional-changelog.md) for commit formatting, generator selection, or an existing release-please workflow. [日本語](references/conventional-changelog-ja.md)
 
 Generate CHANGELOG.md with git-cliff from Conventional Commits and version tags. Use the example’s cliff.toml and its `pnpm changelog` command with full Git history and `GITHUB_TOKEN` set. The template appends `by @login` to entries written by anyone other than the repository owner or a bot and lists first-time contributors. For a repository owned by an organization, replace the owner comparison with the maintainer list. Put observable behavior in commit subjects and migration details in breaking-change footers. Review the generated entries against the release diff. Correct the generator inputs or configuration when entries are missing.
 

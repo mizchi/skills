@@ -86,12 +86,12 @@ workflowをdefault branchへ反映すると定期実行が有効になる。
 | 対象 | 再実行方法・範囲 |
 | --- | --- |
 | OTel | `otel/assets/smoke` で `pnpm install --frozen-lockfile`、`pnpm check`、`pnpm test`。メモリexporterと伝播・終了処理 |
-| SQLite | `node-sqlite-vec/assets/smoke` でinstall、`pnpm test` と `pnpm test:vitest`。node:testとVitestでvec0検索 |
+| SQLite | `nodejs/references/sqlite-vec/assets/smoke` でinstall、`pnpm test` と `pnpm test:vitest`。node:testとVitestでvec0検索 |
 | Cloudflare | `cloudflare/references/deploy/assets/smoke` でinstall、typecheck、build、`pnpm exec cf deploy --dry-run`。公開しない |
 | MoonBit | `just --justfile moonbit.justfile test`。コンパイラ・直接FFIのWasm/JS/Native検証 |
 | Nix | `just --justfile moonbit.justfile test-nix aarch64-darwin`。選択済みNix環境でDSLのbuildと実行 |
 | フロントエンド監査 | `pnpm test:frontend-audit`、`pnpm test:audit-report`、`pnpm frontend:sync:check`。単体配置・空白パス・未知値の扱い |
 
 フロントエンド監査コードの正本は `scripts/frontend-audit.mjs` と
-`dep-lib-review/scripts/audit-report.mjs`。編集後に `pnpm frontend:sync` で `frontend/scripts/` へ複製し、`--check` で差分を検知する。[収集契約](../frontend/references/collection-contract.md)に
+`security/scripts/audit-report.mjs`。編集後に `pnpm frontend:sync` で `frontend/scripts/` へ複製し、`--check` で差分を検知する。[収集契約](../frontend/references/collection-contract.md)に
 収集範囲と未測定の扱いを記載している。

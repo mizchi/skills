@@ -59,8 +59,21 @@ Common mistake: calling `corepack enable` instead of `pnpm/action-setup`. `corep
 
 ### Dependency Install
 
-- Always use `--frozen-lockfile` (pnpm) / `--ci` (npm) / `--immutable` (yarn berry) in CI. Prevents lockfile drift from silently changing the installed tree.
-- Never use `npm install` or `pnpm install` without the frozen flag in CI.
+Use the project's lockfile replay command in CI. Run `pnpm install --frozen-lockfile`, `npm ci`, or `yarn install --immutable` (Yarn Berry), according to the package manager and lockfile in the project. [npm ci reference](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+
+---
+
+### Nix for individual checks
+
+When a project already uses Nix or the user chooses it for a specific toolchain or native dependency problem, scope it to the affected job or step. Prefer the project's existing dev shell and lockfile. Run the same command locally and in CI.
+
+For a repository with a locked default dev shell and a `just check` recipe, run:
+
+```sh
+nix develop --no-update-lock-file --command just check
+```
+
+Use the project's recipe for the affected check. If the command fails before the recipe starts, inspect the lockfile, the shell output for the runner's platform, and the Nix build log. If it fails inside the recipe, compare the tool versions in that shell with the passing environment. Start from the checked-in shell when investigating a discrepancy between local and CI runs. [Nix command reference](https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop)
 
 ---
 

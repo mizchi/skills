@@ -130,7 +130,7 @@ pkf hooks install   # writes .git/hooks/pre-push (secretlint over outgoing diff)
 
 ## Skill-addition flow (my personal routine)
 
-1. Develop and verify in `~/.claude/skills/<name>/` (for nix-setup, get `nix build` passing)
+1. Develop and verify in `~/.claude/skills/<name>/`
 2. `chezmoi add ~/.claude/skills/<name>` to reflect into source
    - Scripts with `+x` get the `executable_` prefix automatically
 3. `cd ~/.local/share/chezmoi && git status` to confirm added files
@@ -141,7 +141,7 @@ pkf hooks install   # writes .git/hooks/pre-push (secretlint over outgoing diff)
 Both `chezmoi add` and `chezmoi re-add` overwrite. In practice, `re-add` tends to produce fewer extraneous diffs:
 
 ```bash
-chezmoi re-add ~/.claude/skills/nix-setup/SKILL.md
+chezmoi re-add ~/.claude/skills/chezmoi-management/SKILL.md
 ```
 
 ## APM vs chezmoi boundary

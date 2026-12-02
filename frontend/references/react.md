@@ -29,7 +29,7 @@ Keep under 200 lines.
 ## Boundaries
 
 - If the codebase isn't React, write "not applicable" and exit. Do NOT try to map to Vue/Svelte.
-- Do NOT cover performance metrics (that's performance-expert).
+- Leave performance metrics to the [weekly frontend performance guide](weekly-performance.md).
 
 ## Reference
 

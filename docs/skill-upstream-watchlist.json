@@ -9,14 +9,12 @@
       "cadence": "daily",
       "skills": [
         "github-develop",
-        "playwright-test",
+        "e2e",
         "justfile",
-        "nix-setup",
         "gleam-practice",
-        "moonbit-practice",
+        "moonbit",
         "cloudflare",
-        "aws-practice",
-        "ast-grep-practice"
+        "aws-practice"
       ],
       "sources": [
         {
@@ -104,12 +102,11 @@
         ".github/workflows/skills.yml",
         ".github/workflows/markdown-links.yml",
         "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml",
-        "gleam-practice/assets/github-actions/ci.yml",
-        "nix-setup/assets/devbox/gh_action_example.yaml",
+        "gleam/assets/github-actions/ci.yml",
         ".github/workflows/skill-freshness.yml",
         ".github/workflows/skill-review.yml",
         "cloudflare/references/workers-cd-rollback/guide.md",
-        "aws-practice/references/github-oidc-scoped-role.md",
+        "aws/references/github-oidc-scoped-role.md",
         "github-develop/references/tune-ci.md"
       ],
       "topic": "Only project Node 24+ and the embedded Node runtime of named GitHub Actions, including supported pinned older releases. Release examples need not track the newest patch; exclude unrelated deployment, caching and framework behavior.",
@@ -128,10 +125,7 @@
           "path": "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml"
         },
         {
-          "path": "gleam-practice/assets/github-actions/ci.yml"
-        },
-        {
-          "path": "nix-setup/assets/devbox/gh_action_example.yaml"
+          "path": "gleam/assets/github-actions/ci.yml"
         },
         {
           "path": ".github/workflows/skill-freshness.yml"
@@ -243,8 +237,7 @@
       "id": "moonbit",
       "cadence": "daily",
       "skills": [
-        "moonbit-practice",
-        "moonbit-js-binding",
+        "moonbit",
         "cloudflare"
       ],
       "sources": [
@@ -310,11 +303,11 @@
       "topic": "Published release baseline and announced JS Array/FixedArray FFI migration, distinguishing v0.10.19 announcements from explicitly tested v0.10.20 compiler behavior. Do not infer external library API signatures from an update article.",
       "comparisons": [
         {
-          "path": "moonbit-practice/SKILL.md",
+          "path": "moonbit/references/practice/guide.md",
           "contains": "Updated against the latest three releases"
         },
         {
-          "path": "moonbit-js-binding/SKILL.md",
+          "path": "moonbit/references/js-binding/guide.md",
           "contains": "**Array migration:**"
         }
       ],
@@ -327,10 +320,7 @@
       "id": "agent-distribution",
       "cadence": "daily",
       "skills": [
-        "apm-usage",
-        "publish-agent-skill",
-        "skill-finder",
-        "skill-selector",
+        "skills",
         "chezmoi-management"
       ],
       "sources": [
@@ -374,26 +364,26 @@
         "Do not overwrite global installations during verification"
       ],
       "targets": [
-        "publish-agent-skill/references/apm.md",
-        "publish-agent-skill/references/updates.md"
+        "skills/references/apm-installation.md",
+        "skills/references/updates.md"
       ],
       "topic": "Current APM targeted dependency update commands. Keep CLI tool upgrades, dependency updates and explicit old-version baselines distinct.",
       "comparisons": [
         {
-          "path": "apm-usage/SKILL.md",
+          "path": "skills/references/apm.md",
           "heading": "Install, replay and update are different"
         },
         {
-          "path": "apm-usage/SKILL-ja.md",
+          "path": "skills/references/apm-ja.md",
           "heading": "導入・再現・更新を分ける"
         },
         {
-          "path": "publish-agent-skill/references/updates.md",
+          "path": "skills/references/updates.md",
           "heading": "APM dependency refresh",
           "topic": "APM targeted dependency update versus upgrading the APM tool, including global scope and frozen replay. Other distribution channels are separate."
         },
         {
-          "path": "publish-agent-skill/references/skills-cli.md",
+          "path": "skills/references/skills-cli.md",
           "contains": "Distribution watch",
           "topic": "The npm skills CLI package, Node engine requirement and explicitly dated current package version. Historical 1.7.0 experiments remain historical; do not infer all current CLI behavior from them."
         }
@@ -538,9 +528,9 @@
       "id": "browser-testing",
       "cadence": "weekly",
       "skills": [
-        "playwright-test",
+        "e2e",
         "github-develop",
-        "node-sqlite-vec",
+        "nodejs",
         "frontend"
       ],
       "sources": [
@@ -577,7 +567,7 @@
       "topic": "Playwright Test sharding and browser projects in GitHub Actions, including browser installation and the --project and --shard flags.",
       "comparisons": [
         {
-          "path": "playwright-test/SKILL.md",
+          "path": "e2e/references/playwright.md",
           "heading": "Shard x Browser Matrix (Multiple Browsers in Parallel)"
         }
       ],
@@ -590,7 +580,7 @@
       "id": "pnpm-and-review-inputs",
       "cadence": "weekly",
       "skills": [
-        "dep-lib-review",
+        "security",
         "frontend",
         "github-develop",
         "tech-trend-watch"
@@ -635,7 +625,7 @@
         "Check survey/Radar editions on publication; do not infer migration needs from popularity alone"
       ],
       "targets": [
-        "dep-lib-review/scripts/audit-report.mjs",
+        "security/scripts/audit-report.mjs",
         "frontend/scripts/audit-report.mjs",
         "frontend/references/dependencies.md",
         "frontend/references/weekly.md",
@@ -644,7 +634,7 @@
       "topic": "Only the current pnpm audit report schema versus the documented normalizer, and the Thoughtworks Radar publication frequency (distinct from a quarterly review schedule). Do not infer package deprecation from release age.",
       "comparisons": [
         {
-          "path": "dep-lib-review/SKILL.md",
+          "path": "security/references/dependency-review.md",
           "contains": "The checked pnpm 10.28.2",
           "topic": "The JSON schema of the explicitly tested pnpm 10.28.2 audit command: advisories and metadata.vulnerabilities versus npm-style top-level vulnerabilities. Other pnpm versions and our own normalizer logic are separate."
         },
@@ -714,30 +704,30 @@
         "Require a reviewed isolated policy validation before replacing the trust example"
       ],
       "targets": [
-        "aws-practice/references/oidc-subjects.md",
-        "aws-practice/references/github-oidc-scoped-role.md"
+        "aws/references/oidc-subjects.md",
+        "aws/references/github-oidc-scoped-role.md"
       ],
       "topic": "Only AWS IAM audience and subject trust conditions, custom job_workflow_ref embedded inside a customized sub for reusable workflows, and immutable subject formats. Exclude Bedrock and TLS provider setup.",
       "comparisons": [
         {
-          "path": "aws-practice/references/github-oidc-scoped-role.md",
+          "path": "aws/references/github-oidc-scoped-role.md",
           "heading": "Scope trust through `aud` and `sub`"
         },
         {
-          "path": "aws-practice/references/oidc-subjects.md"
+          "path": "aws/references/oidc-subjects.md"
         },
         {
-          "path": "aws-practice/references/github-oidc-scoped-role.md",
+          "path": "aws/references/github-oidc-scoped-role.md",
           "contains": "Current ReadOnlyAccess",
           "topic": "The actual current AWS managed ReadOnlyAccess permission document versus the explicitly dated statement about GetSecretValue and kms:Decrypt; explicit Deny is defense against additional policies."
         },
         {
-          "path": "aws-practice/references/github-oidc-scoped-role.md",
+          "path": "aws/references/github-oidc-scoped-role.md",
           "heading": "Bedrock permissions and activation",
           "topic": "Converse IAM permissions versus separate model activation prerequisites; scope read-only policy details to the provided managed-policy document."
         },
         {
-          "path": "aws-practice/references/github-oidc-scoped-role.md",
+          "path": "aws/references/github-oidc-scoped-role.md",
           "heading": "Common Pitfalls",
           "topic": "Full OIDC customized sub versus wildcard fallback; separate model activation/inference permission and broad ReadOnlyAccess data permissions."
         }
@@ -779,7 +769,7 @@
       ],
       "comparisons": [
         {
-          "path": "gleam-practice/SKILL.md",
+          "path": "gleam/SKILL.md",
           "contains": "Registry baseline (2026-11-16)"
         }
       ],
@@ -789,7 +779,7 @@
       "id": "ast-grep-cli",
       "cadence": "daily",
       "skills": [
-        "ast-grep-practice"
+        "github-develop"
       ],
       "sources": [
         {
@@ -813,7 +803,7 @@
       ],
       "comparisons": [
         {
-          "path": "ast-grep-practice/SKILL.md",
+          "path": "github-develop/references/ast-grep/guide.md",
           "heading": "Installation"
         }
       ],
@@ -823,18 +813,13 @@
       "id": "nix-toolchains",
       "cadence": "daily",
       "skills": [
-        "nix-setup",
-        "moonbit-practice"
+        "moonbit"
       ],
       "sources": [
         {
           "kind": "github-path",
           "repository": "NixOS/nix",
           "path": ".version"
-        },
-        {
-          "kind": "github-release",
-          "repository": "jetify-com/devbox"
         },
         {
           "kind": "github-path",
@@ -861,32 +846,18 @@
             "buildProject",
             "DSL"
           ]
-        },
-        {
-          "kind": "github-path",
-          "repository": "jetify-com/devbox",
-          "path": "README.md",
-          "focus": [
-            "install.sh",
-            "raw.githubusercontent"
-          ]
         }
       ],
       "comparisons": [
         {
-          "path": "moonbit-practice/reference/nix.md",
+          "path": "moonbit/references/practice/reference/nix.md",
           "heading": "Toolchain and project builders"
-        },
-        {
-          "path": "nix-setup/SKILL.md",
-          "contains": "https://raw.githubusercontent.com/jetify-com/devbox/main/install.sh"
         }
       ],
-      "topic": "MoonBit toolchain distribution via overlay packages.latest versus the separate moon-nix project builder, and the Devbox installer URL. Existing user-selected Nix/Devbox policy is separate from vendor defaults.",
+      "topic": "MoonBit toolchain distribution via overlay packages.latest versus the separate moon-nix project builder. Compare supported hosts, compiler pins, and project-builder compatibility.",
       "targets": [
-        "nix-setup/assets/moonbit/flake.nix",
-        "moonbit-practice/assets/nix-smoke/flake.nix",
-        "moonbit-practice/assets/nix-smoke/flake.lock"
+        "moonbit/references/practice/assets/nix-smoke/flake.nix",
+        "moonbit/references/practice/assets/nix-smoke/flake.lock"
       ]
     }
   ],
@@ -902,6 +873,6 @@
     "frontend/scripts/audit-typescript.sh",
     "frontend/scripts/audit-security.sh",
     "frontend/scripts/audit-coverage.sh",
-    "dep-lib-review/scripts/audit-report.mjs"
+    "security/scripts/audit-report.mjs"
   ]
 }

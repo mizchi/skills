@@ -1,0 +1,4 @@
+interface:
+  display_name: "Formal Methods"
+  short_description: "Build formal checks and review model drift"
+  default_prompt: "Use $formal to verify behavior or compare an existing formal check against specs, code, and CI."

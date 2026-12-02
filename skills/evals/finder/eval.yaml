@@ -1,0 +1,24 @@
+name: skill-finder-eval
+description: |
+  Evaluation suite for external discovery in the skills skill.
+  Verifies the cross-source discovery workflow:
+  - Tier-1 sources are surveyed before Tier-2+ (no premature GitHub topic search).
+  - agent-skills.cc is recognized as a non-primary source.
+  - waxa eval gate is mandatory before adoption.
+  - When Phase 1 finds a catalog match, discovery gives the catalog answer
+    and stops the external search.
+
+skill: skills
+version: "0.1"
+
+config:
+  trials_per_task: 2
+  timeout_seconds: 360
+  parallel: false
+  # mock for smoke verification of the YAML structure; switch to claude-cli
+  # for real evaluation runs (model: claude-opus-4-8).
+  executor: mock
+  model: claude-opus-4-8
+
+tasks:
+  - "tasks/*.yaml"

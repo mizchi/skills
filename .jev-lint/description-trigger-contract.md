@@ -1,7 +1,7 @@
 # Description activation policy
 
 This is the semantic activation boundary from
-[optimizing-descriptions](../optimizing-descriptions/SKILL.md#two-track-policy).
+[optimizing-descriptions](../skills/references/optimizing-descriptions.md#two-track-policy).
 It evaluates a skill entrypoint as data. It does not invoke skills or rewrite
 descriptions.
 

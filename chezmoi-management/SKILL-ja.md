@@ -128,7 +128,7 @@ pkf hooks install
 
 ## スキル追加フロー（自分向け定型）
 
-1. `~/.claude/skills/<name>/` で開発・動作確認 (nix-setup のときは `nix build` まで通す)
+1. `~/.claude/skills/<name>/` で開発・動作確認
 2. `chezmoi add ~/.claude/skills/<name>` で source に反映
    - `+x` 属性のスクリプトは自動で `executable_` prefix が付く
 3. `cd ~/.local/share/chezmoi && git status` で追加ファイルを確認
@@ -139,7 +139,7 @@ pkf hooks install
 `chezmoi add` でも `chezmoi re-add` でも上書きされる。普段は `re-add` の方が余計な差分が出にくい:
 
 ```bash
-chezmoi re-add ~/.claude/skills/nix-setup/SKILL.md
+chezmoi re-add ~/.claude/skills/chezmoi-management/SKILL.md
 ```
 
 ## APM vs chezmoi の境界

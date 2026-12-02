@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { normalizeAudit } from '../dep-lib-review/scripts/audit-report.mjs';
+import { normalizeAudit } from '../security/scripts/audit-report.mjs';
 
 export const hash = (text) => createHash('sha256').update(text).digest('hex');
 const canonical = (v) => Array.isArray(v) ? v.map(canonical)
