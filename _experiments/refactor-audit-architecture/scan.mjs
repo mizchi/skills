@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { writeEvidence } from '../audit.mjs'
+import { writeEvidence } from '../../tools/refactor-audit/audit.mjs'
 import { cycleWitnesses, extensions, isTest, packageEdges, packageOf, recurringPairs, referenceCase } from './evidence.mjs'
 import { discoverContracts } from './contracts.mjs'
 

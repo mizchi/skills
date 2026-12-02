@@ -175,6 +175,7 @@ The weekly guide also uses the `react-expert`, `performance-expert`, and `securi
 | [mizchi-blog-style](mizchi-blog-style/) | `mizchi-blog-style` | Style guide and AI-smell detection for blog posts published as mizchi (zenn / dev.to). |
 | [tech-article-reproducibility](tech-article-reproducibility/) | `tech-article-reproducibility` | Simulate a first-time reader reproducing a technical article and list missing information. |
 
+Work in progress and reproducible experiments are listed in [_experiments](_experiments/README.md).
 Archived guides are listed in [_deprecated](_deprecated/README.md).
 
 ## Tools

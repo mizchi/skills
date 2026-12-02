@@ -6,7 +6,7 @@ import { gzipSync } from 'node:zlib'
 import { loadRules, ruleTextHash } from 'jev-lint/rules'
 
 export function labeledRows(dir,record) {
-  const {rules,errors}=loadRules(join(import.meta.dirname,'../rules/architecture.yml'))
+  const {rules,errors}=loadRules(join(import.meta.dirname,'architecture.yml'))
   assert.deepEqual(errors,[])
   assert.equal(record.schema,'jev-lint-run-1')
   assert.equal(record.model,'jev-1.14.0')

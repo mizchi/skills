@@ -2,7 +2,7 @@
 
 jev-lint 本体の開発版には、この5原則を配布する非ブロッキングの組み込みルール、入力生成コマンド、検出後の確認ヒントがある（`docs/advisories.md`）。このディレクトリでは旧実験のルール・閾値と記録を固定し、教師データの再生成に使う。
 
-[5ルール](../rules/architecture.yml) は、同じ契約の実装、呼び出し側、Git 差分、依存経路を一組にした Text ブロックを判定する。候補ごとに固定コミット、元ファイル名、行番号またはパッチをたどれる。既存の8ルールと独立して計測できる。
+[5ルール](architecture.yml) は、同じ契約の実装、呼び出し側、Git 差分、依存経路を一組にした Text ブロックを判定する。候補ごとに固定コミット、元ファイル名、行番号またはパッチをたどれる。既存の8ルールと独立して計測できる。
 
 | ルール | 入力生成器が集める根拠 | Jev に問うこと |
 | --- | --- | --- |
@@ -20,15 +20,17 @@ Node 24 と pnpm lockfile を使う。入力は Git オブジェクトから生�
 
 ```sh
 pnpm install --frozen-lockfile
+root="$PWD"
 cd tools/refactor-audit
+experiment="$root/_experiments/refactor-audit-architecture"
 repo="$HOME/ghq/github.com/mizchi/vlmkit"
 work="$(mktemp -d)"
-just architecture-inputs "$repo" "$PWD/architecture/vlmkit.json" "$work/input"
+just architecture-inputs "$repo" "$experiment/vlmkit.json" "$work/input"
 just architecture-plan "$work/input"
 
 # 保存済みの実回答で JSONL を再生成して照合する
-just architecture-dataset "$work/input" "$PWD/architecture/vlmkit-run.json" "$work/teacher.jsonl.gz"
-cmp architecture/vlmkit-teacher.jsonl.gz "$work/teacher.jsonl.gz"
+just architecture-dataset "$work/input" "$experiment/vlmkit-run.json" "$work/teacher.jsonl.gz"
+cmp "$experiment/vlmkit-teacher.jsonl.gz" "$work/teacher.jsonl.gz"
 just architecture-replay
 just test
 ```
@@ -63,4 +65,4 @@ just test
 
 [校正ケース](controls/case-coverage.json) は各ルールにつき陽性、紛らわしい陰性、関連のない変更を加えた陰性の3例。ルール別閾値を選んだ後の [校正記録](controls/calibration.json) は各3回すべて期待ラベルと一致した。これは校正に使用した15例での結果で、全体の適合率・再現率は未測定。実コードから選んだ [5件のレビューラベル](vlmkit-reviewed.json) と [追加3回の記録](vlmkit-reviewed-run.json) も保存した。
 
-[全判定の記録](vlmkit-run.json) と [根拠付き教師データ](vlmkit-teacher.jsonl.gz) はオフラインで利用できる。教師ラベルは Jev によるもの。展開した JSONL の SHA-256 は `1250ca2fb2934173dd1a276a146024748d9fbf8c082d48153806e6021be92081`。収録した vlmkit ソースは [MIT](../vlmkit-data/LICENSE.vlmkit)。
+[全判定の記録](vlmkit-run.json) と [根拠付き教師データ](vlmkit-teacher.jsonl.gz) はオフラインで利用できる。教師ラベルは Jev によるもの。展開した JSONL の SHA-256 は `1250ca2fb2934173dd1a276a146024748d9fbf8c082d48153806e6021be92081`。収録した vlmkit ソースは [MIT](../../tools/refactor-audit/vlmkit-data/LICENSE.vlmkit)。

@@ -12,6 +12,10 @@ Use the same relative path — e.g. editing `./justfile/SKILL.md` means also wri
 
 After a batch of edits, commit + push here, then the next `apm update -g <requested-package> --yes` on any machine pulls the same change. The mirror-write just keeps the current session live without waiting for an install cycle.
 
+## Experiments
+
+Keep draft skills and their supporting files in `_experiments/<name>/`. Name the draft `guide.md` to keep it out of recursive skill discovery. Use the experiment index to find and run it directly. Move it to the repository root and rename the guide to `SKILL.md` when it is ready for normal use.
+
 ## What is NOT in this repo
 
 - Skills owned by other repos (`moonbit-*`, `flaker-setup`, `ast-grep`, `tuimbt-practice`) — edit them at their upstream.

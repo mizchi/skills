@@ -46,7 +46,7 @@ test('each architecture rule has explicit difficult positive, negative and unrel
   const cases=JSON.parse(readFileSync(join(here,'controls/case-coverage.json'))).cases
   const labels=JSON.parse(readFileSync(join(here,'controls/labels.json')))
   const cli=new URL('dist/cli.js',import.meta.resolve('jev-lint/package.json'))
-  const plan=JSON.parse(execFileSync(process.execPath,[cli.pathname,'check','fixtures','-R',join(here,'../rules/architecture.yml'),'--no-config','--cache','none','--dry-run','--json'],{cwd:join(here,'controls')}))
+  const plan=JSON.parse(execFileSync(process.execPath,[cli.pathname,'check','fixtures','-R',join(here,'architecture.yml'),'--no-config','--cache','none','--dry-run','--json'],{cwd:join(here,'controls')}))
   assert.equal(plan.byRule.length,5)
   for(const {rule,subjects} of plan.byRule){
     const matches=cases.filter(c=>c.rule===rule)
@@ -115,7 +115,7 @@ test('record join rejects unplanned, stale or missing scores',async t=>{
   const {labeledRows}=await import('./dataset.mjs')
   const dir=mkdtempSync(join(tmpdir(),'architecture-record-'))
   t.after(()=>rmSync(dir,{force:true,recursive:true}))
-  const rules=loadRules(join(here,'../rules/architecture.yml')).rules
+  const rules=loadRules(join(here,'architecture.yml')).rules
   const rule=rules[0], file='unit.lsp'
   const input='an example'
   const candidate={file,rule:rule.id,id:'example',revision:'abc',sha256:createHash('sha256').update(input).digest('hex')}
