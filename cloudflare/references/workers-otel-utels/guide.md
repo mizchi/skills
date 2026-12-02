@@ -79,7 +79,7 @@ pnpm exec cf deploy --dry-run --secrets-file .env.production
 pnpm exec cf deploy --secrets-file .env.production
 ```
 
-For direct utels registration and secret delivery without argv/log exposure, use [utels-project-bootstrap](../../../utels-project-bootstrap/SKILL.md). cf RC supports `pnpm exec cf observability tail --worker <name>` with Workers Logs enabled; output is newline-delimited JSON. Use `--filters @filters.json`, the dashboard or the OTLP backend to inspect `d1.slow_query` events. See the [live observability guide](../deploy/references/cf/api.md#live-observability) for selectors and filters.
+For direct utels registration and secret delivery without argv/log exposure, use [utels-project-bootstrap](../utels-bootstrap/guide.md). cf RC supports `pnpm exec cf observability tail --worker <name>` with Workers Logs enabled; output is newline-delimited JSON. Use `--filters @filters.json`, the dashboard or the OTLP backend to inspect `d1.slow_query` events. See the [live observability guide](../deploy/references/cf/api.md#live-observability) for selectors and filters.
 
 Disable individually with `OTEL_SDK_DISABLED=true` or `UTELS_DISABLED=true`.
 

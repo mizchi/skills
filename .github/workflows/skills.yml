@@ -11,8 +11,7 @@ on:
       - "scripts/**"
       - "Taskfile.pkl"
       - "cloudflare.justfile"
-      - "cloudflare-*/**"
-      - "utels-project-bootstrap/**"
+      - "cloudflare/**"
       - "publish-agent-skill/**"
       - "publish-agent-skill.justfile"
       - ".jev-lint/**"
@@ -30,8 +29,7 @@ on:
       - "scripts/**"
       - "Taskfile.pkl"
       - "cloudflare.justfile"
-      - "cloudflare-*/**"
-      - "utels-project-bootstrap/**"
+      - "cloudflare/**"
       - "publish-agent-skill/**"
       - "publish-agent-skill.justfile"
       - ".jev-lint/**"
@@ -74,9 +72,9 @@ jobs:
           pnpm test:skill-review
       - name: Replay calibrated skill rules without API requests
         run: pnpm lint:skills:replay
-      - name: Test cf deployment and secret helpers
-        run: node --test cloudflare-practice/references/workers-cd-rollback/assets/scripts/deployment-state.test.ts utels-project-bootstrap/assets/scripts/setup-utels.test.ts cloudflare-practice/references/mbt-worker-bundle/assets/scripts/check-worker-bundle.test.ts
+      - name: Test cf deployment, secret and D1 helpers
+        run: node --test cloudflare/references/workers-cd-rollback/assets/scripts/deployment-state.test.ts cloudflare/references/utels-bootstrap/assets/scripts/setup-utels.test.ts cloudflare/references/mbt-worker-bundle/assets/scripts/check-worker-bundle.test.ts cloudflare/references/d1-sqlc/assets/tests/patch-int64-binds.test.ts
       - name: Test CD workflow credential delivery
-        run: ruby cloudflare-practice/references/workers-cd-rollback/assets/scripts/workflow-credentials_test.rb
+        run: ruby cloudflare/references/workers-cd-rollback/assets/scripts/workflow-credentials_test.rb
       - name: Test skill installation verifier
         run: node --test publish-agent-skill/tests/*.test.mjs

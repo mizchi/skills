@@ -100,12 +100,11 @@ The "Install" column may also be:
 | T2 | actrun-debug | `mizchi/actrun/.claude/skills/actrun-debug` | Diagnosing actrun execution failures — log analysis, root-cause, fix suggestions |
 
 ### Cloudflare
-**Signals**: `cloudflare.config.ts`, cf CLI, Cloudflare account, Workers deploy, Wrangler migration
+**Signals**: `cloudflare.config.ts`, cf CLI, Cloudflare account, Workers deploy, Wrangler migration, Void with D1
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | cloudflare-practice | `mizchi/skills/cloudflare-practice` | Deploy with cf, provision Access, bundle MoonBit Workers, configure CI rollback, and instrument Worker and D1 requests. |
-| T3 | utels-project-bootstrap | `mizchi/skills/utels-project-bootstrap` | Registering a new utels.dev project and writing the returned ingest token into a Worker secret through cf without argv/log exposure |
+| T1 | cloudflare | `mizchi/skills/cloudflare` | Void and Vite+ apps, Workers deployment, Access, CI rollback, D1 codegen, and telemetry |
 
 ### AWS
 **Signals**: ECS / Fargate service, GitHub Actions → AWS OIDC, aws-vault MFA error
@@ -144,7 +143,6 @@ The "Install" column may also be:
 | T | Skill | Install | Use when |
 |---|---|---|---|
 | T1 | database | `mizchi/skills/database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
-| T1 | sqlc-gen-moonbit-safety | `mizchi/skills/sqlc-gen-moonbit-safety` | Post-generation safety gate for `sqlc-gen-moonbit` + Cloudflare D1 — BigInt-bind hang (D1 1101) and placeholder mix checks |
 | T3 | codegen-apply-verify | `mizchi/mnemo/skills/codegen-apply-verify` | Adding a `--verify` CI gate to any code-generation step — exits non-zero if generated output has drifted from committed patches |
 | T3 | d1-query-telemetry | `mizchi/mnemo/skills/d1-query-telemetry` | Adding per-D1-query OTEL child spans and slow-query `console.warn` to a Cloudflare Worker via a transparent `Proxy` wrapper |
 

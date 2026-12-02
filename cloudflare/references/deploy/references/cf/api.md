@@ -50,7 +50,7 @@ RC also implements the API-backed single-secret operation:
 pnpm exec cf workers secrets update API_KEY --worker my-worker --type secret_text
 ```
 
-With an interactive terminal, omitting `--text` prompts for the secret without placing it in argv. In a macOS/Linux helper, pass a JSON body through stdin using `--body @/dev/stdin` as in the [utels helper](../../../../../utels-project-bootstrap/assets/scripts/setup-utels.ts). The body includes `name`, `type: "secret_text"`, and `text`. This input passed an RC argument dry run; actual secret writes were mocked. Never use `--text "$TOKEN"` in a helper that promises to keep secrets out of argv. Do not substitute `@-` without checking stdin support.
+With an interactive terminal, omitting `--text` prompts for the secret without placing it in argv. In a macOS/Linux helper, pass a JSON body through stdin using `--body @/dev/stdin` as in the [utels helper](../../../utels-bootstrap/assets/scripts/setup-utels.ts). The body includes `name`, `type: "secret_text"`, and `text`. This input passed an RC argument dry run; actual secret writes were mocked. Never use `--text "$TOKEN"` in a helper that promises to keep secrets out of argv. Do not substitute `@-` without checking stdin support.
 
 Redeploying a Worker preserves secrets added outside `cloudflare.config.ts`. Keep required secrets declared with `bindings.secret()` and supply their deployment values with `--secrets-file`.
 

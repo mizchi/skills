@@ -27,15 +27,13 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `void-app` | Build full-stack apps with Void and Vite+ — React Pages, typed loaders/actions/forms, D1 migrations, tests, and deployment. 日本語チートシート |
-| `cloudflare-practice` | Deploy with cf, provision Access, bundle MoonBit Workers, configure CI rollback, and instrument Worker and D1 requests. |
+| `cloudflare` | Build Void apps, deploy Workers with cf, configure Access and CI rollback, and work with D1 and telemetry. Void 日本語ガイド |
 
 ### SQL
 
 | Skill | Use for |
 | --- | --- |
 | `database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
-| `sqlc-gen-moonbit-safety` | Post-generation safety checks for sqlc-gen-moonbit + Cloudflare D1 — BigInt-bind hangs (D1 1101) and SQL placeholder mix. |
 
 ### Languages
 
@@ -84,7 +82,6 @@ asks for that skill or its job by name.
 | `npm-release` | Manual first publish, `npm trust` for OIDC Trusted Publishing, then tag-triggered npm publishes with protected `v*` tags. |
 | `oss-maintainer-review` | Review incoming PRs for CI, dependency, and client execution risks before testing contributor code. |
 | `oss-maintainer-persona` | Measure a target repo's maintainers into an editable persona file, branch by OSS first-time / returning / internal team, draft in Japanese then translate and slop-check against their own PRs, gate the send. |
-| `utels-project-bootstrap` | One-shot helper for registering a utels.dev project and writing the returned ingest token into a Worker secret through cf. |
 
 ### Kubernetes
 

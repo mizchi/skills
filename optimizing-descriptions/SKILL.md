@@ -38,7 +38,7 @@ mizchi's skills split into two categories and need **different** description sha
 
 | Track | Trigger policy | Description shape | Examples |
 |---|---|---|---|
-| **Project** | Pushy — auto-trigger desirable | `Use when ... — [symptom keywords]. Trigger on [file shapes] even if user does not name [domain].` | `playwright-test`, `cloudflare-practice`, `gh-fix-ci`, `node-sqlite-vec`, `aws-practice` |
+| **Project** | Pushy — auto-trigger desirable | `Use when ... — [symptom keywords]. Trigger on [file shapes] even if user does not name [domain].` | `playwright-test`, `cloudflare`, `gh-fix-ci`, `node-sqlite-vec`, `aws-practice` |
 | **Meta** | Under-trigger — explicit invoke only | `Invoke ONLY when the user explicitly asks ... Do NOT auto-invoke on [common ambient signals].` | `skill-selector`, `skill-finder`, `waxa-eval`, `apm-usage`, `empirical-prompt-tuning`, `retrospective-codify`, `chezmoi-management`, this skill |
 
 How to classify a skill you're auditing:

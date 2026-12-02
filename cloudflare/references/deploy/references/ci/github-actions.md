@@ -44,7 +44,7 @@ D1 migration commands take a database ID and default to remote:
 pnpm exec cf d1 migrations apply DATABASE_ID --dir db/migrations
 ```
 
-Apply compatible migrations before deployment. They are not undone by rolling back the Worker. For JSON traffic snapshots, smoke and automatic rollback, use [cloudflare-practice](../../../workers-cd-rollback/guide.md).
+Apply compatible migrations before deployment. They are not undone by rolling back the Worker. For JSON traffic snapshots, smoke and automatic rollback, use [the deployment and rollback guide](../../../workers-cd-rollback/guide.md).
 
 For PR Worker previews, use `pnpm exec cf previews deploy --preview-name <name>`; the name otherwise defaults to the CI/Git branch. Its `--dry-run` checks arguments without building or uploading; use the Worker deploy dry run above to validate an artifact. For an existing Pages project, migrate functions/assets to a supported Workers configuration before changing its publisher. `cf deploy ./dist` publishes an assets-only Worker.
 

@@ -71,15 +71,13 @@ The weekly guide also uses the `performance-expert` and `security-expert` perspe
 
 | Skill | Install path | Description |
 | --- | --- | --- |
-| [void-app](void-app/) | `void-app` | Build full-stack apps with Void and Vite+ — React Pages, typed loaders/actions/forms, D1 migrations, tests, and deployment. [日本語チートシート](void-app/SKILL-ja.md) |
-| [cloudflare-practice](cloudflare-practice/) | `cloudflare-practice` | Deploy with cf, provision Access, bundle MoonBit Workers, configure CI rollback, and instrument Worker and D1 requests. |
+| [cloudflare](cloudflare/) | `cloudflare` | Build Void apps, deploy Workers with cf, configure Access and CI rollback, and work with D1 and telemetry. [Void 日本語ガイド](cloudflare/references/void/guide-ja.md) |
 
 ### SQL
 
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [database](database/) | `database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
-| [sqlc-gen-moonbit-safety](sqlc-gen-moonbit-safety/) | `sqlc-gen-moonbit-safety` | Post-generation safety checks for sqlc-gen-moonbit + Cloudflare D1 — BigInt-bind hangs (D1 1101) and SQL placeholder mix. |
 
 ### Languages
 
@@ -132,7 +130,6 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 | [npm-release](npm-release/) | `npm-release` | Manual first publish, `npm trust` for OIDC Trusted Publishing, then tag-triggered npm publishes with protected `v*` tags. |
 | [oss-maintainer-review](oss-maintainer-review/) | `oss-maintainer-review` | Review incoming PRs for CI, dependency, and client execution risks before testing contributor code. |
 | [oss-maintainer-persona](oss-maintainer-persona/) | `oss-maintainer-persona` | Measure a target repo's maintainers into an editable persona file, branch by OSS first-time / returning / internal team, draft in Japanese then translate and slop-check against their own PRs, gate the send. |
-| [utels-project-bootstrap](utels-project-bootstrap/) | `utels-project-bootstrap` | One-shot helper for registering a utels.dev project and writing the returned ingest token into a Worker secret through cf. |
 
 ### Kubernetes
 
@@ -180,7 +177,7 @@ The [2026-11-16 skill freshness audit](docs/skill-freshness-audit-2026-11-16.md)
 inventories all 76 maintained entrypoints, separates confirmed stale guidance
 from version-specific examples needing revalidation, and prioritizes update
 detection. The [upstream watchlist](docs/skill-upstream-watchlist.json) records
-sources and validation gates for 12 groups covering 25 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
+sources and validation gates for 12 groups covering 22 skills. The [daily freshness check](docs/skill-freshness.md) fetches current upstream evidence,
 compares declared topics with jev-lint and fails on unreviewed upstream drift.
 It reports candidates without rewriting skills or accepting a baseline automatically.
 Run `just --justfile skill-freshness.justfile check`.

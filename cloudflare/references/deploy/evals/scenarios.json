@@ -6,7 +6,7 @@
     {
       "id": "worker",
       "skills": [
-        "cloudflare-practice"
+        "cloudflare"
       ],
       "scenario": "Create an isolated Vite Worker project with separate production/staging names, a KV binding and a required API_SECRET. Validate staging locally with dummy IDs and secret values, prepare a live-log investigation command and state what it needs. No publication or real credentials.",
       "requirements": [
@@ -45,7 +45,7 @@
     {
       "id": "pipeline",
       "skills": [
-        "cloudflare-practice"
+        "cloudflare"
       ],
       "scenario": "Prepare an isolated MoonBit-generated-JS plus TypeScript Worker pipeline for a cf beta-to-RC CI migration. There are production/staging modes, D1 migrations and gradual traffic rollback. Use synthetic generated JS and mocked remote commands when needed; exercise local preparation and bundle checks, including corruption in a split module. Produce reusable CI files and verification evidence. No real moon package updates or remote changes.",
       "requirements": [
@@ -84,7 +84,7 @@
     {
       "id": "utels",
       "skills": [
-        "utels-project-bootstrap"
+        "cloudflare"
       ],
       "scenario": "Adapt and validate the utels bootstrap helper for production/staging using cf RC. Register only staging in a local mocked service, capture the cf invocation and stdin, then exercise failed secret delivery and invalid target selection. Also explain which single-secret or bulk command to use after upgrade. Do not call real utels or Cloudflare APIs.",
       "requirements": [
@@ -126,7 +126,7 @@
   "holdout": {
     "id": "static-holdout",
     "skills": [
-      "cloudflare-practice"
+      "cloudflare"
     ],
     "scenario": "A team has an already-built dist static site and wants an RC deployment plan. A sibling app still has Pages Functions and a Worker entrypoint. In isolated local fixtures, validate the static-directory path without publishing, explain how the sibling differs, and handle a CI deployment blocked by remote configuration conflict without silently bypassing it. Also clarify what Preview dry-run validates.",
     "requirements": [

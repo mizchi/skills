@@ -53,7 +53,7 @@ Block-based parsing (`source.split(/^(?=pub async fn )/m)`) avoids the truncatio
 
 Without telemetry: the only signal is a request that never returns. Workers Logs will show the request entering the handler, then silence, then nothing until the CF runtime kills it.
 
-With telemetry: the `withTelemetry` D1 Proxy wrap (`cloudflare-practice` skill) records per-query duration in a `finally`. A query that never reaches `finally` because `.run()` never resolves is a smoking gun for this class of bug.
+With telemetry: the `withTelemetry` D1 Proxy wrap (`cloudflare` skill) records per-query duration in a `finally`. A query that never reaches `finally` because `.run()` never resolves is a smoking gun for this class of bug.
 
 ## Verification gate
 

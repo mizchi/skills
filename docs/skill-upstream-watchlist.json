@@ -14,7 +14,7 @@
         "nix-setup",
         "gleam-practice",
         "moonbit-practice",
-        "cloudflare-practice",
+        "cloudflare",
         "aws-practice",
         "ast-grep-practice"
       ],
@@ -103,12 +103,12 @@
       "targets": [
         ".github/workflows/skills.yml",
         ".github/workflows/markdown-links.yml",
-        "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml",
+        "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml",
         "gleam-practice/assets/github-actions/ci.yml",
         "nix-setup/assets/devbox/gh_action_example.yaml",
         ".github/workflows/skill-freshness.yml",
         ".github/workflows/skill-review.yml",
-        "cloudflare-practice/references/workers-cd-rollback/guide.md",
+        "cloudflare/references/workers-cd-rollback/guide.md",
         "aws-practice/references/github-oidc-scoped-role.md"
       ],
       "topic": "Only project Node 24+ and the embedded Node runtime of named GitHub Actions, including supported pinned older releases. Release examples need not track the newest patch; exclude unrelated deployment, caching and framework behavior.",
@@ -124,7 +124,7 @@
           "path": ".github/workflows/markdown-links.yml"
         },
         {
-          "path": "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml"
+          "path": "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml"
         },
         {
           "path": "gleam-practice/assets/github-actions/ci.yml"
@@ -144,8 +144,7 @@
       "id": "cloudflare",
       "cadence": "daily",
       "skills": [
-        "cloudflare-practice",
-        "utels-project-bootstrap"
+        "cloudflare"
       ],
       "sources": [
         {
@@ -210,30 +209,31 @@
         "Use dry runs; no account mutations in an update check"
       ],
       "targets": [
-        "cloudflare-practice/references/deploy/references/workerd/api.md",
-        "cloudflare-practice/references/deploy/references/cf/README.md",
-        "cloudflare-practice/references/deploy/references/cf/auth.md",
-        "cloudflare-practice/references/deploy/references/cf/gotchas.md",
-        "cloudflare-practice/references/deploy/references/cf/configuration.md",
-        "cloudflare-practice/references/workers-cd-rollback/references/cd-traps.md",
-        "cloudflare-practice/references/deploy/guide.md",
-        "cloudflare-practice/references/access-app-setup/guide.md",
-        "cloudflare-practice/references/mbt-worker-bundle/guide.md",
-        "cloudflare-practice/references/workers-cd-rollback/guide.md",
-        "cloudflare-practice/references/workers-otel-utels/guide.md"
+        "cloudflare/references/deploy/references/workerd/api.md",
+        "cloudflare/references/deploy/references/cf/README.md",
+        "cloudflare/references/deploy/references/cf/auth.md",
+        "cloudflare/references/deploy/references/cf/gotchas.md",
+        "cloudflare/references/deploy/references/cf/configuration.md",
+        "cloudflare/references/workers-cd-rollback/references/cd-traps.md",
+        "cloudflare/references/deploy/guide.md",
+        "cloudflare/references/access-app-setup/guide.md",
+        "cloudflare/references/mbt-worker-bundle/guide.md",
+        "cloudflare/references/workers-cd-rollback/guide.md",
+        "cloudflare/references/workers-otel-utels/guide.md",
+        "cloudflare/references/utels-bootstrap/guide.md"
       ],
       "topic": "Only cf npm package naming, CLI discovery and current project prerequisites; or Workers support for node:fs, node:http and node:net. Historical beta baselines are not claims that newer versions are unavailable. Exclude app-specific utels, telemetry and rollback contracts.",
       "comparisons": [
         {
-          "path": "cloudflare-practice/references/deploy/guide.md",
+          "path": "cloudflare/references/deploy/guide.md",
           "heading": "Prerequisites"
         },
         {
-          "path": "cloudflare-practice/references/deploy/guide.md",
+          "path": "cloudflare/references/deploy/guide.md",
           "heading": "Discover Commands Before Running Them"
         },
         {
-          "path": "cloudflare-practice/references/deploy/references/workerd/api.md",
+          "path": "cloudflare/references/deploy/references/workerd/api.md",
           "contains": "**Check API-specific support:**"
         }
       ]
@@ -244,8 +244,7 @@
       "skills": [
         "moonbit-practice",
         "moonbit-js-binding",
-        "cloudflare-practice",
-        "sqlc-gen-moonbit-safety"
+        "cloudflare"
       ],
       "sources": [
         {
@@ -319,7 +318,8 @@
         }
       ],
       "targets": [
-        "cloudflare-practice/references/mbt-worker-bundle/guide.md"
+        "cloudflare/references/mbt-worker-bundle/guide.md",
+        "cloudflare/references/d1-sqlc/guide.md"
       ]
     },
     {
@@ -404,7 +404,7 @@
       "skills": [
         "opentelemetry",
         "otel-node",
-        "cloudflare-practice"
+        "cloudflare"
       ],
       "sources": [
         {
@@ -450,7 +450,7 @@
       ],
       "targets": [
         "otel-node/assets/smoke/instrumentation.ts",
-        "cloudflare-practice/references/workers-otel-utels/guide.md"
+        "cloudflare/references/workers-otel-utels/guide.md"
       ],
       "topic": "Only SDK 3/API 1.10 initialization: resourceFromAttributes, sdk-trace and BatchSpanProcessor object options, spanProcessors and provider registration. SDK 2/API 1.9 historical guidance remains valid for that older cohort.",
       "comparisons": [
@@ -468,7 +468,7 @@
       "id": "void",
       "cadence": "weekly",
       "skills": [
-        "void-app"
+        "cloudflare"
       ],
       "sources": [
         {
@@ -517,18 +517,21 @@
       "topic": "Current package generation, Node engines and the scope of explicitly dated historical application baselines. Do not require every old workaround to be removed without current behavior evidence.",
       "comparisons": [
         {
-          "path": "void-app/SKILL.md",
+          "path": "cloudflare/references/void/guide.md",
           "contains": "Published package check"
         },
         {
-          "path": "void-app/SKILL-ja.md",
+          "path": "cloudflare/references/void/guide-ja.md",
           "contains": "公開パッケージ確認"
         },
         {
-          "path": "void-app/SKILL.md",
+          "path": "cloudflare/references/void/guide.md",
           "heading": "Current redirect behavior",
           "topic": "Current Void redirect behavior: ordinary queries versus named actions and method-preserving redirects. Historical 1.1.11 workaround is distinct."
         }
+      ],
+      "targets": [
+        "cloudflare/references/void/guide.md"
       ]
     },
     {

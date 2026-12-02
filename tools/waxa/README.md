@@ -336,7 +336,7 @@ inputs:
     pnpm + Vite + React + Playwright + GitHub Actions + Cloudflare Pages.
     What should go into apm.yml?
 expected:
-  output_contains: ["playwright-test", "cloudflare-practice"]
+  output_contains: ["playwright-test", "cloudflare"]
   require_self_report: true   # default true; the executor must append a Self-report
 
 graders:

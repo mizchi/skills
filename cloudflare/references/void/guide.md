@@ -1,8 +1,3 @@
----
-name: void-app
-description: "Build full-stack apps with Void (the void npm package from VoidZero) and Vite+, especially React Pages with Cloudflare D1. Use when scaffolding a Void app, writing typed loaders/actions/forms, generating database migrations, adding tests, or preparing a Void deployment. Includes pnpm build approvals, form reset behavior, and redirect-query pitfalls. Not for the Void editor or TypeScript's void type."
----
-
 # Void app cheat sheet
 
 Published package check (2026-11-25): **Void / @void/react 1.11.0, Vite+ 1.8.0**.
@@ -16,7 +11,7 @@ The earlier 2026-10-18 baseline used Void 1.1.11 / Vite+ 1.3.0; version-specific
 workarounds below are historical where the current API supersedes them.
 Check installed `engines`, help, peer dependencies and bundled docs when upgrading.
 
-Japanese counterpart: [SKILL-ja.md](SKILL-ja.md).
+Japanese counterpart: [SKILL-ja.md](guide-ja.md).
 
 ## Read the installed docs first
 

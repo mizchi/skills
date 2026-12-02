@@ -7,11 +7,11 @@ import { spawnSync } from "node:child_process";
 
 // We test the script by setting up a tmp project layout that mirrors
 // mnemo-server's structure (just `src/db/gen/{sqlc_types,sqlc_queries}.mbt`
-// plus the script file at `scripts/patch-int64-binds.mjs`) and running
+// plus the script file at `scripts/patch-int64-binds.ts`) and running
 // the script with --verify / apply against it.
 
 const REPO_ROOT = new URL("..", import.meta.url).pathname;
-const SCRIPT_SRC = join(REPO_ROOT, "scripts/patch-int64-binds.mjs");
+const SCRIPT_SRC = join(REPO_ROOT, "scripts/patch-int64-binds.ts");
 
 const TYPES_SAMPLE = `\
 ///|
@@ -70,13 +70,13 @@ async function makeTempProject() {
   const root = await mkdtemp(join(tmpdir(), "patch-int64-test-"));
   await mkdir(join(root, "scripts"), { recursive: true });
   await mkdir(join(root, "src/db/gen"), { recursive: true });
-  await copyFile(SCRIPT_SRC, join(root, "scripts/patch-int64-binds.mjs"));
+  await copyFile(SCRIPT_SRC, join(root, "scripts/patch-int64-binds.ts"));
   await writeFile(join(root, "src/db/gen/sqlc_types.mbt"), TYPES_SAMPLE);
   return root;
 }
 
 function runScript(root, args = []) {
-  return spawnSync("node", ["scripts/patch-int64-binds.mjs", ...args], {
+  return spawnSync("node", ["scripts/patch-int64-binds.ts", ...args], {
     cwd: root,
     encoding: "utf8",
   });

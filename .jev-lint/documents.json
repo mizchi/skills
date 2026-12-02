@@ -27,8 +27,8 @@
     "tech-article-reproducibility/SKILL-ja.md",
     "translate-programming-language/SKILL.md",
     "translate-programming-language/SKILL-ja.md",
-    "void-app/SKILL.md",
-    "void-app/SKILL-ja.md"
+    "cloudflare/references/void/guide.md",
+    "cloudflare/references/void/guide-ja.md"
   ],
   "files": {
     "apm-usage-en": {
@@ -136,11 +136,11 @@
       "role": "document"
     },
     "void-app-en": {
-      "path": "void-app/SKILL.md",
+      "path": "cloudflare/references/void/guide.md",
       "role": "reference"
     },
     "void-app-ja": {
-      "path": "void-app/SKILL-ja.md",
+      "path": "cloudflare/references/void/guide-ja.md",
       "role": "document"
     }
   },
@@ -571,27 +571,6 @@
       "target": {
         "source": "void-app-ja"
       }
-    },
-    {
-      "id": "void-app-activation",
-      "topic": "Advertised capabilities and activation conditions, including explicit-only versus automatic invocation",
-      "mode": "translation",
-      "reference": {
-        "source": "void-app-en",
-        "contains": "name: void-app"
-      },
-      "target": {
-        "source": "void-app-ja",
-        "contains": "name: void-app"
-      },
-      "context": [
-        {
-          "source": "void-app-en"
-        },
-        {
-          "source": "void-app-ja"
-        }
-      ]
     }
   ]
 }

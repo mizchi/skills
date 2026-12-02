@@ -6,9 +6,9 @@
     "nix-setup/SKILL-ja.md",
     "skill-selector/references/catalog.md",
     "optimizing-descriptions/SKILL.md",
-    "utels-project-bootstrap/SKILL.md",
-    "cloudflare-practice/references/workers-cd-rollback/guide.md",
-    "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml"
+    "cloudflare/references/utels-bootstrap/guide.md",
+    "cloudflare/references/workers-cd-rollback/guide.md",
+    "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml"
   ],
   "files": {
     "policy": {
@@ -32,15 +32,15 @@
       "role": "document"
     },
     "bootstrap": {
-      "path": "utels-project-bootstrap/SKILL.md",
+      "path": "cloudflare/references/utels-bootstrap/guide.md",
       "role": "document"
     },
     "cd-guide": {
-      "path": "cloudflare-practice/references/workers-cd-rollback/guide.md",
+      "path": "cloudflare/references/workers-cd-rollback/guide.md",
       "role": "document"
     },
     "cd-template": {
-      "path": "cloudflare-practice/references/workers-cd-rollback/assets/workflows/deploy.yml",
+      "path": "cloudflare/references/workers-cd-rollback/assets/workflows/deploy.yml",
       "role": "document"
     }
   },
