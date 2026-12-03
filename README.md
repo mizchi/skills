@@ -1,6 +1,6 @@
 # mizchi/skills
 
-A collection of agent skills maintained by [@mizchi](https://github.com/mizchi), distributed via [APM](https://github.com/microsoft/apm) (Agent Package Manager).
+A personal collection of agent skills maintained by [@mizchi](https://github.com/mizchi), distributed via [APM](https://github.com/microsoft/apm) (Agent Package Manager).
 
 Skills use the [Agent Skills](https://agentskills.io/specification) format. For skills named `*-practice`, the repository directory drops the suffix and the skill's frontmatter keeps it.
 
@@ -43,6 +43,33 @@ after editing any frontmatter:
 pkf run gen:readme     # write / sync every skill README
 pkf run check:readme   # CI: verify they are in sync
 ```
+
+## Adapting this collection to your setup
+
+If you only need a skill such as `e2e` or `lean`, install it from the upstream collection as shown above. To customize a skill, copy its entire directory so its relative references, scripts, and examples travel with it. Start with its `SKILL.md`, then edit any files it points to that assume a different setup.
+
+| If you use… | What to review or change |
+| --- | --- |
+| The skill selector | In the [curated catalog](skills/references/catalog.md), replace mizchi's default picks and priority tiers with your team's. In the [selection guide](skills/references/selector.md), adjust the project signals and tool preferences. Declare the resulting dependencies in your project's `apm.yml`. |
+| The on-demand router | Set `MIZCHI_SKILLS_DIR` to the absolute path of your checkout. The [fetch script](mizchi-skill/scripts/fetch_skill.sh) checks installed skills first, so it may load an installed copy before the checkout. Update the [router's instructions](mizchi-skill/SKILL.md) if it should suggest installation from your fork. |
+| The personal workflows | Skip [chezmoi management](chezmoi-management/SKILL.md) unless you adapt its dotfiles remote, source paths, hooks, and split between chezmoi, Home Manager, and APM. Use [blog style](mizchi-blog-style/SKILL.md) only if you want mizchi's voice, or replace the writing samples and rubric with your own. Opt in to [mizchi-mode](mizchi-mode/SKILL.md) through your own `AGENTS.md` or `CLAUDE.md` if you want its development rules. |
+| Local maintenance | In [disk cleanup](disk-cleanup/SKILL.md), adapt the macOS cache paths and `~/ghq` to your OS and checkout layout. Review the survey output before applying any cleanup. |
+| The OSS starter projects | In the [Node.js](oss-maintainer/assets/example-project/) or [Rust](oss-maintainer/assets/example-rust-project/) template, set package or crate names and repository metadata, and replace the scopes and owners eligible for automerge in `renovate.json`. Review `cliff.toml` if your maintainers differ from the GitHub repository owner. Before enabling publishing, configure npm or crates.io Trusted Publishing for your own repository and match the workflow and any environment configured there. |
+
+### If you maintain a fork
+
+1. Update the install commands in this README and the author and metadata in [the root `apm.yml`](apm.yml). Rewrite the fork's [maintainer instructions](AGENTS.md) for your own agent paths, local skill sync, and tool defaults. Keep dependencies on upstream projects you still use.
+2. Replace `mizchi/skills` where it identifies this collection in the [curated catalog](skills/references/catalog.md), the [README generator](scripts/gen-skill-readme.rb), and the [router catalog generator](mizchi-skill/scripts/gen_catalog.py) and [its tests](mizchi-skill/scripts/test_catalog.py). If you distribute the router to users who won't set `MIZCHI_SKILLS_DIR`, also change the fallback clone URL and give the fork a distinct cache directory in [`fetch_skill.sh`](mizchi-skill/scripts/fetch_skill.sh).
+3. Regenerate the per-skill READMEs and the router catalog from their sources. Run the checks below from your fork's root.
+
+```sh
+pkf run gen:readme
+python3 mizchi-skill/scripts/gen_catalog.py
+pkf run test
+pkf run check:readme
+```
+
+If you enable the fork's [automation](.github/workflows/), configure your own credentials for the jobs you keep. In particular, change the npm package and publisher setup before enabling the [waxa release workflow](.github/workflows/waxa-release.yml).
 
 ## Skills
 
