@@ -11,10 +11,11 @@ const finish = db.prepare("UPDATE panes SET finished=? WHERE token=? AND revisio
 let stopping = false;
 for (const signal of ["SIGINT", "SIGHUP", "SIGTERM"]) process.on(signal, () => { stopping = true; });
 
-function start(command: {args: string[]; path?: string}, revision: number) {
+function start(command: {args: string[]; path?: string; interactive?: boolean}, revision: number) {
   const [program, ...args] = command.args;
   const child = spawn(program, args, {
-    stdio: ["ignore", "inherit", "inherit"], detached: true, env: {...process.env, PATH: command.path},
+    stdio: [command.interactive ? "inherit" : "ignore", "inherit", "inherit"],
+    detached: true, env: {...process.env, PATH: command.path},
   });
   let active = true;
   const ended = new Promise<void>(done => {

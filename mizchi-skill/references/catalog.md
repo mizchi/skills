@@ -116,7 +116,7 @@ asks for that skill or its job by name.
 | --- | --- |
 | `empirical-prompt-tuning` | On request, run an empirical evaluation with fresh executors or check description and body agreement. (explicit only) |
 | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
-| `rex` | Manage Rex sessions and tabs, and run commands in reusable panes with output capture. |
+| `rex` | Manage Rex sessions, tabs, and hosts, run commands in reusable panes, and use program status and keyboard shortcuts. |
 | `refactoring` | Trace the blast radius of a refactor or other code change and verify the behavior it depends on. |
 | `mizchi-mode` | Opt-in careful mode: strict TDD, questions before acting on unclear instructions, and an approved plan before file changes. Pin it per repository from CLAUDE.md. (explicit only) |
 | `skills` | Choose from the curated catalog, evaluate external candidates, manage APM dependencies, audit skill descriptions, and verify publication through APM, Claude Code or the skills CLI. (explicit only) |

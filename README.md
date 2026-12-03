@@ -163,7 +163,7 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 | --- | --- | --- |
 | [empirical-prompt-tuning](empirical-prompt-tuning/) | `empirical-prompt-tuning` | On request, run an empirical evaluation with fresh executors or check description and body agreement. |
 | [task-based-eval](task-based-eval/) | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
-| [rex](rex/) | `rex` | Manage Rex sessions and tabs, and run commands in reusable panes with output capture. |
+| [rex](rex/) | `rex` | Manage Rex sessions, tabs, and hosts, run commands in reusable panes, and use program status and keyboard shortcuts. |
 | [refactoring](refactoring/) | `refactoring` | Trace the blast radius of a refactor or other code change and verify the behavior it depends on. |
 | [mizchi-mode](mizchi-mode/) | `mizchi-mode` | Opt-in careful mode: strict TDD, questions before acting on unclear instructions, and an approved plan before file changes. Pin it per repository from CLAUDE.md. |
 | [mizchi-skill](mizchi-skill/) | `mizchi-skill` | One installed router for this catalog: finds the skill that fits the task and loads it on demand, so the rest need not be installed. |
