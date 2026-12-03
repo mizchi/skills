@@ -55,7 +55,7 @@ Keep draft skills and their supporting files in `_experiments/<name>/`. Name the
 
 - Use Node.js 24 or newer for maintained scripts, runtime requirements and new examples. Select a supported patch release that satisfies the installed packages' `engines`; a bare major-version minimum does not replace those constraints.
 - GitHub JavaScript actions must use a supported action release whose own `runs.using` is `node24` or newer. Setting `actions/setup-node` to 24 changes project commands, not other actions' embedded runtimes. Verify action metadata before updating tags or SHA pins.
-- Keep the existing toolchain. Use Nix for a specific build, check, or dev shell when the project already provides it or when the user selects it to address a concrete dependency or reproducibility problem.
+- Keep the existing toolchain. For a new development environment, default to `mise.toml` and use Nix for complex dependencies in a specific build, check, or dev shell. Follow the project or user's tool choice. Use an excluded `mise.local.toml` for machine-specific adjustments in third-party checkouts. See [devenv](devenv/SKILL.md).
 - Do not introduce devbox or dotenvx as a default for new projects, CI, environment variables, or secrets. Retain the project's existing tools.
 - Use devbox when the project already uses it or the user explicitly selects it. Choosing another environment setup requires no justification for rejecting devbox.
 - Use dotenvx when the project already uses it or the user explicitly selects it. Ordinary `.env` files, multiple environments, and a need for secrets do not by themselves authorize adopting dotenvx.

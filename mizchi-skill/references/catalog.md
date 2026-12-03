@@ -82,6 +82,7 @@ asks for that skill or its job by name.
 | --- | --- |
 | `zed` | Build Zed language extensions with Tree-sitter, native language servers, Markdown split previews and interactive browser views. |
 | `chezmoi-management` | mizchi's personal chezmoi dotfiles workflow (diff/apply, skill placement, APM vs chezmoi boundary). (explicit only) |
+| `devenv` | Manage ghq checkouts and worktrees, mise or Nix environments, SOPS secrets, and Claude Code and Codex hooks and sandboxes. |
 | `bazel-build-cache` | When Bazel pays off (artifacts crossing languages, multi-minute CI builds, shared cache) and how to cache it — Bzlmod on Bazel 9, a GitHub Actions cache that actually updates, a hygiene check, cache-miss diagnosis. |
 | `justfile` | `just` command runner reference with GitHub Actions examples. |
 | `disk-cleanup` | Bounded disk survey, inactive project caches, pushed worktrees and merged local branches, Nix GC/optimisation, and obsolete tool-version cleanup. |
