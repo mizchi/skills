@@ -1,6 +1,6 @@
 ---
 name: devenv
-description: Manage ghq checkouts, Git worktrees, mise or Nix environments, reproducible setup and CI, or dotenv secrets with SOPS and age. Use for Git hooks, Claude Code and Codex hooks, agent permissions, or sandboxing.
+description: Manage ghq checkouts, Git worktrees, mise or Nix environments, reproducible setup and CI, environment schemas with Varlock, or encrypted dotenv files with SOPS and age. Use for Git hooks, Claude Code and Codex hooks, agent permissions, or sandboxing.
 ---
 
 # Development Environments
@@ -27,7 +27,9 @@ Keep dependency installation and verification reproducible from a fresh checkout
 
 Use Git hooks for quick checks on staged content, commit messages, and outgoing refs. Use Claude Code or Codex hooks for narrow checks and feedback at the tool boundary. Enforce filesystem and network restrictions in the sandbox, and enforce required merge checks and remote write permissions on the server. See [where to put each check and how to verify it](references/agent-guardrails.md).
 
-## Secrets
+## Environment variables and secrets
+
+Consider Varlock when a project needs a checked-in contract for environment variables, startup validation, or declarative lookups from its existing secret store. Read [the Varlock guide](references/varlock.md) for a minimal setup and the boundaries of its redaction and credential proxy.
 
 Use SOPS with age when a project wants encrypted secrets versioned in Git and accepts managing age identities for developers and CI. Keep the project's existing secret backend and runtime interface when they already meet the request.
 
