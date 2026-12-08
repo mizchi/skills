@@ -55,6 +55,7 @@ Void 1.13.1 のソースを固定して調査した。アプリを切り替え�
 4. 切り替え後の初回 request、開いたままの Pages タブ、イベントの再配信、旧版へ戻す経路を試す。Worker の旧版が新しい DB/DO の状態を読める場合に、コードだけの rollback が成立する。互換性の主張は観測した境界と設定の組に紐づける。
 
 比較の出発点には、Cloudflare の binding をそのまま使う [MoonBit・Rust の実行例](../../worker-patterns/guide.md) を使える。同例の D1 migration 台帳、認証 Worker、公開 HTML キャッシュには独自の規約があるため、Void の既存データやクライアントを移す場合は上の差分を確認する。
+置換側の契約と実装の置き場所は [MoonBit・Rust 間で移植しやすい Worker の設計](../../worker-patterns/portability.md) を参照。
 
 ## ローカルで確認したもの
 

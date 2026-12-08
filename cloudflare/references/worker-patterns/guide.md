@@ -6,6 +6,8 @@ HTML revalidation and a versioned Durable Object value.
 
 For an existing Void app, check its [side-effect contracts](../void/references/effect-contracts.md)
 before moving traffic and persistent data to a native Worker.
+Use the [portable Worker design](portability.md) to decide what stays fixed while
+changing the app implementation.
 
 ## Routing and contracts
 
