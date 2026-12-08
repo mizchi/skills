@@ -21,6 +21,7 @@ Void ships Markdown docs in `node_modules/void/docs/`. Start with `guide/quickst
 | --- | --- |
 | CLI flags, generated types | `reference/cli/setup.md` |
 | Loader props, dynamic routes | `guide/pages-routing/loaders.md`, `guide/pages-routing/overview.md` |
+| SSR, ISR and cache behavior | `guide/ssr.md`, `guide/edge/revalidation.md` · [Implementation notes](references/ssr-isr.md) |
 | Forms, named actions, failures | `guide/pages-routing/actions-and-forms.md` |
 | Layouts, titles, language | `guide/pages-routing/layouts.md`, `guide/pages-routing/head.md` |
 | Schema, migrations, local state | `guide/database.md`, `guide/database/d1.md`, `reference/cli/database.md` |
