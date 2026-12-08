@@ -1,0 +1,28 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "Counter API", "version": "1.0.0" },
+  "paths": {
+    "/api/count": {
+      "get": { "responses": { "200": { "$ref": "#/components/responses/Counter" } } }
+    },
+    "/api/increment": {
+      "post": { "responses": { "200": { "$ref": "#/components/responses/Counter" } } }
+    }
+  },
+  "components": {
+    "responses": {
+      "Counter": {
+        "description": "The current counter value",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": ["value"],
+              "properties": { "value": { "type": "integer" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

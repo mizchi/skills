@@ -1,0 +1,14 @@
+worker_build := env_var_or_default("WORKER_BUILD", "worker-build")
+
+test: check-contract build-moonbit build-rust
+    node --test smoke.test.mjs
+
+check-contract:
+    pnpm exec openapi-typescript counter.openapi.json -o .generated/counter.d.ts
+    pnpm exec tsc --noEmit --strict --module NodeNext --lib ES2024,DOM client.typecheck.ts
+
+build-moonbit:
+    moon build --target js --release --deny-warn
+
+build-rust:
+    "{{worker_build}}" --release --no-opt rust -- --locked

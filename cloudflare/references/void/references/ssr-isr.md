@@ -29,7 +29,7 @@ The shared HTML entry contains status, headers, body, creation time, and TTL. Ke
 
 ## Implications for MoonBit and Rust Workers
 
-For a MoonBit or Rust integration, the candidate boundary is the public HTML `Response` returned by a Void Custom SSR adapter. The renderer can own programmatic routing behind that adapter. Adding file-based Pages behavior would also require its loader, page-object, and navigation contracts. For an API-only Worker, the Cloudflare bindings and an HTTP or OpenAPI contract cover the integration discussed here. A standalone `cf` Worker that serves HTML can implement its own cache policy at the fetch boundary if it needs ISR.
+For a standalone `cf` Worker, keep programmatic routing and rendering in MoonBit or Rust. The fetch boundary can serve a stale HTML response and re-run the renderer with `ctx.waitUntil()`. See the [native Worker patterns](../../worker-patterns/guide.md) for the copyable cache helper and the two language fixtures. Void Custom SSR can also accept the renderer's HTML `Response`. Void Pages adds its own loader, page-object, and navigation contracts.
 
 ## Verification
 

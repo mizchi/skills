@@ -1,0 +1,6 @@
+/.generated/
+/.mooncakes/
+/node_modules/
+/_build/
+/rust/build/
+/rust/target/

@@ -1,0 +1,15 @@
+import {
+  "mizchi/cloudflare",
+  "mizchi/js_core" @core,
+  "mizchi/js_web/http",
+  "mizchi/js_web/url",
+  "moonbitlang/async/js_async",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
