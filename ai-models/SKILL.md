@@ -10,6 +10,7 @@ Use the following preferences when the user leaves the model or service choice o
 | Use case | Model or service | Rationale |
 | --- | --- | --- |
 | Everyday work | GPT Sol or Claude Opus | Default choices for routine work. |
+| Quick model comparisons | [OpenRouter Rankings](https://openrouter.ai/rankings) | Shortlist candidates from the usage rankings and compare them on the same few inputs. |
 | Cost-sensitive or high-volume work | DeepSeek V4.1 Flash | Best value among the models mizchi currently uses. |
 | Prose and copy editing | Gemini 4 Neon | Preferred for drafting and revising human-facing prose. |
 | Demanding media and multimodal work | Codex Astra or Claude Fable | Strong overall and media performance, with weaker cost-effectiveness. Reserve for work where the quality justifies the cost. |
