@@ -71,6 +71,12 @@ asks for that skill or its job by name.
 | --- | --- |
 | `e2e` | Browser testing with Playwright Test and e2e.com, including agent goals, locator assertions, and replay caching. |
 
+### AI / VLM
+
+| Skill | Use for |
+| --- | --- |
+| `ai-models` | Choose a model for daily work, writing, cost-sensitive tasks, and media. Includes measured Jev image results. |
+
 ### Formal Methods
 
 | Skill | Use for |

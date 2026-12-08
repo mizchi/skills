@@ -143,6 +143,10 @@ The weekly guide includes bundled performance and security review instructions.
 
 ### AI / VLM
 
+| Skill | Install path | Description |
+| --- | --- | --- |
+| [ai-models](ai-models/) | `ai-models` | Choose a model for daily work, writing, cost-sensitive tasks, and media. Includes measured Jev image results. |
+
 The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) distributes and maintains its own skill.
 
 ### Formal Methods
