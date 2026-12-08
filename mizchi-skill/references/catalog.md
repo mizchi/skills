@@ -75,7 +75,7 @@ asks for that skill or its job by name.
 
 | Skill | Use for |
 | --- | --- |
-| `ai-models` | Choose a model for daily work, writing, cost-sensitive tasks, and media. Includes measured Jev image results. |
+| `ai-models` | Choose models and services for daily work, writing, cost-sensitive tasks, media, and game assets. Includes measured Jev image results. |
 
 ### Formal Methods
 
