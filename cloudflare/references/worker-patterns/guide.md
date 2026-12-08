@@ -4,6 +4,9 @@ Keep the Worker entry, routes, data model, and deployment config in the app.
 Use Cloudflare bindings directly. The two optional helpers below handle public
 HTML revalidation and a versioned Durable Object value.
 
+For an existing Void app, check its [side-effect contracts](../void/references/effect-contracts.md)
+before moving traffic and persistent data to a native Worker.
+
 ## Routing and contracts
 
 Register routes in the language's HTTP router. Decode and validate requests

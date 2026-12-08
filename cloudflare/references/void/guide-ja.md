@@ -14,6 +14,7 @@
 | CLI、型生成 | `reference/cli/setup.md` |
 | ページ、動的ルート、loader | `guide/pages-routing/overview.md`、`guide/pages-routing/loaders.md` |
 | SSR、ISR、キャッシュの挙動 | `guide/ssr.md`、`guide/edge/revalidation.md` · [実装解説](references/ssr-isr.md) |
+| 既存データ・クライアント・デプロイ運用を保ったまま差し替える | [副作用と互換性の規約](references/effect-contracts.md) |
 | フォーム、action、エラー | `guide/pages-routing/actions-and-forms.md` |
 | 共通レイアウト、ページタイトル | `guide/pages-routing/layouts.md`、`guide/pages-routing/head.md` |
 | DB、マイグレーション | `guide/database.md`、`guide/database/d1.md`、`reference/cli/database.md` |
