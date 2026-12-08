@@ -25,6 +25,7 @@ contract. Keep input validation at runtime for callers outside the type system.
 - **Rust:** export `#[event(fetch)]` with `worker`. Use Axum if the routing
   or middleware needs it. `utoipa-axum::OpenApiRouter` can produce OpenAPI
   from the same route registration.
+  [Rust build and local development](../rust-worker/guide.md) ·
   [Rust routes](assets/smoke/rust/src/lib.rs) ·
   [Cloudflare Rust guide](https://developers.cloudflare.com/workers/languages/rust/) ·
   [utoipa-axum](https://docs.rs/utoipa-axum/latest/utoipa_axum/)
