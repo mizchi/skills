@@ -40,6 +40,7 @@ asks for that skill or its job by name.
 | Skill | Use for |
 | --- | --- |
 | `database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
+| `data-science` | Build private analytics lakes, ingest access-log data into Iceberg, and analyze hostname traffic with Cloudflare R2 and Basin SQL. |
 
 ### Languages
 
