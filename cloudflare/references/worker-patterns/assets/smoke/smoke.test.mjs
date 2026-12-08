@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { get } from 'node:http';
 import { test } from 'node:test';
@@ -118,3 +119,83 @@ test('SQLite Durable Object migrates old state and serializes concurrent writes'
   assert.equal((await state('value?increment=-1')).status, 400);
   assert.deepEqual(await (await state('value')).json(), { count: 11, label: 'counter' });
 });
+
+async function applyDrizzleMigration(db, file) {
+  const sql = await readFile(new URL(`./drizzle/${file}`, import.meta.url), 'utf8');
+  const statements = sql.split('--> statement-breakpoint').map(statement => statement.trim()).filter(Boolean);
+  await db.batch(statements.map(statement => db.prepare(statement)));
+}
+
+for (const language of Object.keys(native)) {
+  test(`${language}: Better Auth session, D1 ownership and schema upgrade`, async t => {
+    const origin = 'https://fixture.example.test';
+    const database = { type: 'd1', id: 'auth-db' };
+    const mf = new Miniflare({
+      workers: [
+        await worker({
+          name: 'auth-front',
+          compatibilityFlags: ['nodejs_compat'],
+          env: {
+            APP: { type: 'worker', worker: 'app' },
+            DB: database,
+            AUTH_ORIGIN: { type: 'text', value: origin },
+            BETTER_AUTH_SECRET: { type: 'text', value: randomBytes(32).toString('hex') },
+          },
+        }, 'auth-worker.mjs', [['auth-worker.mjs', './.generated/auth-worker.mjs']]),
+        await worker({ name: 'app', env: { DB: database } }, ...native[language]),
+      ],
+    });
+    t.after(() => mf.dispose());
+    const db = await mf.getD1Database('DB', 'auth-front');
+    await applyDrizzleMigration(db, '0000_auth_and_counter.sql');
+    const request = (path, init) => mf.dispatchFetch(new URL(path, origin), init);
+    const counter = '/api/private/counter';
+    assert.equal((await request(counter, { headers: { 'X-Verified-User-Id': 'forged' } })).status, 401);
+    assert.equal((await (await mf.getWorker('app')).fetch(new URL(counter, origin))).status, 401);
+
+    function authPost(path, body, headers = {}) {
+      return request(`/api/auth/${path}`, {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+      });
+    }
+
+    async function signIn(name) {
+      const credentials = { email: `${name.toLowerCase()}@example.test`, password: 'test-only-password-A8!' };
+      const signup = await authPost('sign-up/email', { name, ...credentials });
+      assert.equal(signup.status, 200);
+      const login = await authPost('sign-in/email', credentials);
+      assert.equal(login.status, 200);
+      assert.equal(login.headers.get('Cache-Control'), 'private, no-store');
+      const cookie = login.headers.getSetCookie().find(value => value.includes('better-auth.session_token='));
+      assert.ok(cookie);
+      assert.match(cookie, /;\s*HttpOnly/i);
+      assert.match(cookie, /;\s*Secure/i);
+      return { id: (await login.json()).user.id, Cookie: cookie.split(';')[0] };
+    }
+
+    const alice = await signIn('Alice');
+    const bob = await signIn('Bob');
+    const write = (Cookie, Origin) => request(counter, { method: 'POST', headers: { Cookie, Origin } });
+    assert.equal((await write(alice.Cookie, 'https://other.example.test')).status, 403);
+    assert.equal((await request(counter, { method: 'POST', headers: { Cookie: alice.Cookie } })).status, 403);
+    const incremented = await write(alice.Cookie, origin);
+    assert.equal(incremented.status, 200);
+    assert.equal(incremented.headers.get('Cache-Control'), 'private, no-store');
+    assert.deepEqual(await incremented.json(), { value: 1 });
+    const forged = await request(counter, { headers: { Cookie: bob.Cookie, 'X-Verified-User-Id': alice.id } });
+    assert.deepEqual(await forged.json(), { value: 0 });
+
+    await applyDrizzleMigration(db, '0001_add_counter_label.sql');
+    const existing = await db.prepare('SELECT value, label FROM private_counter WHERE owner_id = ?')
+      .bind(alice.id).first();
+    assert.deepEqual(existing, { value: 1, label: 'counter' });
+    assert.deepEqual(await (await write(bob.Cookie, origin)).json(), { value: 1 });
+
+    const revoked = await authPost('sign-out', {}, { Cookie: alice.Cookie });
+    assert.equal(revoked.status, 200);
+    assert.equal((await request(counter, { headers: { Cookie: alice.Cookie } })).status, 401);
+    assert.deepEqual(await (await request(counter, { headers: { Cookie: bob.Cookie } })).json(), { value: 1 });
+  });
+}

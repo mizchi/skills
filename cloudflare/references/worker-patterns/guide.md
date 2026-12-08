@@ -33,6 +33,29 @@ types. `just check-contract` checks the sample and its type errors.
 [Shared OpenAPI contract](assets/smoke/counter.openapi.json) ·
 [Typed client](assets/smoke/client.typecheck.ts)
 
+## CSR and browser helpers
+
+Void supports an independent SPA calling its API through `fetch` from
+`void/client`. Its generated types cover paths, methods, parameters, request
+bodies and responses. Void Pages adds client navigation and prefetch through
+`Link`, and action submission, pending state and field errors through
+`Form` and `useForm`. Those helpers speak the Pages loader/action protocol.
+[Void typed fetch](https://void.cloud/guide/typed-fetch) ·
+[Pages navigation](https://void.cloud/guide/pages-routing/overview) ·
+[Pages forms](https://void.cloud/guide/pages-routing/actions-and-forms)
+
+For a MoonBit or Rust API, let the SPA's router own the browser URLs. Use
+the OpenAPI client for API calls and the browser framework for navigation,
+prefetch and form state. With Cloudflare Static Assets, configure
+`worker.assets.notFoundHandling: 'single-page-application'` to serve the
+SPA shell on deep links and `worker.assets.runWorkerFirst: ['/api/*']`
+to keep API paths on the Worker. Build the frontend assets through the
+Vite integration and serve the app and its cookie-backed API on the same
+origin.
+[Cloudflare SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/) ·
+[cf asset configuration](../deploy/references/cf/configuration.md) ·
+[Browser sign-in](drizzle-auth.md#browser-sign-in)
+
 ## D1 migrations and bindings
 
 Declare the binding in `cloudflare.config.ts`. The MoonBit entry casts the
@@ -71,6 +94,12 @@ on the first run and returned an empty list thereafter.
 pnpm exec cf d1 migrations list "$D1_ID" --local --dir ./migrations --persist-to .cloudflare/state
 pnpm exec cf d1 migrations apply "$D1_ID" --local --dir ./migrations --persist-to .cloudflare/state
 ```
+
+For a Drizzle-owned schema, generate SQL with Drizzle Kit and pass its output
+directory to cf. MoonBit and Rust query the resulting D1 schema with bound
+parameters. The example upgrades a populated table and checks existing data
+and the new column default.
+[Drizzle and Better Auth example](drizzle-auth.md)
 
 ## Durable Objects
 
@@ -138,11 +167,12 @@ through a trusted binding for use by either language.
 [Access JWT validation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) ·
 [Access application setup](../access-app-setup/guide.md)
 
-For end-user sign-in, use an auth provider or service such as Better Auth.
-Apply the service's SQL with the D1 migration owner, and check session and
-resource ownership in protected handlers. Keep private responses and mutation
-requests outside shared HTML caching. KV, R2 and Queue operations can use
-the standard bindings configured in cf and the language SDKs.
+The Better Auth example handles end-user sign-in on a same-origin Worker,
+verifies the D1 session, and forwards the verified identity over a Service
+Binding. Both native handlers use that identity to scope their D1 queries.
+Keep private responses and mutation requests outside shared HTML caching.
+KV, R2 and Queue operations can use the standard bindings configured in cf.
+[Better Auth and Service Bindings](drizzle-auth.md) ·
 [workers-rs](https://github.com/cloudflare/workers-rs) ·
 [cloudflare-mbt](https://github.com/mizchi/cloudflare-mbt) ·
 [Cloudflare binding reference](../deploy/guide.md)
@@ -170,6 +200,7 @@ purge, cookie/query bypass, and named object fetch from both runtimes.
 The object test upgrades a version-0 value, then checks six concurrent writes
 and a failed transition. Both language entrypoints also passed a separate
 `cf build` check and returned the updated D1 value from those Build Output
-artifacts in local workerd. Authentication providers, remote deployment and
-multi-colo cache behavior are outside these checks.
+artifacts in local workerd. For each language, the auth test checks sign-in,
+cookie flags, same-origin writes, owner isolation, a populated D1 upgrade and
+session revocation. The smoke test uses local workerd.
 [Smoke test](assets/smoke/smoke.test.mjs)

@@ -17,7 +17,7 @@
 | フォーム、action、エラー | `guide/pages-routing/actions-and-forms.md` |
 | 共通レイアウト、ページタイトル | `guide/pages-routing/layouts.md`、`guide/pages-routing/head.md` |
 | DB、マイグレーション | `guide/database.md`、`guide/database/d1.md`、`reference/cli/database.md` |
-| 型付き API クライアント | `guide/typed-fetch.md` |
+| 型付き API クライアント、独自 SPA、Pages のクライアント遷移 | `guide/typed-fetch.md`、`guide/pages-routing/overview.md` · [Cloudflare での CSR](../worker-patterns/guide.md#csr-and-browser-helpers) |
 | 公開 | `guide/deployment.md`、`reference/cli/deploy.md` |
 
 CLI はプロジェクト内の `pnpm exec void` / `pnpm exec vp` を使う。`void` と `@void/react` のバージョンを揃え、既存の作業差分を保つ。

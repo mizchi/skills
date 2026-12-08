@@ -1,6 +1,6 @@
 worker_build := env_var_or_default("WORKER_BUILD", "worker-build")
 
-test: check-contract build-moonbit build-rust
+test: check-contract build-moonbit build-rust build-auth
     node --test smoke.test.mjs
 
 check-contract:
@@ -12,3 +12,7 @@ build-moonbit:
 
 build-rust:
     "{{worker_build}}" --release --no-opt rust -- --locked
+
+build-auth:
+    pnpm exec tsc --noEmit --strict --skipLibCheck --module ESNext --moduleResolution Bundler --lib ES2024,DOM auth/worker.ts auth/schema-config.ts drizzle.config.ts
+    pnpm exec esbuild auth/worker.ts --bundle --format=esm --platform=neutral --conditions=workerd,worker --main-fields=module,main '--external:node:*' --outfile=.generated/auth-worker.mjs

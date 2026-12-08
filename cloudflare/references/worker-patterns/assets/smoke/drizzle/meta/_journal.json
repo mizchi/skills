@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796702967310,
+      "tag": "0000_auth_and_counter",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796703016410,
+      "tag": "0001_add_counter_label",
+      "breakpoints": true
+    }
+  ]
+}

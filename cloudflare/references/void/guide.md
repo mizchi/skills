@@ -25,7 +25,7 @@ Void ships Markdown docs in `node_modules/void/docs/`. Start with `guide/quickst
 | Forms, named actions, failures | `guide/pages-routing/actions-and-forms.md` |
 | Layouts, titles, language | `guide/pages-routing/layouts.md`, `guide/pages-routing/head.md` |
 | Schema, migrations, local state | `guide/database.md`, `guide/database/d1.md`, `reference/cli/database.md` |
-| Typed API client | `guide/typed-fetch.md` |
+| Typed API client, independent SPA, Pages navigation | `guide/typed-fetch.md`, `guide/pages-routing/overview.md` · [Cloudflare CSR patterns](../worker-patterns/guide.md#csr-and-browser-helpers) |
 | Cloudflare / platform deployment | `guide/deployment.md`, `reference/cli/deploy.md` |
 
 Use the project's local CLI through `pnpm exec`. Keep the `void` CLI/runtime and adapter versions aligned. Keep unrelated worktree changes intact.

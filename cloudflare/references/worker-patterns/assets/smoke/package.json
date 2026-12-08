@@ -5,6 +5,11 @@
   "packageManager": "pnpm@12.25.1",
   "engines": { "node": "^24.22.0 || >=26.12.0" },
   "devDependencies": {
+    "auth": "1.7.29",
+    "better-auth": "1.7.29",
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "esbuild": "0.28.2",
     "miniflare": "5.20261127.1-beta",
     "openapi-fetch": "0.17.0",
     "openapi-typescript": "7.13.0",

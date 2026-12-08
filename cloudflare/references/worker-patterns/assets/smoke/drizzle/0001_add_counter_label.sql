@@ -1,0 +1,1 @@
+ALTER TABLE `private_counter` ADD `label` text DEFAULT 'counter' NOT NULL;
