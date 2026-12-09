@@ -110,7 +110,7 @@ The weekly guide includes bundled performance and security review instructions.
 | Skill | Install path | Description |
 | --- | --- | --- |
 | [database](database/) | `database` | SQL catalog lint, SQLite/D1 query plans and index coverage, N+1 review, and SQL injection screening. |
-| [data-science](data-science/) | `data-science` | Build private analytics lakes, ingest access-log data into Iceberg, and analyze hostname traffic with Cloudflare R2 and Basin SQL. |
+| [data-science](data-science/) | `data-science` | Design analytics schemas, evolve Iceberg tables, and analyze hostname traffic with Cloudflare R2 and Basin SQL. |
 
 ### Languages
 

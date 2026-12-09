@@ -1,11 +1,15 @@
 ---
 name: data-science
-description: Use when building a private analytics lake, importing and backfilling access-log data into Iceberg, or validating access-traffic statistics with Cloudflare Analytics, R2, Basin Catalog, Basin SQL, and PyIceberg.
+description: Use when designing analytics schemas, evolving Iceberg tables, building a private data lake, or validating access-log imports and traffic statistics with Cloudflare Analytics, R2, Basin Catalog, Basin SQL, and PyIceberg.
 ---
 
 # Data science
 
 Start from the question the data must answer. Write down the population, source, time window, timezone, and grain before choosing a table or query. For HTTP traffic, distinguish requests seen at the edge from requests that reached the application.
+
+## Schema design
+
+Read the [analytics schema guide](references/analytics-schema.md) when defining a dataset, adding a grain, or changing a published table. It covers table boundaries, measurement semantics, and compatibility checks for historical data.
 
 ## Data and ingestion
 
