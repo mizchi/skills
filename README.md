@@ -90,7 +90,8 @@ The weekly guide includes bundled performance and security review instructions.
 | --- | --- | --- |
 | [moonbit](moonbit/) | `moonbit` | Write and upgrade MoonBit code, test Wasm and native targets, and bind JavaScript APIs with `extern "js"`. |
 | [gleam-practice](gleam/) | `gleam` | Build and review Gleam projects on the Erlang target (Wisp + Mist, OTP, just, CI). |
-| [ocaml](ocaml/) | `ocaml` | Develop and test OCaml and OxCaml with opam, Dune, Cram, QCheck, Eio, and Wasm_of_ocaml. |
+| [ocaml](ocaml/) | `ocaml` | Develop and test OCaml with opam, Dune, Cram, QCheck, Eio, and Wasm_of_ocaml. |
+| [oxcaml](oxcaml/) | `oxcaml` | Use OxCaml modes, unboxed layouts, allocation checks, SIMD, probes, and domain-safe sharing. |
 | [lean](lean/) | `lean` | Develop Lean 4 proofs and libraries, maintain Elan and Lake pins, and audit theorem dependencies. |
 | [rust](rust/) | `rust` | Maintain Cargo workspaces, pin toolchains, and run checks and crate benchmarks. |
 | [python](python/) | `python` | Maintain Python CLI helpers and test their output and exit behavior. |

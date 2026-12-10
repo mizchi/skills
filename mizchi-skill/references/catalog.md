@@ -47,7 +47,8 @@ asks for that skill or its job by name.
 | --- | --- |
 | `moonbit` | Write and upgrade MoonBit code, test Wasm and native targets, and bind JavaScript APIs with `extern "js"`. |
 | `gleam-practice` | Build and review Gleam projects on the Erlang target (Wisp + Mist, OTP, just, CI). |
-| `ocaml` | Develop and test OCaml and OxCaml with opam, Dune, Cram, QCheck, Eio, and Wasm_of_ocaml. |
+| `ocaml` | Develop and test OCaml with opam, Dune, Cram, QCheck, Eio, and Wasm_of_ocaml. |
+| `oxcaml` | Use OxCaml modes, unboxed layouts, allocation checks, SIMD, probes, and domain-safe sharing. |
 | `lean` | Develop Lean 4 proofs and libraries, maintain Elan and Lake pins, and audit theorem dependencies. |
 | `rust` | Maintain Cargo workspaces, pin toolchains, and run checks and crate benchmarks. |
 | `python` | Maintain Python CLI helpers and test their output and exit behavior. |

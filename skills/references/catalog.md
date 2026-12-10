@@ -56,11 +56,12 @@ The "Install" column may also be:
 | T1 | gleam-practice | `mizchi/skills/gleam` | Building or reviewing Gleam projects on the Erlang target (Wisp + Mist, OTP) |
 
 ### OCaml and OxCaml
-**Signals**: `dune-project`, `*.opam`, OxCaml compiler switches
+**OCaml signals**: `dune-project`, `*.opam`. **OxCaml signals**: an OxCaml compiler pin, mode annotations, unboxed layouts, or native allocation checks.
 
 | T | Skill | Install | Use when |
 |---|---|---|---|
-| T1 | ocaml | `mizchi/skills/ocaml` | Maintain OCaml/OxCaml toolchains and tests, port shared code to Wasm, or validate locality and Domain parallelism |
+| T1 | ocaml | `mizchi/skills/ocaml` | Maintain OCaml toolchains and tests, build a CLI or Eio application, or port shared code to Wasm |
+| T1 | oxcaml | `mizchi/skills/oxcaml` | Use OxCaml modes, unboxed layouts, `zero_alloc`, SIMD, probes, or domain-safe sharing |
 
 ### Lean, Rust, and Python
 
