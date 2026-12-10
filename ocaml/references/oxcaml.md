@@ -12,6 +12,8 @@ Use [Data layouts and iteration](oxcaml_layouts.md) for packed arrays,
 abstract kinds, block indices, labeled unboxed tuples, and comprehensions.
 Use [Compiler checks and module composition](oxcaml_extensions.md) for
 allocation contracts, tracing, polymorphic callbacks, and module interfaces.
+Use [Measured optimization practices](oxcaml_performance.md) to compare
+allocation, generated code, and latency on a real hot path.
 
 ## Check a heap allocation budget with `zero_alloc`
 
