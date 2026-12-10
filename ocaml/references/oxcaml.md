@@ -144,6 +144,30 @@ and check that their element kinds also cross the required modes.
   [parallel benchmark example](https://github.com/mizchi/play-oxcaml/blob/687efe34d601faabc13d638f046a8335964a6b46/docs/performance.md)
   uses portable workers and compares serial and parallel results.
 
+### Share the completed result of expensive work
+
+- Reserve one producer per key when several domains would repeat an
+  expensive computation. An `Atomic` registry can hold the reservation and
+  publish the completed value. Do the work outside synchronization. Wake
+  waiters when the producer fails and keep an incomplete result out of the
+  cache. A Capsule is useful when the registry needs compound updates to
+  mutable state under one lock.
+- Share an immutable snapshot and restore mutable state per worker. Define
+  the checkpoint and dependency identity before reusing results. Charge
+  cache hits to the caller's existing budgets, bound retained inputs and
+  snapshots, and retry fresh if validation, restore, or the resumed check
+  fails. Measure shared imports alongside cheap, independent, and
+  single-file controls.
+- In agda-oxcide, the checkpoint is the checked closure of a leading import
+  in a fresh environment. Each consumer resolves the imported paths again,
+  checks their bytes, and charges the recorded kernel steps. Its bounded
+  `Marshal` image stays in the process and is decoded into a private arena.
+  A serial run with a cumulative budget keeps fresh checks.
+  At eight jobs and 32 roots with a common import, the trial measured
+  41.00 ms with Capsule and 41.07 ms with Atomic. The production Atomic
+  version reduced median CLI time from 86.94 ms to 41.69 ms.
+  [Registry trial](https://github.com/ubugeeei-prod/agda-oxcide/blob/main/.x/bench/history/2026_12_11_checked_import_sharing/README.md) · [Production design](https://github.com/ubugeeei-prod/agda-oxcide/blob/main/.x/decisions/0216_parallel_checked_imports.md) · [Release benchmarks](https://github.com/ubugeeei-prod/agda-oxcide/blob/main/.x/bench/history/2026_12_11_parallel_checked_imports/README.md)
+
 ## Prove SIMD code generation on the target
 
 Keep a scalar oracle. Benchmark the full workload before choosing between
