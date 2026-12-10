@@ -133,6 +133,13 @@ and check that their element kinds also cross the required modes.
   [`Parallel.map_with`](https://github.com/ubugeeei-prod/agda-oxcide/blob/main/lib/parallel/parallel.mli)
   fits that repository's dependency budget.
   [Parallelism tutorial](https://oxcaml.org/documentation/tutorials/intro-to-parallelism-part-1/) · [Capsules](https://oxcaml.org/documentation/parallelism/capsules/)
+- Compare lock granularity on a real caller and on cheap tasks that expose
+  coordination overhead. In the agda-oxcide trial, a batched Capsule lock
+  saved 0.61 ms checking eight roots with shared imports at eight workers,
+  and added 18.47 ms to 48 short maps at four workers. Keep disjoint result
+  slots and worker-owned state when they already express the ownership.
+  The preview used `Capsule.Blocking_sync.Mutex`, deprecated in favor of
+  Await. [Scheduler trial](https://github.com/ubugeeei-prod/agda-oxcide/blob/main/.x/bench/history/2026_12_11_capsule_scheduler/README.md) · [Await](https://github.com/janestreet/await)
 - For a small independent reduction, the
   [parallel benchmark example](https://github.com/mizchi/play-oxcaml/blob/687efe34d601faabc13d638f046a8335964a6b46/docs/performance.md)
   uses portable workers and compares serial and parallel results.
