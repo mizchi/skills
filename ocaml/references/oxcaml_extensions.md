@@ -127,3 +127,90 @@ trailing unit argument. Check type sharing, initialization effects, and
 both the structure and its signature. The syntax failed on stock OCaml
 5.5.2 in the same environment. For a shared codebase, use an explicit
 functor application and expose the derived value in the signature.
+
+## Pass one handler to requests with different result types
+
+Quantify the callback argument where the callee needs to invoke it at
+more than one type. This works with a GADT request whose result type is
+determined by its constructor. agda-oxcide uses a rank-2 record field
+with the same quantification for its long-lived I/O capability.
+An explicit parameter can be passed directly for a one-off call.
+[Polymorphic parameters](https://oxcaml.org/documentation/miscellaneous-extensions/polymorphic-parameters/) · [CLI I/O capability](https://github.com/ubugeeei-prod/agda-oxcide/blob/main/agda-oxcide/bin/cli_io.mli)
+
+```ocaml
+type _ request = Name : string request | Limit : int request
+
+let summarize (read : 'a. 'a request -> 'a) =
+  (read Name, read Limit)
+
+let read : type a. a request -> a = function
+  | Name -> "input.agda"
+  | Limit -> 4096
+
+let () = assert (summarize read = ("input.agda", 4096))
+```
+
+Removing the annotation on `summarize`'s parameter makes the first call
+fix the inferred argument type to `string request`. The second call then
+fails. Keep the annotation visible at higher-order boundaries too. An
+ordinary polymorphic `apply` cannot abstract over the rank-2 argument.
+
+## Preserve equality when exposing a narrower module view
+
+`S with M` strengthens `S` using types rooted at `M`. It can expose
+a smaller interface while keeping its abstract types compatible with
+the original module. Use it when that identity is part of the contract.
+For interoperable source, spell out the needed `with type` equalities.
+[Module strengthening](https://oxcaml.org/documentation/miscellaneous-extensions/module-strengthening/)
+
+```ocaml
+module type Source = sig
+  type t
+  val bytes : t -> string
+end
+
+module Owned : sig
+  include Source
+  val of_string : string -> t
+end = struct
+  type t = string
+  let bytes t = t
+  let of_string t = t
+end
+
+module View : Source with Owned = Owned
+
+let () = assert (View.bytes (Owned.of_string "source") = "source")
+```
+
+Changing the view's signature to bare `Source` hides the equality and
+rejects the call. The syntax establishes type identity. Any build-time
+performance claim needs a separate build measurement.
+
+## Attach diagnostics to the constraint that rejects the value
+
+`[@error_message]` augments a failing type or kind constraint. Put it
+at the constraint the compiler checks, such as the edge of generated
+code. Check the failing program and expected text together. This example
+must fail with `Use a boxed request payload`.
+[Custom error messages](https://oxcaml.org/documentation/miscellaneous-extensions/custom-error-messages/)
+
+```ocaml
+let payload = #(1, 2)
+let expected =
+  Some (payload : ((_ : value)[@error_message "Use a boxed request payload"]))
+```
+
+On the pin, calling a function whose internal constraint carries
+the attribute still fails for an incompatible argument, but the
+same custom message need not appear at the call site. Keep the
+underlying type or kind diagnostic testable. Use typed error values for
+expected input failures at runtime.
+
+## Check whether an example requires a preprocessor
+
+The template guide's `let%template` examples require `ppx_template`.
+The project's pinned compiler alone rejects the extension. Follow the
+workspace dependency policy. A concrete signature or implementation
+can be enough when a hot path uses one layout or mode.
+[Templates](https://oxcaml.org/documentation/templates/intro/)

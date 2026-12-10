@@ -8,9 +8,10 @@ and sharing. Kinds describe representation and other type properties that
 affect mode crossing. Keep these guarantees visible in public signatures.
 [Documentation](https://oxcaml.org/documentation/) · [Modes](https://oxcaml.org/documentation/modes/intro/) · [Kinds](https://oxcaml.org/documentation/kinds/intro/)
 
-For runnable examples of cross-module allocation contracts, native tracing,
-and deriving operations with `include functor`, read
-[Compiler checks and module composition](oxcaml_extensions.md).
+Use [Data layouts and iteration](oxcaml_layouts.md) for packed arrays,
+abstract kinds, block indices, labeled unboxed tuples, and comprehensions.
+Use [Compiler checks and module composition](oxcaml_extensions.md) for
+allocation contracts, tracing, polymorphic callbacks, and module interfaces.
 
 ## Check a heap allocation budget with `zero_alloc`
 
