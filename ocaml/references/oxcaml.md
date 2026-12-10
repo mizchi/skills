@@ -8,6 +8,10 @@ and sharing. Kinds describe representation and other type properties that
 affect mode crossing. Keep these guarantees visible in public signatures.
 [Documentation](https://oxcaml.org/documentation/) · [Modes](https://oxcaml.org/documentation/modes/intro/) · [Kinds](https://oxcaml.org/documentation/kinds/intro/)
 
+For runnable examples of cross-module allocation contracts, native tracing,
+and deriving operations with `include functor`, read
+[Compiler checks and module composition](oxcaml_extensions.md).
+
 ## Check a heap allocation budget with `zero_alloc`
 
 - Place `let[@zero_alloc]` on the native function and publish
