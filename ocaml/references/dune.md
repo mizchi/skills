@@ -180,6 +180,50 @@ the full suite as well as the isolated slow suite.
 [Rule generation](https://dune.readthedocs.io/en/stable/howto/rule-generation.html) ·
 [Concurrent actions](https://dune.readthedocs.io/en/stable/reference/actions/concurrent.html)
 
+## Put source audits under `@lint`
+
+Attach a checker for each module of one library through the library's `lint`
+field. Dune supplies `%{input-file}` and runs the action from the build context
+root. The checker reads that file and uses its exit status to report success
+or failure.
+
+```dune
+(library
+ (name sample)
+ (lint (action (run %{exe:../tools/check_source.exe} %{input-file}))))
+```
+
+For a workspace policy that selects files across libraries, such as an AST
+audit of production I/O, attach a custom rule to the same alias. This example
+lives in the root `dune` file. The checker executable and both source paths
+participate in the rule's dependency graph.
+
+```dune
+(rule
+ (alias lint)
+ (deps (:sources lib/sample.ml lib/sample.mli) (sandbox always))
+ (action (run %{exe:tools/check_source.exe} %{sources})))
+```
+
+Generate one rule per directory when the checker can audit those files
+independently. This groups implementations with interfaces and limits process
+startup overhead. A policy that needs cross-file information must include the
+whole relevant input set in its rule. Pass the declared source list to the
+checker and run it in the sandbox. If the checker changes, its executable
+dependency invalidates the previous results. Keep workspace introspection that
+invokes Dune itself in the outer task wrapper, where it can run before the
+build holds the workspace lock.
+
+Run `dune build @lint` directly for a focused audit. Request `@lint` alongside
+tests in the usual verification build, and use `dune build --force @lint` for
+a full audit replay. Verify the granularity with a trace of a warm run, an
+edit to an interface, and an added production source. An excluded test-only
+file should leave the audit rules reusable.
+[Lint alias](https://dune.readthedocs.io/en/stable/reference/aliases/lint.html) ·
+[Library lint field](https://dune.readthedocs.io/en/stable/reference/dune/library.html#lint) ·
+[Rule dependencies](https://dune.readthedocs.io/en/stable/reference/dune/rule.html) ·
+[Sandboxing](https://dune.readthedocs.io/en/stable/concepts/sandboxing.html)
+
 ## Verified project examples
 
 agda-oxcide uses a sandboxed conformance test with Dune-tracked fixture roots
@@ -196,3 +240,10 @@ colocated Agda specifications. A sandboxed diagnostic diff checks an expected
 rejection. The recorded Dune trace had zero CLI processes on the unchanged run
 and three on the forced run, including the rejection.
 [Rule generation and rejection test](https://github.com/ubugeeei-prod/agda-oxcide/blob/a58372f/.x/decisions/0345_generate_agx_specification_checks_with_dune.md)
+
+The project's production I/O policy uses a generated `@lint` rule per source
+directory. Dune tracked 133 source and interface files across 40 audit actions.
+The warm trace ran zero audit actions. Editing one interface in a two-directory
+probe reran just that directory, adding a test-only file reran none, and adding
+a directory with a forbidden I/O call generated a rule and failed the alias.
+[Incremental I/O audit and trace results](https://github.com/ubugeeei-prod/agda-oxcide/blob/3e3853e/.x/decisions/0352_incremental_io_boundary_lint.md)
