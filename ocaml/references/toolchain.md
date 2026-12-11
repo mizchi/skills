@@ -20,6 +20,6 @@ opam exec --switch=. -- dune build @fmt
 
 ## Build reuse and coverage
 
-Use a stable profile and build directory for incremental work. To isolate optional Wasm or server build outputs, create the parent directory first and pass an absolute `--build-dir` to Dune. Use `-j` to limit peak resource usage. For a cache experiment, hold the build path and inputs fixed, enable `--cache=enabled`, and compare executed commands between the cold and restored builds with `dune trace commands --trace-file <trace>`. Compare elapsed time separately from whether compilation was avoided. Cache data may need `--cache-storage-mode=copy` across filesystems.
+Use a stable profile and build directory for incremental work. To isolate optional Wasm or server build outputs, create the parent directory first and pass an absolute `--build-dir` to Dune. For a shared-cache experiment, hold the profile and inputs fixed, enable `--cache=enabled`, and compare the commands in a cold build and a build restored from the cache. Cache data may need `--cache-storage-mode=copy` across filesystems. [Dune layout, test action reuse, and tracing](dune.md)
 
 Add `(instrumentation (backend bisect_ppx))` to the libraries under measurement and collect fresh coverage data from `dune runtest --instrument-with bisect_ppx --force`. Use an ordinary build for timing. Inspect uncovered branches alongside Cram and integration checks. [Build and coverage reproduction](https://github.com/mizchi/play-oxcaml/blob/687efe34d601faabc13d638f046a8335964a6b46/docs/build-and-coverage.md)
