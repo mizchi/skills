@@ -86,8 +86,7 @@ directory in the forced command.
    scope.
 
    ```sh
-   printf '%s
-' '{"op":"snapshot"}' | "${OUTBOX_BIN:-outbox}" ssh team-outbox
+   printf '%s\n' '{"op":"snapshot"}' | "${OUTBOX_BIN:-outbox}" ssh team-outbox
    npm run worker -- team-outbox exe-worker-1 parser src/ -- codex
    ```
 
