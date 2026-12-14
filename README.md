@@ -151,6 +151,7 @@ The [vlmkit repository](https://github.com/mizchi/vlmkit#install-agent-skills) d
 | --- | --- | --- |
 | [otel](otel/) | `otel` | OpenTelemetry signal design, propagation and sampling, Node.js SDK initialization, and diagnosis of missing spans. |
 | [github-develop](github-develop/) | `github-develop` | Diagnose failing PR checks, tune GitHub Actions, write ast-grep lint rules, and pin upstream fixes. |
+| [agentic-dev](agentic-dev/) | `agentic-dev` | Run direct-push agent teams with verified dev-to-main batch promotion and optional outbox coordination over local files or SSH. |
 
 ### Writing
 
