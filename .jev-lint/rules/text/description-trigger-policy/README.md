@@ -28,6 +28,14 @@ times at the existing cutoff. It returned TP 8, FP 0, FN 0 and zero decision
 flips. The last three cases cover routing, automatic maintenance, and an
 unrelated build note. `baseline.json` contains the accepted 19-case run.
 
+On 2026-12-18 the same 19 cases were run three more times and accepted as the
+new baseline. The only change since the 2026-11-25 run was a link path in the
+context contract, which still invalidated the old baseline. The new run
+matches it: TP 8, FP 0, FN 0, zero decision flips, and every case on the same
+side of the 0.565 cutoff in every pass. The highest clean score rose from 0.26
+to 0.40 (`router-with-build-note.md`, the unrelated-note control), which
+narrows the margin below the cutoff.
+
 This corpus is self-authored, small and wide-margin. It does not establish
 cutoff-boundary accuracy, statistical independence from every nuisance, actual
 agent trigger rates, or full-skill equivalence. Inspect all live findings before
