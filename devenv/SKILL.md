@@ -1,6 +1,6 @@
 ---
 name: devenv
-description: Manage ghq checkouts, Git worktrees, mise or Nix environments, reproducible setup and CI, environment schemas with Varlock, or encrypted dotenv files with SOPS and age. Use for Git hooks, Claude Code and Codex hooks, agent permissions, or sandboxing.
+description: Manage ghq checkouts, Git worktrees, mise or Nix environments, reproducible setup and CI, environment schemas with Varlock, or encrypted dotenv files with SOPS and age. Use for updating installed external agent skills, Git hooks, Claude Code and Codex hooks, agent permissions, or sandboxing.
 ---
 
 # Development Environments
@@ -22,6 +22,13 @@ Read [the toolchain setup guide](references/toolchains.md) for choosing an appro
 ## Project setup and CI
 
 Keep dependency installation and verification reproducible from a fresh checkout. Reuse the project's task runner, install from its lockfile, and run the same check locally and in CI. Isolate ports and mutable service state when worktrees run concurrently. See [the project setup guide](references/project-setup.md).
+
+## Updating external agent skills
+
+1. Inventory the requested scope from both package records and live installs. Review the manifests, lockfiles, and plugin sources, then scan the skill directories that the enabled agents actually read. Include directly copied skills such as `vlmkit`, resolve symlinks to find shared copies, and account for separate copies used by other agents.
+2. Identify each installed skill's upstream, package path, installer, and ref. Follow the existing update channel. Use the latest stable release for an unpinned release install and the configured branch head for a branch install. Preserve explicit pins unless the request includes changing them. Compare the actual installed files with the candidate upstream tree, including linked workflows, references, and scripts. Report copies whose source cannot be verified as skipped.
+3. Use the existing installer where it can preserve scope, paths, and provenance. For a direct copy, stage the upstream package and retain a rollback copy before replacing it. Preserve local edits, agent links, and unrelated lock entries. If a tool shares a lockfile across scopes, check that lockfile even when updating a staging directory.
+4. Treat a skill as current once its files and referenced resources match the selected upstream package at every effective location. Reconcile each applicable lock entry with the installed revision. Use the agent or installer's listing or read-only check when available. Report the version or commit, the locations checked, which skills were already current, and any unresolved skips.
 
 ## Git hooks, agent hooks, and sandboxing
 
