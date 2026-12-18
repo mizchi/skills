@@ -618,6 +618,15 @@ When presenting a Gleam project as a reference implementation, do not leave its 
 
 When you include advanced material, explain separately whether each part is "standard Gleam style" or "complexity specific to this project".
 
+## Passing checks honestly
+
+- Make a failing check pass by fixing what it checks. Do not skip, delete or weaken a test, loosen an assertion or threshold, silence a warning or lint, or accept a regenerated snapshot to get a pass, unless the user asked for that change.
+- When expected output must change, read the diff and say why each change is correct. A snapshot that the code under test regenerated also records that code's bugs.
+- If the check still fails, stop and report which check fails, its output, and what you tried. Do not report a partial or skipped run as a pass.
+- For a new or changed test, confirm that it can fail: break the behavior once, watch the test fail, then restore it.
+
+In Gleam this includes accepting `birdie` snapshots without review and turning off `--warnings-as-errors`.
+
 ## Closure Checklist
 
 Good checkpoints for calling a cut "done":
