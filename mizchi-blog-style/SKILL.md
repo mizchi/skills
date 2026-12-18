@@ -258,9 +258,15 @@ Jev を一晩叩いたので、その感想を書きます。タイトルは超�
 ## 6. 評価ワークフロー
 
 1. **ドラフトを書く**。この skill を先に読ませない (過剰適応する)
-2. **構造を先に測る**: `python3 ../natural-writing/scripts/slopscore.py --lang ja draft.md`。
-   §1 の 5 項目が全部 ok になるまで、subagent を呼ばない。
-   段落粒度は機械的に直せるので、人間や LLM の判断を使うのが無駄
+2. **構造と表層 lint を先に測る**:
+   - `python3 ../natural-writing/scripts/slopscore.py --lang ja draft.md`
+   - `@mizchi/textlint-rule-preset-human` のワンライナー検査（インストール不要）:
+     ```sh
+     npx -y -p textlint -p @mizchi/textlint-rule-preset-human \
+       textlint --no-textlintrc --preset @mizchi/human/mizchi draft.md
+     ```
+   §1 の 5 項目と表層 lint が通るまで、subagent を呼ばない。
+   段落粒度や定型表現は機械的に直せるので、人間や LLM の判断を使うのが無駄
 3. **subagent dispatch**: 新規 subagent に §3 の採点と状況/文書テストを依頼
 4. **差分適用**: 合意できるものを修正 (1 iter で 3〜5 箇所)
 5. **再評価**: **新規** subagent で
