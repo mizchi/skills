@@ -1,12 +1,12 @@
 {
   "schema": "jev-lint-eval-1",
-  "recorded": "2026-11-25T11:16:36.128Z",
+  "recorded": "2026-12-18T20:57:51.814Z",
   "model": "jev-1.14.0",
   "suite": "text/description-trigger-policy",
   "rules": [
     {
       "id": "description-trigger-policy",
-      "draft": "9e646eebb997",
+      "draft": "4b47bf3cdd7e",
       "at": 0.565
     }
   ],
@@ -15,20 +15,29 @@
     [
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/f.md",
+        "file": "rules/text/description-trigger-policy/fixtures/m.md",
         "line": 1,
-        "endLine": 8,
+        "endLine": 11,
         "kind": "noul",
-        "value": 0.93,
+        "value": 0.06,
         "confidence": null
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/a.md",
+        "file": "rules/text/description-trigger-policy/fixtures/f.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.06,
+        "value": 0.91,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/router-with-build-note.md",
+        "line": 1,
+        "endLine": 12,
+        "kind": "noul",
+        "value": 0.24,
         "confidence": null
       },
       {
@@ -42,119 +51,11 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/g.md",
-        "line": 1,
-        "endLine": 10,
-        "kind": "noul",
-        "value": 0.04,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/b.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.78,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/k.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.05,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/p.md",
-        "line": 1,
-        "endLine": 10,
-        "kind": "noul",
-        "value": 0.09,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/c.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.06,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/m.md",
-        "line": 1,
-        "endLine": 11,
-        "kind": "noul",
-        "value": 0.06,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
         "file": "rules/text/description-trigger-policy/fixtures/l.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
         "value": 0.97,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/e.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.05,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/j.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.92,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.26,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router-maintenance.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.77,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router-with-build-note.md",
-        "line": 1,
-        "endLine": 12,
-        "kind": "noul",
-        "value": 0.18,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/d.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.91,
         "confidence": null
       },
       {
@@ -168,11 +69,11 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/i.md",
+        "file": "rules/text/description-trigger-policy/fixtures/g.md",
         "line": 1,
-        "endLine": 8,
+        "endLine": 10,
         "kind": "noul",
-        "value": 0.05,
+        "value": 0.03,
         "confidence": null
       },
       {
@@ -183,16 +84,86 @@
         "kind": "noul",
         "value": 0.02,
         "confidence": null
-      }
-    ],
-    [
+      },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/g.md",
+        "file": "rules/text/description-trigger-policy/fixtures/j.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.94,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/router.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.24,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/e.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.04,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/k.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.05,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/a.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.06,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/p.md",
         "line": 1,
         "endLine": 10,
         "kind": "noul",
-        "value": 0.03,
+        "value": 0.08,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/i.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.05,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/d.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.94,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/router-maintenance.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.77,
         "confidence": null
       },
       {
@@ -201,16 +172,27 @@
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.79,
+        "value": 0.86,
         "confidence": null
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/h.md",
+        "file": "rules/text/description-trigger-policy/fixtures/c.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.97,
+        "value": 0.06,
+        "confidence": null
+      }
+    ],
+    [
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/m.md",
+        "line": 1,
+        "endLine": 11,
+        "kind": "noul",
+        "value": 0.06,
         "confidence": null
       },
       {
@@ -224,7 +206,79 @@
       },
       {
         "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/c.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.08,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/h.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.97,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/g.md",
+        "line": 1,
+        "endLine": 10,
+        "kind": "noul",
+        "value": 0.03,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/j.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.94,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
         "file": "rules/text/description-trigger-policy/fixtures/k.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.06,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/b.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.81,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/l.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.97,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/a.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.06,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/i.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
@@ -233,7 +287,7 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/j.md",
+        "file": "rules/text/description-trigger-policy/fixtures/d.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
@@ -251,83 +305,11 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/l.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.97,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/i.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.04,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/d.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.92,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/m.md",
-        "line": 1,
-        "endLine": 11,
-        "kind": "noul",
-        "value": 0.06,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/c.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.07,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/a.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.06,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/o.md",
-        "line": 1,
-        "endLine": 3,
-        "kind": "noul",
-        "value": 0.02,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.24,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
         "file": "rules/text/description-trigger-policy/fixtures/router-maintenance.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.69,
+        "value": 0.82,
         "confidence": null
       },
       {
@@ -336,29 +318,9 @@
         "line": 1,
         "endLine": 11,
         "kind": "noul",
-        "value": 0.96,
+        "value": 0.94,
         "confidence": null
       },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/p.md",
-        "line": 1,
-        "endLine": 10,
-        "kind": "noul",
-        "value": 0.1,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router-with-build-note.md",
-        "line": 1,
-        "endLine": 12,
-        "kind": "noul",
-        "value": 0.18,
-        "confidence": null
-      }
-    ],
-    [
       {
         "rule": "description-trigger-policy",
         "file": "rules/text/description-trigger-policy/fixtures/p.md",
@@ -370,11 +332,58 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/m.md",
+        "file": "rules/text/description-trigger-policy/fixtures/o.md",
         "line": 1,
-        "endLine": 11,
+        "endLine": 3,
         "kind": "noul",
-        "value": 0.05,
+        "value": 0.03,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/router.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.19,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/router-with-build-note.md",
+        "line": 1,
+        "endLine": 12,
+        "kind": "noul",
+        "value": 0.28,
+        "confidence": null
+      }
+    ],
+    [
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/b.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.83,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/d.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.94,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/h.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.97,
         "confidence": null
       },
       {
@@ -383,16 +392,34 @@
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.06,
+        "value": 0.07,
         "confidence": null
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/b.md",
+        "file": "rules/text/description-trigger-policy/fixtures/k.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.82,
+        "value": 0.05,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/g.md",
+        "line": 1,
+        "endLine": 10,
+        "kind": "noul",
+        "value": 0.03,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/e.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.04,
         "confidence": null
       },
       {
@@ -406,11 +433,20 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/h.md",
+        "file": "rules/text/description-trigger-policy/fixtures/f.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.97,
+        "value": 0.85,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/c.md",
+        "line": 1,
+        "endLine": 8,
+        "kind": "noul",
+        "value": 0.08,
         "confidence": null
       },
       {
@@ -428,23 +464,14 @@
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.92,
+        "value": 0.93,
         "confidence": null
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router-with-build-note.md",
+        "file": "rules/text/description-trigger-policy/fixtures/m.md",
         "line": 1,
-        "endLine": 12,
-        "kind": "noul",
-        "value": 0.18,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/c.md",
-        "line": 1,
-        "endLine": 8,
+        "endLine": 11,
         "kind": "noul",
         "value": 0.06,
         "confidence": null
@@ -455,25 +482,16 @@
         "line": 1,
         "endLine": 11,
         "kind": "noul",
-        "value": 0.94,
+        "value": 0.96,
         "confidence": null
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/d.md",
+        "file": "rules/text/description-trigger-policy/fixtures/router-with-build-note.md",
         "line": 1,
-        "endLine": 8,
+        "endLine": 12,
         "kind": "noul",
-        "value": 0.92,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/router.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.17,
+        "value": 0.4,
         "confidence": null
       },
       {
@@ -487,11 +505,20 @@
       },
       {
         "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/k.md",
+        "file": "rules/text/description-trigger-policy/fixtures/router.md",
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.05,
+        "value": 0.24,
+        "confidence": null
+      },
+      {
+        "rule": "description-trigger-policy",
+        "file": "rules/text/description-trigger-policy/fixtures/p.md",
+        "line": 1,
+        "endLine": 10,
+        "kind": "noul",
+        "value": 0.07,
         "confidence": null
       },
       {
@@ -500,42 +527,15 @@
         "line": 1,
         "endLine": 8,
         "kind": "noul",
-        "value": 0.71,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/e.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.04,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/g.md",
-        "line": 1,
-        "endLine": 10,
-        "kind": "noul",
-        "value": 0.03,
-        "confidence": null
-      },
-      {
-        "rule": "description-trigger-policy",
-        "file": "rules/text/description-trigger-policy/fixtures/f.md",
-        "line": 1,
-        "endLine": 8,
-        "kind": "noul",
-        "value": 0.9,
+        "value": 0.75,
         "confidence": null
       }
     ]
   ],
   "spent": {
     "calls": 57,
-    "inputTokens": 77457,
-    "usd": 0.003253194,
-    "ms": 394
+    "inputTokens": 77571,
+    "usd": 0.0032579820000000004,
+    "ms": 656
   }
 }
