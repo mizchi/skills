@@ -1,0 +1,461 @@
+// Characterization tests for packages/vlmkit-plan/src/plan.ts.
+// Expected values were derived from the original implementation and confirmed by
+// running this file against it. Public entry points only; no network.
+import { describe, it } from "vite-plus/test";
+import assert from "node:assert/strict";
+import {
+  buildLocatorInventoryFromObservations,
+  buildPlanPrompt,
+  buildStructuredPlanPrompt,
+  createPlan,
+  createPlanWithRetry,
+  createStructuredPlan,
+  createStructuredPlanWithRetry,
+  normalizePlanMarkdown,
+  parseStructuredPlan,
+  renderStructuredPlanMarkdown,
+  resolvePlannerModelOptions,
+  structuredPlanToLocatorInventory,
+  validateStructuredPlan,
+} from "./index.ts";
+import type { PlanInput, StructuredPlan } from "./index.ts";
+
+const RICH_INPUT: PlanInput = {
+  title: "Signup",
+  request: "  Plan signup.  ",
+  seed: { path: "tests/seed.spec.ts", source: "  test('seed', () => {});  " },
+  prd: " Users sign up. ",
+  observations: [
+    {
+      title: "Signup page",
+      url: "http://x/signup",
+      roles: ['button "Sign up"'],
+      labels: ["Email"],
+      testIds: ["form"],
+      texts: ["Welcome"],
+      notes: ["n1", "n2"],
+    },
+    {},
+  ],
+  constraints: ["c1"],
+};
+
+const CONTEXT_LINES = [
+  "Seed test: tests/seed.spec.ts",
+  "```ts",
+  "test('seed', () => {});",
+  "```",
+  "",
+  "Product context / PRD:",
+  "Users sign up.",
+  "",
+  "Observed UI:",
+  "- Signup page",
+  "  - URL: http://x/signup",
+  '  - Roles: button "Sign up"',
+  "  - Labels: Email",
+  "  - Test IDs: form",
+  "  - Text: Welcome",
+  "  - Note: n1",
+  "  - Note: n2",
+  "- page",
+  "",
+  "Constraints:",
+  "- c1",
+];
+
+describe("characterization: prompts", () => {
+  it("buildPlanPrompt emits the exact Markdown planner prompt", () => {
+    const expected = [
+      "You are a Playwright Test planner.",
+      "Write a human-readable Markdown test plan that a generator can turn into Playwright tests.",
+      "Do not write test code. Verify real roles, labels, and test ids from the observations.",
+      "",
+      "Output format:",
+      "# Signup",
+      "",
+      "## Application Overview",
+      "Summarize the feature under test.",
+      "",
+      "## Test Scenarios",
+      "For each scenario, include a numbered heading, Seed, Steps, and Expected Results.",
+      "",
+      "## Generation Notes",
+      "List locator hints, deterministic VRT requirements, and data/setup caveats.",
+      "",
+      "User request:",
+      "Plan signup.",
+      "",
+      "Scope: full",
+      "- Plan comprehensive coverage when it is justified by the request.",
+      "",
+      ...CONTEXT_LINES,
+      "",
+      "Rules:",
+      "- Prefer role, label, and test id locators over CSS or XPath.",
+      "- Include `**Seed:** <seed path>` in every scenario when a seed test is provided.",
+      "- Do not invent seed tests. If no seed test is provided, omit the Seed field.",
+      "- Include enough expected results for semantic assertions; screenshots alone are not sufficient.",
+      "- If a scenario needs VRT, mention both the start state and goal state screenshots.",
+    ].join("\n");
+    assert.equal(buildPlanPrompt({ ...RICH_INPUT, scope: "full" }), expected);
+  });
+
+  it("buildStructuredPlanPrompt emits the exact JSON planner prompt", () => {
+    const expected = [
+      "You are a Playwright Test planner.",
+      "Return only JSON for this TypeScript contract:",
+      "{",
+      '  "title": string,',
+      '  "applicationOverview": string,',
+      '  "scenarios": [{',
+      '    "title": string,',
+      '    "seed"?: string,',
+      '    "steps": string[],',
+      '    "expectedResults": string[],',
+      '    "locatorHints"?: string[],',
+      '    "vrt"?: { "startState"?: string, "goalState"?: string }',
+      "  }],",
+      '  "generationNotes": string[],',
+      '  "locatorInventory"?: { "roles"?: string[], "labels"?: string[], "testIds"?: string[], "texts"?: string[] }',
+      "}",
+      "",
+      "Rules:",
+      "- Do not write Playwright code.",
+      "- Use only real observed roles, labels, and test IDs.",
+      "- Populate locatorInventory only from Observed UI entries. If no Observed UI is provided, omit locatorInventory.",
+      "- Do not invent seed tests. If no seed is provided, omit scenario.seed.",
+      "- Include semantic expected results; screenshots alone are not enough.",
+      "- If VRT is needed, set both vrt.startState and vrt.goalState.",
+      "- Plan at most two scenarios: one main flow and one high-value edge or state check.",
+      "",
+      "Scope: focused",
+      "",
+      "User request:",
+      "Plan signup.",
+      "",
+      ...CONTEXT_LINES,
+    ].join("\n");
+    assert.equal(buildStructuredPlanPrompt({ ...RICH_INPUT, scope: "focused" }), expected);
+  });
+});
+
+describe("characterization: structured rendering and parsing", () => {
+  it("renderStructuredPlanMarkdown emits the exact Markdown contract", () => {
+    const plan: StructuredPlan = {
+      title: "Signup",
+      applicationOverview: "  Account creation.  ",
+      scenarios: [
+        {
+          title: "Signup succeeds",
+          seed: "tests/seed.spec.ts",
+          steps: ["Open signup.", "Submit."],
+          expectedResults: ["Welcome is visible."],
+          vrt: { goalState: "welcome" },
+          locatorHints: ["Use the Email label."],
+        },
+        { title: "Empty form", steps: ["Submit."], expectedResults: ["Error is shown."] },
+      ],
+      generationNotes: ["Mock email."],
+      locatorInventory: { roles: ["Button: Sign up", "button 'Sign up'"], labels: [" Email ", ""] },
+    };
+    const expected = [
+      "# Signup",
+      "",
+      "## Application Overview",
+      "Account creation.",
+      "",
+      "## Test Scenarios",
+      "",
+      "### 1. Signup succeeds",
+      "",
+      "**Seed:** tests/seed.spec.ts",
+      "",
+      "**Steps**",
+      "1. Open signup.",
+      "2. Submit.",
+      "",
+      "**Expected Results**",
+      "- Welcome is visible.",
+      "",
+      "**VRT**",
+      "- Goal state: welcome",
+      "",
+      "**Locator Hints**",
+      "- Use the Email label.",
+      "",
+      "### 2. Empty form",
+      "",
+      "**Steps**",
+      "1. Submit.",
+      "",
+      "**Expected Results**",
+      "- Error is shown.",
+      "",
+      "## Generation Notes",
+      "- Mock email.",
+      "",
+      "## Locator Inventory",
+      '- Roles: button "Sign up"',
+      "- Labels: Email",
+      "",
+    ].join("\n");
+    assert.equal(renderStructuredPlanMarkdown(plan), expected);
+  });
+
+  it("parses unlabeled fences, fills an empty title, and normalizes Markdown fences", () => {
+    const body = { title: "", applicationOverview: "a", scenarios: [], generationNotes: [] };
+    assert.equal(parseStructuredPlan("```\n" + JSON.stringify(body) + "\n```", "Fallback").title, "Fallback");
+    assert.equal(normalizePlanMarkdown("# Own\nbody", "X"), "# Own\nbody\n");
+    assert.equal(normalizePlanMarkdown("```md\n# T\n```", "X"), "# T\n");
+    assert.equal(normalizePlanMarkdown("```json\n{}\n```", "X"), "# X\n\n```json\n{}\n```\n");
+  });
+});
+
+describe("characterization: locator inventory", () => {
+  it("merges observations and canonicalizes role forms, whitespace, and duplicates", () => {
+    const observations = [
+      {
+        roles: ["Button: Pay now", 'role=link[name="Help"]', "  navigation  ", "link 'Say \"hi\"'"],
+        labels: [" Email ", ""],
+      },
+      { roles: ['button "Pay now"'], labels: ["Email"], texts: ["Hi"] },
+    ];
+    assert.deepEqual(buildLocatorInventoryFromObservations(observations), {
+      roles: ['button "Pay now"', 'link "Help"', "navigation", 'link "Say \\"hi\\""'],
+      labels: ["Email"],
+      texts: ["Hi"],
+    });
+    assert.equal(buildLocatorInventoryFromObservations([]), undefined);
+    assert.equal(buildLocatorInventoryFromObservations([{ roles: [] }]), undefined);
+
+    const plan: StructuredPlan = {
+      title: "t",
+      applicationOverview: "a",
+      scenarios: [],
+      generationNotes: [],
+      locatorInventory: { roles: [] },
+    };
+    assert.deepEqual(structuredPlanToLocatorInventory(plan, [{ testIds: ["x"] }]), { testIds: ["x"] });
+    assert.equal(structuredPlanToLocatorInventory(plan), undefined);
+  });
+
+  it("validateStructuredPlan reports scope, title, seed, inventory, and leak diagnostics in order", () => {
+    const scenario = { title: "b", steps: ["a"], expectedResults: ["b"] };
+    const plan: StructuredPlan = {
+      title: " ",
+      applicationOverview: "x",
+      scenarios: [{ ...scenario, title: "", seed: "s.ts" }, scenario, scenario],
+      generationNotes: ["n"],
+    };
+    assert.deepEqual(validateStructuredPlan(plan, { scope: "focused" }), [
+      "missing title",
+      "scope focused allows at most 2 scenarios",
+      "scenario 1 missing title",
+      "scenario 1 unexpected Seed reference",
+    ]);
+    assert.deepEqual(validateStructuredPlan(plan, { scope: "full" }), [
+      "missing title",
+      "scenario 1 missing title",
+      "scenario 1 unexpected Seed reference",
+    ]);
+
+    const clean: StructuredPlan = {
+      title: "t",
+      applicationOverview: "x",
+      scenarios: [scenario],
+      generationNotes: ["n"],
+    };
+    assert.deepEqual(validateStructuredPlan({ ...clean, scenarios: [] }), ["missing scenarios"]);
+    assert.deepEqual(validateStructuredPlan({ ...clean, generationNotes: ["Fix every diagnostic."] }), [
+      "plan leaks retry diagnostics",
+    ]);
+    assert.deepEqual(validateStructuredPlan({ ...clean, locatorInventory: { texts: ["Hi"] } }, { observations: [] }), [
+      "unexpected locatorInventory without observed UI",
+    ]);
+    // Role type is case-insensitive; the accessible name is compared exactly.
+    assert.deepEqual(
+      validateStructuredPlan(
+        { ...clean, locatorInventory: { roles: ["role=BUTTON[name=Pay now]", 'BUTTON "pay now"'] } },
+        { observations: [{ roles: ['button "Pay now"'] }] },
+      ),
+      ['locatorInventory.roles contains unobserved locator: BUTTON "pay now"'],
+    );
+  });
+});
+
+describe("characterization: planner runs", () => {
+  it("createStructuredPlan concatenates structured then rendered-Markdown diagnostics", async () => {
+    const scenario = { title: "s", steps: ["a"], expectedResults: ["b"] };
+    const result = await createStructuredPlan(
+      { title: "Signup", request: "Plan signup.", seed: { path: "tests/seed.spec.ts" } },
+      undefined,
+      {
+        complete: async () => ({
+          content: JSON.stringify({
+            title: "Signup",
+            applicationOverview: "o",
+            scenarios: [scenario, scenario],
+            generationNotes: ["n"],
+          }),
+        }),
+      },
+    );
+    assert.deepEqual(result.diagnostics, [
+      "scope smoke allows at most 1 scenario",
+      "scenario 1 missing Seed reference",
+      "scenario 2 missing Seed reference",
+      "scope smoke allows at most 1 scenario",
+      "missing Seed reference",
+    ]);
+    assert.equal(result.attempts, 1);
+    assert.equal(result.costUsd, 0);
+    assert.equal(result.provider, undefined);
+    assert.equal(result.model, undefined);
+  });
+
+  it("createPlanWithRetry defaults to two attempts, sums cost, reports the last provider, and sends the exact repair prompt", async () => {
+    const input = { title: "Signup", request: "Plan signup." };
+    const prompts: string[] = [];
+    const responses = [
+      { content: "body only", costUsd: 0.5, provider: "p1", model: "m1" },
+      { content: "body only", costUsd: 0.25, provider: "p2" },
+    ];
+    const result = await createPlanWithRetry(input, undefined, {
+      complete: async (prompt) => {
+        prompts.push(prompt);
+        return responses[prompts.length - 1]!;
+      },
+    });
+
+    assert.equal(prompts.length, 2);
+    assert.equal(prompts[0], buildPlanPrompt(input));
+    assert.equal(
+      prompts[1],
+      [
+        buildPlanPrompt(input),
+        "",
+        "Previous plan diagnostics:",
+        "- missing Application Overview section",
+        "- missing Test Scenarios section",
+        "- missing numbered scenario heading",
+        "- missing Generation Notes section",
+        "",
+        "Previous plan:",
+        "```markdown",
+        "# Signup\n\nbody only",
+        "```",
+        "",
+        "Regenerate the full Markdown plan. Fix every diagnostic. Output only Markdown.",
+      ].join("\n"),
+    );
+    assert.equal(result.attempts, 2);
+    assert.equal(result.costUsd, 0.75);
+    assert.equal(result.provider, "p2");
+    assert.equal(result.model, undefined);
+    assert.equal(result.markdown, "# Signup\n\nbody only\n");
+
+    for (const [maxAttempts, calls] of [
+      [0, 1],
+      [-3, 1],
+      [2.9, 2],
+      [3, 3],
+      [Number.NaN, 2],
+      [Number.POSITIVE_INFINITY, 2],
+    ] as const) {
+      let count = 0;
+      const r = await createPlanWithRetry(
+        input,
+        undefined,
+        { complete: async () => (count++, { content: "x" }) },
+        { maxAttempts },
+      );
+      assert.equal(count, calls, `maxAttempts=${maxAttempts}`);
+      assert.equal(r.attempts, calls);
+    }
+  });
+
+  it("createStructuredPlanWithRetry turns unparsable output into a diagnostic and repairs with the raw output", async () => {
+    const input = { title: "Signup", request: "Plan signup." };
+    const prompts: string[] = [];
+    const result = await createStructuredPlanWithRetry(
+      input,
+      undefined,
+      {
+        complete: async (prompt) => {
+          prompts.push(prompt);
+          return { content: "  { not json  " };
+        },
+      },
+      { maxAttempts: 2 },
+    );
+
+    assert.equal(result.plan, null);
+    assert.equal(result.attempts, 2);
+    assert.equal(result.markdown, "# Signup\n\n{ not json\n");
+    assert.equal(result.diagnostics.length, 1);
+    assert.ok(result.diagnostics[0]!.startsWith("invalid structured plan JSON: "));
+    assert.equal(
+      prompts[1],
+      [
+        buildStructuredPlanPrompt(input),
+        "",
+        "Previous structured plan diagnostics:",
+        `- ${result.diagnostics[0]}`,
+        "",
+        "Previous structured plan output:",
+        "```",
+        "{ not json",
+        "```",
+        "",
+        "Regenerate the full structured plan. Fix every diagnostic. Output only JSON.",
+        "Do not mention previous diagnostics, validation failures, or the retry process in the returned plan.",
+      ].join("\n"),
+    );
+
+    // Valid JSON that cannot be rendered is reported the same way instead of rejecting.
+    for (const content of ["null", '{"title":"x"}']) {
+      const r = await createStructuredPlan(input, undefined, { complete: async () => ({ content }) });
+      assert.equal(r.plan, null);
+      assert.equal(r.diagnostics.length, 1);
+      assert.ok(r.diagnostics[0]!.startsWith("invalid structured plan JSON: "));
+    }
+  });
+
+  it("resolves providers from options and environment, and only consults the environment without injected deps", async () => {
+    assert.throws(() => resolvePlannerModelOptions(undefined, { VLMKIT_LLM_PROVIDER: "bogus" }), {
+      message: "Invalid VLMKIT_LLM_PROVIDER: bogus",
+    });
+    assert.deepEqual(resolvePlannerModelOptions({ provider: "gemini" }, { VLMKIT_LLM_PROVIDER: "bogus" }), {
+      provider: "gemini",
+      maxTokens: 2048,
+    });
+    assert.deepEqual(resolvePlannerModelOptions(undefined, { GOOGLE_AI_API_KEY: "k" }), {
+      provider: "gemini",
+      maxTokens: 2048,
+    });
+    assert.deepEqual(resolvePlannerModelOptions(undefined, { OPENROUTER_API_KEY: "k", GEMINI_API_KEY: "k" }), {
+      provider: "openrouter",
+      model: "openai/gpt-5-mini",
+      maxTokens: 2048,
+    });
+    assert.deepEqual(resolvePlannerModelOptions({ provider: "openrouter", maxTokens: 99 }, {}), {
+      provider: "openrouter",
+      model: "openai/gpt-5-mini",
+      maxTokens: 99,
+    });
+
+    const saved = process.env.VLMKIT_LLM_PROVIDER;
+    process.env.VLMKIT_LLM_PROVIDER = "bogus";
+    try {
+      const injected = await createPlan({ title: "T", request: "r" }, undefined, {
+        complete: async () => ({ content: "x" }),
+      });
+      assert.equal(injected.attempts, 1);
+      await assert.rejects(createPlan({ title: "T", request: "r" }), { message: "Invalid VLMKIT_LLM_PROVIDER: bogus" });
+    } finally {
+      if (saved === undefined) delete process.env.VLMKIT_LLM_PROVIDER;
+      else process.env.VLMKIT_LLM_PROVIDER = saved;
+    }
+  });
+});
