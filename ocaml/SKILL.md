@@ -21,4 +21,13 @@ For a behavior change, use the cheapest test that observes it. Use Dune Cram for
 
 Let Dune select which test actions to rerun from their declared dependencies. Give fixture-reading actions the full set of inputs, including imports, and run them against those inputs in a sandbox. For an explicit execution of the entire suite, use `dune build --force @runtest`.
 
+## Passing checks honestly
+
+- Make a failing check pass by fixing what it checks. Do not skip, delete or weaken a test, loosen an assertion or threshold, silence a warning or lint, or accept a regenerated snapshot to get a pass, unless the user asked for that change.
+- When expected output must change, read the diff and say why each change is correct. A snapshot that the code under test regenerated also records that code's bugs.
+- If the check still fails, stop and report which check fails, its output, and what you tried. Do not report a partial or skipped run as a pass.
+- For a new or changed test, confirm that it can fail: break the behavior once, watch the test fail, then restore it.
+
+In OCaml this includes `dune promote` without reading the diff, a new `[@warning "-N"]` attribute, and a disabled or shrunk QCheck property.
+
 Adapted from the [play-oxcaml playground at `687efe3`](https://github.com/mizchi/play-oxcaml/tree/687efe34d601faabc13d638f046a8335964a6b46). [日本語](SKILL-ja.md)

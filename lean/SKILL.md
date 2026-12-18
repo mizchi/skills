@@ -25,3 +25,12 @@ Build imported local libraries before checking a single edited module. For a sma
 Commit the Lake manifest when the project uses it to lock dependencies. Run `lake update` for an intentional dependency change, and inspect any resulting toolchain or manifest change. [Lake reference](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
 
 Use `formal` when choosing a verification method, defining what a model should catch, or reviewing drift against a specification. Use `zed` for Lean language-server and editor extension work.
+
+## Passing checks honestly
+
+- Make a failing check pass by fixing what it checks. Do not skip, delete or weaken a test, loosen an assertion or threshold, silence a warning or lint, or accept a regenerated snapshot to get a pass, unless the user asked for that change.
+- When expected output must change, read the diff and say why each change is correct. A snapshot that the code under test regenerated also records that code's bugs.
+- If the check still fails, stop and report which check fails, its output, and what you tried. Do not report a partial or skipped run as a pass.
+- For a new or changed test, confirm that it can fail: break the behavior once, watch the test fail, then restore it.
+
+In Lean this includes `sorry`, a new `axiom`, and a weaker theorem statement or an extra hypothesis. A proof of a weakened statement is not a proof of the original; report the gap instead.

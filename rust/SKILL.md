@@ -18,3 +18,12 @@ Read the root `Cargo.toml`, `rust-toolchain.toml`, and the repository's check ta
   ```
 
 - Put Criterion benchmarks in the owning crate's `benches/` directory and declare the target with `harness = false`. Use `cargo bench -p <crate> --bench <name> -- --test` as a smoke check. Compare measurements with the same toolchain, profile, and features.
+
+## Passing checks honestly
+
+- Make a failing check pass by fixing what it checks. Do not skip, delete or weaken a test, loosen an assertion or threshold, silence a warning or lint, or accept a regenerated snapshot to get a pass, unless the user asked for that change.
+- When expected output must change, read the diff and say why each change is correct. A snapshot that the code under test regenerated also records that code's bugs.
+- If the check still fails, stop and report which check fails, its output, and what you tried. Do not report a partial or skipped run as a pass.
+- For a new or changed test, confirm that it can fail: break the behavior once, watch the test fail, then restore it.
+
+In Rust this includes `#[ignore]`, a new `#[allow(...)]`, dropping `-D warnings` or `--locked` from the gate, and accepting `insta` snapshots without review.
