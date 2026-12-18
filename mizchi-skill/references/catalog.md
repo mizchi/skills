@@ -120,6 +120,7 @@ asks for that skill or its job by name.
 | `task-based-eval` | Measure goal achievement from fresh agents using tools, documents, interfaces or workflows; organize task definitions under `evals/<task-name>/` and improve from observable evidence. |
 | `rex` | Manage Rex sessions, tabs, and hosts, run commands in reusable panes, and use program status and keyboard shortcuts. |
 | `refactoring` | Trace the blast radius of a refactor or other code change and verify the behavior it depends on. |
+| `nano-rewrite` | Reimplement a bloated module or repository with a fresh author and frozen behavior checks, then measure size on the same scope. (explicit only) |
 | `mizchi-mode` | Opt-in careful mode: strict TDD, questions before acting on unclear instructions, and an approved plan before file changes. Pin it per repository from CLAUDE.md. (explicit only) |
 | `skills` | Choose from the curated catalog, evaluate external candidates, manage APM dependencies, audit skill descriptions, and verify publication through APM, Claude Code or the skills CLI. (explicit only) |
 | `waxa-eval` | Operating manual for the `waxa` CLI — scenario authoring, grader selection, ledger schema, the four-stage iteration pattern, convergence rules. (explicit only) |
