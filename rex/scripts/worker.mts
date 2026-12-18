@@ -29,7 +29,7 @@ function start(command: {args: string[]; path?: string; interactive?: boolean}, 
       done();
     });
   });
-  return {pid: child.pid, ended, get active() { return active; }};
+  return {pid: child.pid, ended, interactive: command.interactive, get active() { return active; }};
 }
 
 function signalGroup(pid: number, signal: NodeJS.Signals | 0): boolean {
@@ -43,6 +43,12 @@ function signalGroup(pid: number, signal: NodeJS.Signals | 0): boolean {
 }
 
 let child: ReturnType<typeof start> | undefined;
+// The foreground worker receives the PTY's resize signal. An interactive viewer runs in
+// its own process group, so it needs the signal to refresh its cached terminal dimensions.
+process.on("SIGWINCH", () => {
+  if (child?.interactive && child.active && child.pid) signalGroup(child.pid, "SIGWINCH");
+});
+
 async function stopChild() {
   if (!child) return;
   if (child.active && child.pid && signalGroup(child.pid, "SIGTERM")) {
