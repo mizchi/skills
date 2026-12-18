@@ -101,18 +101,17 @@ The helper prints the new pane ID and preserves keyboard focus. A zoomed pane is
 
 ## Live work summary
 
-Use this layout when the user wants to follow and steer an agent's work from the same Rex tab. The left pane runs Codex or Claude. The right pane shows the latest human-readable summary, its buttons, and an optional PNG. A dedicated file preview can also appear above it.
+Use this layout when the user wants to follow and steer an agent's work from the same Rex tab. The left pane runs Codex or Claude. The right pane shows the latest human-readable summary, its buttons, and any inline PNGs.
 
 ### Open the workspace
 
-From a single-pane agent tab, `rex-brief open` opens the summary on the right. Use `rex-brief review FILE` to show an image above the summary in a reusable pane. This also opens the summary if needed. Run from the agent pane or pass its full `block:` ID with `--block`.
+From a single-pane agent tab, `rex-brief open` opens the summary on the right. Run from the agent pane or pass its full `block:` ID with `--block`.
 
 ```sh
 rex-brief open
-rex-brief review ./preview.png
 ```
 
-To show an image with the live text and buttons, end the summary Markdown with a standalone image line such as `![Build workflow](/absolute/path/diagram.png)`. Use angle brackets around paths with spaces, as in `![Build workflow](</absolute/path/my diagram.png>)`. One local PNG is supported. The alt text appears as a caption and remains visible if the PNG is unavailable. Publish the summary again after changing the diagram.
+Place each image on its own Markdown line, such as `![Build workflow](/absolute/path/diagram.png)`. The PNG appears at that line, followed by its alt text as a caption. Use absolute paths when piping a live summary from stdin. Use angle brackets around paths with spaces, as in `![Build workflow](</absolute/path/my diagram.png>)`. The caption stays visible if the local PNG is unavailable.
 
 Render Mermaid to PNG first, for example with `mmdc -i diagram.mmd -o /absolute/path/diagram.png` when Mermaid CLI is installed. For a whole Markdown document with embedded diagrams, use the project's renderer to expand Mermaid fences and capture the rendered result as a PNG. [Mermaid CLI](https://github.com/mermaid-js/mermaid-cli#usage)
 
@@ -167,16 +166,25 @@ Click `作業ログ` in the summary pane to open the newest checkpoint. With tha
 
 In Rex, when the user says 「〜を見せて」 or asks for a preview, open the requested material in a side pane in the current tab unless they specify a different destination. Choose the viewer for the material.
 
-- Open an existing image, a capture of the actual application, or a rendered document with `rex-brief review FILE`. It opens a confirmation pane above the summary and replaces its contents on subsequent calls, even if the file path is unchanged.
+- For a write-up that includes screenshots, diagrams, or a transcript, run `rex-brief open FILE.md`. It reuses the right-side brief pane in document mode. PNG paths can be relative to the Markdown file, and images appear in reading order alongside the text. Click the scrollbar track or drag its thumb to jump through the document. The mouse wheel, arrow keys, and Page Up / Page Down also scroll. `rex-brief open` returns to the live summary.
+- Use `rex-preview FILE` for an image or video on its own. When the user wants an independently controlled media preview above a live summary, use `rex-brief review FILE`.
 - Render a Mermaid diagram to PNG before opening it. Use the project's renderer when the diagram is embedded in a document.
 - For text or command output, use a terminal viewer, such as `rex-preview -- less ./notes.txt` or `rex-preview -- sh -c 'git diff --color=always | less -R'`.
 
 ```sh
-rex-brief review ./review/search-empty.png
-rex-brief review-close
+rex-brief open ./review/report.md
+rex-brief close
 ```
 
-Verify that the preview is open in the intended tab, then tell the user where it is. Use `rex-brief update` to note what to look at when helpful. Leave the preview open while the user inspects it. If their decision is needed to proceed, record the pending decision and the artifact path in a checkpoint. Use a stable artifact path if you expect to reopen the image later. Record the user's decision after they give it.
+Verify that the preview is open in the intended tab, then tell the user where it is. Put any notes about the preview in the Markdown document and leave it open while the user inspects it. If their decision is needed to proceed, record the pending decision and the artifact path in a checkpoint.
+
+### Preview an explainer in Rex
+
+Use this workflow when an explanation made with `explainer` is meant to be read while working in Rex. Start with the verified Markdown from the explainer. The right pane is a reading view alongside the explainer's HTML deliverable.
+
+1. Open the verified Markdown directly if its figures are already local PNGs. If it references SVGs or interactive figures, reuse any PNG stills produced by the figure checks. Render additional stills from the verified figures as needed, then substitute their paths in a preview copy of the Markdown.
+2. Keep each image reference on its own line where the surrounding text discusses it. Resolve relative paths from the Markdown file you will open.
+3. Run `rex-brief open ./preview.md` with the actual Markdown path. Confirm that the figures appear inline in the current tab's right pane, and leave it open.
 
 ## Choose an operation
 

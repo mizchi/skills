@@ -11,7 +11,7 @@ For layout and lifecycle operations, see [sessions and tabs](references/cli.md#s
 
 ## Show the requested result
 
-In a Rex session, treat “show me …” (「〜を見せて」) as a request to open the result in the right-hand side pane of the current tab. Honor any other destination the user specifies. For images, screenshots, and rendered diagrams or documents, use `rex-brief review FILE` to reuse the confirmation pane. Capture the actual application state when showing UI. Render Mermaid to PNG before opening it. Use `rex-preview -- COMMAND` for text, diffs, and other terminal viewers. Verify that the preview opened and keep it available while the user looks at it. See [visual confirmation](references/cli.md#visual-confirmation).
+In a Rex session, treat “show me …” (「〜を見せて」) as a request to open the result on the right of the current tab. Honor any other destination the user specifies. For a write-up with screenshots, diagrams, or transcripts, prepare one Markdown file and run `rex-brief open FILE.md`. Put each local PNG on its own Markdown image line where it belongs in the document. For an `explainer` document, follow [Preview an explainer in Rex](references/cli.md#preview-an-explainer-in-rex). Capture the actual application state when showing UI and render Mermaid to PNG. For standalone media use `rex-preview FILE`. For command output use `rex-preview -- COMMAND`. Verify the result in the intended tab and leave it open. See [visual confirmation](references/cli.md#visual-confirmation).
 
 ## Live work summary
 
